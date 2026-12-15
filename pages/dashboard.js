@@ -91,6 +91,22 @@ export default function Dashboard() {
     Users
   </Link>
 
+  <Link
+  href="/catalog"
+  className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white"
+>
+  <span>▤</span>
+  Catalog
+</Link>
+
+<Link
+  href="/watches"
+  className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white"
+>
+  <span>⌚</span>
+  Watches
+</Link>
+
   <a
     href="#profile"
     className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"

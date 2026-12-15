@@ -9,6 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
+    "@imagekit/next": "^2.1.6",
     "bcryptjs": "^3.0.3",
     "imagekit": "^6.0.0",
     "mongodb": "^7.7.0",

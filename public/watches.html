@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Students World · Watches &amp; Eyewear, Bhilwara — Design Concept</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/cormorant-garamond@5/400-italic.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css">
+<style>
+:root{
+  --ink:#0c0d0f;--ink2:#131417;--ink3:#1c1e22;
+  --ivory:#f3eee5;--paper:#faf7f2;--stone:#8b857a;--mute:#6a655d;
+  --line:rgba(12,13,15,.11);--line-d:rgba(243,238,229,.12);
+  --gold:#a8834c;--gold2:#dcc39a;
+  --serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.1,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:300;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+svg{display:block}
+.wrap{max-width:1320px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
+.eyebrow{font-size:11px;letter-spacing:.3em;text-transform:uppercase;font-weight:400;color:var(--gold)}
+.dark .eyebrow{color:var(--gold2)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(40px,5.2vw,76px)}
+h2 em,h1 em{font-style:italic;color:var(--gold)}
+.dark h2 em,.dark h1 em{color:var(--gold2)}
+.dark{background:var(--ink);color:var(--ivory)}
+.sec{padding:clamp(80px,10vw,140px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;flex-wrap:wrap}
+.sec-head p{max-width:420px;color:var(--mute);font-size:16px}
+.dark .sec-head p{color:rgba(243,238,229,.6)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 30px;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;font-weight:400;border:1px solid transparent;transition:all .35s var(--ease);white-space:nowrap}
+.btn-solid{background:var(--ivory);color:var(--ink)}
+.btn-solid:hover{background:var(--gold2)}
+.btn-ghost{border-color:rgba(243,238,229,.3);color:var(--ivory)}
+.btn-ghost:hover{border-color:var(--gold2);color:var(--gold2)}
+.btn-ink{background:var(--ink);color:var(--ivory)}
+.btn-ink:hover{background:var(--gold)}
+.btn svg{width:16px;height:16px}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+
+/* top bar */
+.topbar{background:#000;color:rgba(243,238,229,.7);font-size:11px;letter-spacing:.2em;text-transform:uppercase;overflow:hidden;height:36px;display:flex;align-items:center}
+.ticker{display:flex;gap:64px;white-space:nowrap;animation:slide 38s linear infinite;padding-left:64px}
+.ticker span::before{content:"◆";color:var(--gold2);font-size:7px;margin-right:16px;vertical-align:2px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* header */
+.nav{position:sticky;top:0;z-index:60;background:rgba(12,13,15,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ivory);border-bottom:1px solid var(--line-d)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:80px}
+.nav-links{display:flex;gap:34px}
+.nav-links a,.nav-links button{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;opacity:.78;position:relative;padding:6px 0;transition:opacity .3s}
+.nav-links a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1px;background:var(--gold2);transition:right .4s var(--ease)}
+.nav-links a:hover{opacity:1}.nav-links a:hover::after{right:0}
+.logo{text-align:center;line-height:1}
+.logo-mark{font-family:var(--serif);font-size:30px;letter-spacing:.08em;display:block;font-weight:500}
+.logo-sub{font-size:9px;letter-spacing:.46em;text-transform:uppercase;color:var(--gold2);display:block;margin-top:6px}
+.nav-right{display:flex;justify-content:flex-end;align-items:center;gap:30px}
+.icon-btn{position:relative;width:22px;height:22px;opacity:.85;transition:opacity .3s}
+.icon-btn:hover{opacity:1}
+.icon-btn svg{width:22px;height:22px}
+.badge{position:absolute;top:-7px;right:-9px;min-width:17px;height:17px;border-radius:9px;background:var(--gold2);color:var(--ink);font-size:10px;font-weight:500;display:grid;place-items:center;padding:0 4px;transform:scale(0);transition:transform .35s var(--ease)}
+.badge.on{transform:scale(1)}
+.menu-btn{display:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(55% 65% at 74% 48%,rgba(201,164,106,.20),transparent 62%),
+  radial-gradient(40% 50% at 10% 90%,rgba(201,164,106,.07),transparent 70%),var(--ink)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:40px;min-height:calc(100vh - 116px);padding-top:56px;padding-bottom:72px}
+.hero h1{font-size:clamp(58px,8.4vw,132px);margin:26px 0 28px}
+.hero p.lead{max-width:470px;color:rgba(243,238,229,.66);font-size:17px}
+.hero-cta{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
+.stats{display:grid;grid-template-columns:repeat(3,auto);gap:48px;margin-top:64px;padding-top:28px;border-top:1px solid var(--line-d);width:max-content;max-width:100%}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:42px;line-height:1;color:var(--ivory)}
+.stats span{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:rgba(243,238,229,.5)}
+.hero-visual{position:relative;display:grid;place-items:center;height:100%;min-height:560px}
+.ring{position:absolute;border-radius:50%;border:1px solid rgba(220,195,154,.14)}
+.ring.r1{width:520px;height:520px}
+.ring.r2{width:660px;height:660px;border-style:dashed;border-color:rgba(220,195,154,.08);animation:spin 120s linear infinite}
+.ring.r3{width:380px;height:380px;background:radial-gradient(circle,rgba(220,195,154,.08),transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-watch{position:relative;width:min(400px,78vw);filter:drop-shadow(0 50px 60px rgba(0,0,0,.6)) drop-shadow(0 0 40px rgba(201,164,106,.12));animation:float 8s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+.hero-cap{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,238,229,.45);display:flex;align-items:center;gap:10px;white-space:nowrap}
+.hero-cap i{width:6px;height:6px;border-radius:50%;background:#7fd18b;box-shadow:0 0 0 4px rgba(127,209,139,.15);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px rgba(127,209,139,0)}}
+
+/* brand marquee */
+.marquee{background:var(--ink);border-top:1px solid var(--line-d);border-bottom:1px solid var(--line-d);overflow:hidden;padding:30px 0}
+.marquee .track{display:flex;gap:70px;width:max-content;animation:slide 55s linear infinite}
+.marquee span{font-family:var(--serif);font-size:30px;color:rgba(243,238,229,.55);white-space:nowrap;letter-spacing:.02em;transition:color .3s}
+.marquee span:hover{color:var(--gold2)}
+.marquee span.dot{color:var(--gold2);font-size:14px;align-self:center}
+
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{position:relative;aspect-ratio:1/1.08;background:var(--ink);overflow:hidden;color:var(--ivory);cursor:pointer;display:block;text-align:left}
+.tile::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 42%,var(--glow,rgba(201,164,106,.25)),transparent 70%);opacity:.75;transition:opacity .6s}
+.tile:hover::before{opacity:1}
+.tile .art{position:absolute;inset:6% 18% 22%;display:grid;place-items:center;transition:transform .9s var(--ease)}
+.tile .art svg{height:100%;width:auto;max-width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
+.tile .art svg.gl{width:100%;height:auto}
+.tile:hover .art{transform:scale(1.06) translateY(-6px)}
+.tile .lbl{position:absolute;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:flex-end}
+.tile h3{font-size:34px}
+.tile small{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:rgba(243,238,229,.55);margin-top:6px}
+.tile .arr{width:44px;height:44px;border-radius:50%;border:1px solid rgba(243,238,229,.25);display:grid;place-items:center;transition:all .4s var(--ease)}
+.tile:hover .arr{background:var(--gold2);border-color:var(--gold2);color:var(--ink)}
+.tile .arr svg{width:16px;height:16px}
+
+/* collection */
+.collection{background:var(--ivory)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:36px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{height:40px;padding:0 20px;border:1px solid var(--line);border-radius:40px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;transition:all .3s}
+.tab:hover{border-color:var(--ink)}
+.tab.on{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.sort{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.sort select{height:40px;border:1px solid var(--line);background:transparent;padding:0 14px;font-size:13px;letter-spacing:0;text-transform:none;color:var(--ink);border-radius:0}
+.finder-note{display:none;align-items:center;gap:14px;margin-bottom:24px;font-size:14px;color:var(--mute)}
+.finder-note.on{display:flex}
+.finder-note button{text-decoration:underline;text-underline-offset:3px;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.card{background:var(--paper);position:relative;display:flex;flex-direction:column;transition:box-shadow .5s var(--ease)}
+.card:hover{box-shadow:0 30px 60px -30px rgba(12,13,15,.25)}
+.media{position:relative;aspect-ratio:4/4.6;background:radial-gradient(70% 60% at 50% 42%,#fff,#ece5d8 95%);overflow:hidden;display:grid;place-items:center;cursor:pointer}
+.media svg{height:80%;width:auto;transition:transform .8s var(--ease);filter:drop-shadow(0 22px 20px rgba(12,13,15,.22))}
+.media svg.gl{width:80%;height:auto}
+.card:hover .media svg{transform:translateY(-8px) rotate(-3deg)}
+.tag{position:absolute;top:16px;left:16px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;background:var(--ink);color:var(--ivory)}
+.tag.so{background:transparent;color:var(--mute);border:1px solid var(--line)}
+.wish{position:absolute;top:12px;right:12px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(250,247,242,.85);transition:all .3s}
+.wish svg{width:17px;height:17px}
+.wish.on{color:#b0413e}.wish.on svg path{fill:currentColor}
+.actions{position:absolute;left:12px;right:12px;bottom:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;transform:translateY(calc(100% + 16px));transition:transform .5s var(--ease)}
+.card:hover .actions,.card:focus-within .actions{transform:none}
+.actions button{height:44px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;background:var(--paper);border:1px solid var(--line)}
+.actions button.add{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.actions button.add:hover{background:var(--gold)}
+.actions button[disabled]{opacity:.45;cursor:not-allowed}
+.info{padding:20px 20px 24px}
+.info .br{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--stone)}
+.info h3{font-size:23px;margin:6px 0 12px;line-height:1.15}
+.price{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price b{font-weight:400;font-size:16px}
+.price small{font-size:12px;color:var(--mute)}
+.cat-note{margin-top:28px;font-size:12.5px;color:var(--stone)}
+.empty{grid-column:1/-1;text-align:center;padding:80px 0;color:var(--mute)}
+
+/* finder */
+.finder .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:80px;align-items:center}
+.steps{display:grid;gap:34px}
+.step h4{font-weight:400;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:rgba(243,238,229,.5);margin-bottom:14px;display:flex;gap:12px}
+.step h4 b{color:var(--gold2);font-weight:400}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chip{height:46px;padding:0 24px;border:1px solid var(--line-d);border-radius:46px;font-size:14px;transition:all .3s}
+.chip:hover{border-color:rgba(243,238,229,.45)}
+.chip.on{background:var(--gold2);color:var(--ink);border-color:var(--gold2)}
+.finder .go{margin-top:10px}
+
+/* brands */
+.bgrid{display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.bcell{height:140px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:grid;place-items:center;text-align:center;font-family:var(--serif);font-size:27px;transition:all .45s var(--ease);cursor:pointer;padding:0 12px;line-height:1.1}
+.bcell:hover{background:var(--ink);color:var(--ivory)}
+.bcell.meta{font-family:var(--sans);font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone);cursor:default}
+.bcell.meta:hover{background:transparent;color:var(--stone)}
+
+/* heritage */
+.heritage{overflow:hidden}
+.heritage .wrap{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.year{font-family:var(--serif);font-size:clamp(150px,20vw,300px);line-height:.8;color:transparent;-webkit-text-stroke:1px rgba(220,195,154,.55);letter-spacing:-.02em}
+.year-cap{margin-top:24px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(243,238,229,.5)}
+.heritage p.lead{color:rgba(243,238,229,.68);font-size:17px;margin:26px 0 40px;max-width:520px}
+.miles{display:grid;gap:0;border-top:1px solid var(--line-d)}
+.mile{display:grid;grid-template-columns:120px 1fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line-d)}
+.mile b{font-family:var(--serif);font-weight:400;font-size:24px;color:var(--gold2)}
+.mile span{color:rgba(243,238,229,.72)}
+
+/* services */
+.svc-wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:24px;align-items:stretch}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.svc{background:var(--ivory);padding:34px 30px 32px;display:flex;flex-direction:column;gap:14px;transition:background .4s}
+.svc:hover{background:#efe8dc}
+.svc .ic{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;color:var(--gold)}
+.svc .ic svg{width:24px;height:24px}
+.svc h3{font-size:28px}
+.svc p{color:var(--mute);font-size:15px}
+.book{background:var(--ink);color:var(--ivory);padding:44px 40px;display:flex;flex-direction:column}
+.book h3{font-size:38px;margin:14px 0 8px}
+.book>p{color:rgba(243,238,229,.6);font-size:15px;margin-bottom:28px}
+.field{display:flex;flex-direction:column;gap:8px;margin-bottom:18px}
+.field label{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:rgba(243,238,229,.5)}
+.field input,.field select{height:50px;background:transparent;border:0;border-bottom:1px solid var(--line-d);color:var(--ivory);font-size:16px;padding:0 2px;outline:none;transition:border-color .3s;border-radius:0}
+.field select option{color:var(--ink)}
+.field input:focus,.field select:focus{border-color:var(--gold2)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.book .btn{margin-top:auto;width:100%}
+
+/* assurance */
+.assure{background:var(--ivory);padding:70px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.assure .wrap{display:grid;grid-template-columns:repeat(5,1fr);gap:32px}
+.as{display:flex;flex-direction:column;gap:12px}
+.as svg{width:30px;height:30px;color:var(--gold)}
+.as b{font-family:var(--serif);font-weight:500;font-size:22px;line-height:1.15}
+.as span{font-size:14px;color:var(--mute)}
+
+/* visit */
+.visit .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:70px;align-items:center}
+.addr{font-family:var(--serif);font-size:30px;line-height:1.25;margin:26px 0 30px}
+.vlist{display:grid;gap:0;border-top:1px solid var(--line);margin-bottom:36px}
+.vlist div{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:15px}
+.vlist div span:first-child{color:var(--stone);font-size:11px;letter-spacing:.22em;text-transform:uppercase;align-self:center}
+.vbtns{display:flex;gap:12px;flex-wrap:wrap}
+.btn-line{border-color:var(--line);color:var(--ink)}
+.btn-line:hover{border-color:var(--ink)}
+.map{position:relative;aspect-ratio:1.15/1;background:var(--ink);overflow:hidden}
+.map svg{width:100%;height:100%}
+.pin-card{position:absolute;left:50%;top:39%;transform:translate(-50%,-100%);background:var(--paper);padding:14px 18px;min-width:210px;box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.pin-card b{font-family:var(--serif);font-weight:500;font-size:21px;display:block;line-height:1.1}
+.pin-card span{font-size:12px;color:var(--mute)}
+.pin-card::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:16px;background:var(--paper);transform:translateX(-50%) rotate(45deg)}
+
+/* club */
+.club{text-align:center;background:radial-gradient(50% 80% at 50% 0%,rgba(201,164,106,.16),transparent 70%),var(--ink)}
+.club h2{max-width:900px;margin:22px auto 20px}
+.club p{color:rgba(243,238,229,.62);max-width:520px;margin:0 auto 40px;font-size:17px}
+.club form{display:flex;max-width:520px;margin:0 auto;border:1px solid var(--line-d)}
+.club input{flex:1;height:60px;background:transparent;border:0;padding:0 22px;color:var(--ivory);font-size:16px;outline:none;min-width:0}
+.club input::placeholder{color:rgba(243,238,229,.38)}
+.club .btn{height:60px}
+
+/* footer */
+footer{background:#08090a;color:rgba(243,238,229,.6);padding:90px 0 36px;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:50px;padding-bottom:60px;border-bottom:1px solid var(--line-d)}
+.fgrid h5{font-weight:400;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold2);margin-bottom:20px}
+.fgrid ul{list-style:none;display:grid;gap:11px}
+.fgrid a:hover{color:var(--ivory)}
+.fgrid .logo{text-align:left;color:var(--ivory)}
+.fgrid .about{margin-top:22px;max-width:320px}
+.fbot{display:flex;justify-content:space-between;gap:20px;padding-top:28px;font-size:12px;flex-wrap:wrap}
+.pay{display:flex;gap:8px}
+.pay span{border:1px solid var(--line-d);padding:4px 10px;font-size:10px;letter-spacing:.16em}
+
+/* overlays */
+.scrim{position:fixed;inset:0;background:rgba(8,9,10,.55);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .4s;z-index:80}
+.scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--paper);z-index:90;transform:translateX(100%);transition:transform .55s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{display:flex;justify-content:space-between;align-items:center;padding:26px 30px;border-bottom:1px solid var(--line)}
+.dhead h3{font-size:30px}
+.x{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;transition:background .3s}
+.x:hover{background:rgba(12,13,15,.06)}
+.x svg{width:18px;height:18px}
+.dbody{flex:1;overflow:auto;padding:10px 30px}
+.line{display:grid;grid-template-columns:86px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
+.line .th{aspect-ratio:1;background:radial-gradient(#fff,#ece5d8);display:grid;place-items:center}
+.line .th svg{height:84%;width:auto}.line .th svg.gl{width:86%;height:auto}
+.line .br{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
+.line h4{font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.15}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:10px}
+.qty button{width:30px;height:30px}
+.qty span{min-width:24px;text-align:center;font-size:13px}
+.line .rm{font-size:11px;color:var(--stone);text-decoration:underline;margin-top:8px;display:block;text-align:right}
+.dfoot{padding:24px 30px 30px;border-top:1px solid var(--line)}
+.dfoot .tot{display:flex;justify-content:space-between;font-size:16px;margin-bottom:6px}
+.dfoot .tot b{font-weight:400;font-family:var(--serif);font-size:26px}
+.dfoot small{display:block;color:var(--mute);margin-bottom:20px}
+.dfoot .btn{width:100%}
+.dempty{text-align:center;padding:80px 0;color:var(--mute)}
+.dempty h4{font-family:var(--serif);font-weight:400;font-size:28px;color:var(--ink);margin-bottom:8px}
+
+.modal{position:fixed;inset:0;display:grid;place-items:center;z-index:95;pointer-events:none;padding:20px}
+.mbox{width:min(980px,100%);max-height:92vh;overflow:auto;background:var(--paper);display:grid;grid-template-columns:1fr 1fr;opacity:0;transform:translateY(24px) scale(.98);transition:all .5s var(--ease);position:relative}
+.modal.on{pointer-events:auto}.modal.on .mbox{opacity:1;transform:none}
+.mmedia{background:radial-gradient(70% 60% at 50% 45%,#fff,#e9e1d3);display:grid;place-items:center;min-height:520px}
+.mmedia svg{height:78%;max-height:440px;width:auto;filter:drop-shadow(0 30px 30px rgba(12,13,15,.25))}
+.mmedia svg.gl{width:80%;height:auto}
+.minfo{padding:56px 48px;display:flex;flex-direction:column}
+.minfo h3{font-size:44px;margin:10px 0 18px;line-height:1.05}
+.minfo .p{font-size:22px;font-family:var(--serif)}
+.minfo .emi{font-size:13px;color:var(--mute);margin:4px 0 28px}
+.minfo ul{list-style:none;display:grid;gap:12px;margin-bottom:34px;font-size:15px}
+.minfo li{display:flex;gap:12px;align-items:center}
+.minfo li svg{width:18px;height:18px;color:var(--gold);flex:none}
+.mbtns{display:grid;gap:10px;margin-top:auto}
+.mbtns .btn{width:100%}
+.btn-wa{border:1px solid var(--line);color:var(--ink)}
+.btn-wa:hover{border-color:#1f8f4e;color:#1f8f4e}
+.mbox .x{position:absolute;top:16px;right:16px;background:var(--paper);z-index:2}
+
+.search{position:fixed;inset:0 0 auto 0;background:var(--paper);z-index:95;transform:translateY(-100%);transition:transform .55s var(--ease);padding:40px 0 50px;box-shadow:0 30px 60px rgba(0,0,0,.2)}
+.search.on{transform:none}
+.sbar{display:flex;align-items:center;gap:20px;border-bottom:1px solid var(--ink);padding-bottom:14px}
+.sbar input{flex:1;border:0;background:transparent;font-family:var(--serif);font-size:clamp(28px,4vw,46px);outline:none}
+.sres{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.sres button{display:grid;grid-template-columns:64px 1fr;gap:14px;align-items:center;text-align:left;padding:10px;transition:background .3s}
+.sres button:hover{background:var(--ivory)}
+.sres .th{aspect-ratio:1;background:radial-gradient(#fff,#ece5d8);display:grid;place-items:center}
+.sres .th svg{height:82%;width:auto}.sres .th svg.gl{width:84%;height:auto}
+.sres small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);display:block}
+.sres b{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.15;display:block}
+.shint{margin-top:18px;color:var(--mute);font-size:13px}
+
+.mnav{position:fixed;inset:0;background:var(--ink);color:var(--ivory);z-index:97;transform:translateX(-100%);transition:transform .55s var(--ease);padding:30px 28px;display:flex;flex-direction:column}
+.mnav.on{transform:none}
+.mnav .x{align-self:flex-end;color:var(--ivory)}
+.mnav a{font-family:var(--serif);font-size:42px;padding:8px 0;border-bottom:1px solid var(--line-d)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,140%);background:var(--ink);color:var(--ivory);padding:16px 24px;font-size:14px;z-index:120;transition:transform .5s var(--ease);max-width:min(560px,92vw);display:flex;gap:12px;align-items:center;box-shadow:0 20px 40px rgba(0,0,0,.3)}
+.toast{opacity:0;visibility:hidden}.toast.on{transform:translate(-50%,0);opacity:1;visibility:visible}
+.toast i{width:8px;height:8px;border-radius:50%;background:var(--gold2);flex:none}
+
+.wa{position:fixed;right:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:#1f8f4e;color:#fff;display:grid;place-items:center;z-index:70;box-shadow:0 14px 30px rgba(31,143,78,.35);transition:transform .3s}
+.wa:hover{transform:scale(1.07)}
+.wa svg{width:28px;height:28px}
+.concept{position:fixed;left:20px;bottom:24px;z-index:70;background:rgba(12,13,15,.9);color:var(--gold2);border:1px solid rgba(220,195,154,.3);font-size:10px;letter-spacing:.24em;text-transform:uppercase;padding:9px 14px;backdrop-filter:blur(8px)}
+
+/* responsive */
+@media (max-width:1100px){
+  .grid{grid-template-columns:repeat(3,1fr)}
+  .assure .wrap{grid-template-columns:repeat(3,1fr)}
+  .bgrid{grid-template-columns:repeat(4,1fr)}
+  .sres{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:900px){
+  .nav-links{display:none}.menu-btn{display:block}
+  .nav .wrap{grid-template-columns:auto 1fr auto;gap:16px}
+  .nav-right{gap:20px}
+  .logo-mark{font-size:19px;white-space:nowrap;letter-spacing:.06em}.logo-sub{font-size:8px;letter-spacing:.34em}
+  .hero .wrap,.finder .wrap,.heritage .wrap,.visit .wrap,.svc-wrap{grid-template-columns:1fr}
+  .hero .wrap{min-height:auto;padding-top:40px}
+  .hero-visual{min-height:440px;order:-1}
+  .ring.r1{width:380px;height:380px}.ring.r2{width:470px;height:470px}.ring.r3{width:280px;height:280px}
+  .hero-watch{width:min(300px,70vw)}
+  .stats{gap:28px}
+  .cats{grid-template-columns:1fr 1fr}
+  .grid{grid-template-columns:1fr 1fr;gap:12px}
+  .actions{transform:none;position:static;padding:0 12px 12px;grid-template-columns:1fr 1fr}
+  .mbox{grid-template-columns:1fr}.mmedia{min-height:340px}.minfo{padding:34px 26px}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .heritage .wrap{gap:30px}
+  .concept{display:none}
+}
+@media (max-width:560px){
+  .cats{grid-template-columns:1fr}
+  .assure .wrap{grid-template-columns:1fr 1fr}
+  .bgrid{grid-template-columns:1fr 1fr}
+  .svc-grid{grid-template-columns:1fr}
+  .row2{grid-template-columns:1fr}
+  .sres{grid-template-columns:1fr}
+  .info{padding:14px 12px 16px}.info h3{font-size:19px}
+  .stats{grid-template-columns:repeat(3,1fr);width:100%}
+  .stats b{font-size:32px}.stats span{letter-spacing:.14em;font-size:9.5px}
+  .nav-right .hide-sm{display:none}
+  .club form{flex-direction:column}.club .btn{width:100%}
+  .fgrid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="ticker" aria-hidden="true">
+  <span>Free shipping across India</span><span>No-cost EMI on all watches</span><span>100% authentic · brand warranty</span><span>Eye testing in store · Bhilwara</span><span>Battery &amp; strap change while you wait</span>
+  <span>Free shipping across India</span><span>No-cost EMI on all watches</span><span>100% authentic · brand warranty</span><span>Eye testing in store · Bhilwara</span><span>Battery &amp; strap change while you wait</span>
+</div></div>
+
+<header class="nav" id="top">
+  <div class="wrap">
+    <button class="icon-btn menu-btn" aria-label="Open menu" data-open="mnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 7h18M3 12h18M3 17h12"/></svg></button>
+    <nav class="nav-links">
+      <a href="#collection" data-tab="men">Watches</a>
+      <a href="#collection" data-tab="eyewear">Eyewear</a>
+      <a href="#brands">Brands</a>
+      <a href="#services">Services</a>
+    </nav>
+    <a href="#top" class="logo"><span class="logo-mark">STUDENTS WORLD</span><span class="logo-sub">Est. 1960 · Bhilwara</span></a>
+    <div class="nav-right">
+      <div class="nav-links"><a href="#story">Our Story</a><a href="#visit">Visit</a></div>
+      <button class="icon-btn" aria-label="Search" data-open="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg></button>
+      <button class="icon-btn hide-sm" aria-label="Wishlist" id="wishBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg><span class="badge" id="wishCount">0</span></button>
+      <button class="icon-btn" aria-label="Shopping bag" data-open="cart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M5 8h14l-1.2 12H6.2L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="badge" id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero dark">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Watches · Eyewear · Since 1960</div>
+      <h1>Time, kept<br><em>beautifully.</em></h1>
+      <p class="lead">Thirteen of the world's most trusted watch and eyewear houses, chosen, fitted and serviced under one roof in Bhilwara for over six decades.</p>
+      <div class="hero-cta">
+        <a href="#collection" class="btn btn-solid">Explore watches <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></a>
+        <a href="#services" class="btn btn-ghost">Book an eye test</a>
+      </div>
+      <div class="stats">
+        <div><b>65+</b><span>Years of trust</span></div>
+        <div><b>13</b><span>Brand houses</span></div>
+        <div><b>0%</b><span>Cost EMI</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="ring r2"></div><div class="ring r1"></div><div class="ring r3"></div>
+      <div class="hero-watch" id="heroWatch"></div>
+      <div class="hero-cap"><i></i>Live · Indian Standard Time</div>
+    </div>
+  </div>
+</section>
+
+<div class="marquee" id="brandMarquee"><div class="track"></div></div>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">Shop by world</div><h2>Find what <em>fits you.</em></h2></div>
+      <p>From everyday Casio classics to statement Burberry eyewear, every piece is sourced directly and sold with full brand warranty.</p>
+    </div>
+    <div class="cats" id="cats"></div>
+  </div>
+</section>
+
+<section class="sec collection" id="collection">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">The Collection</div><h2>Most <em>loved</em> this season</h2></div>
+      <p>Tap any piece for a closer look, then add it to your bag or ask us about it on WhatsApp.</p>
+    </div>
+    <div class="toolbar">
+      <div class="tabs" id="tabs">
+        <button class="tab on" data-t="all">All</button>
+        <button class="tab" data-t="men">For him</button>
+        <button class="tab" data-t="women">For her</button>
+        <button class="tab" data-t="eyewear">Eyewear</button>
+        <button class="tab" data-t="luxury">₹20k+</button>
+        <button class="tab" data-t="under10">Under ₹10k</button>
+      </div>
+      <label class="sort">Sort
+        <select id="sort">
+          <option value="feat">Featured</option>
+          <option value="lo">Price: low to high</option>
+          <option value="hi">Price: high to low</option>
+        </select>
+      </label>
+    </div>
+    <div class="finder-note" id="finderNote"><span id="finderTxt"></span><button id="clearFinder">Clear</button></div>
+    <div class="grid" id="grid"></div>
+    <p class="cat-note">Concept preview: catalogue shown is sample data. The live build syncs products, stock and prices from the store's inventory.</p>
+  </div>
+</section>
+
+<section class="sec finder dark">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Watch finder</div>
+      <h2>Your watch,<br>in <em>three taps.</em></h2>
+      <p style="color:rgba(243,238,229,.6);max-width:420px;margin-top:22px;font-size:16px">Not sure where to start? Tell us who it's for, the mood and your budget. We'll shortlist the right pieces.</p>
+    </div>
+    <div class="steps rv">
+      <div class="step"><h4><b>01</b>Who is it for</h4><div class="chips" data-k="who"><button class="chip" data-v="men">Him</button><button class="chip" data-v="women">Her</button><button class="chip" data-v="any">A gift · either</button></div></div>
+      <div class="step"><h4><b>02</b>The mood</h4><div class="chips" data-k="style"><button class="chip" data-v="classic">Timeless classic</button><button class="chip" data-v="sport">Bold &amp; sporty</button><button class="chip" data-v="fashion">Fashion statement</button></div></div>
+      <div class="step"><h4><b>03</b>Budget</h4><div class="chips" data-k="budget"><button class="chip" data-v="lt10">Under ₹10,000</button><button class="chip" data-v="10to20">₹10k – ₹20k</button><button class="chip" data-v="gt20">₹20,000+</button></div></div>
+      <div><button class="btn btn-solid go" id="findGo">Show my matches <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="brands">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">Authorised brand houses</div><h2>Thirteen names. <em>One promise.</em></h2></div>
+      <p>Every watch and frame comes with its original box, authenticity card and manufacturer's warranty, honoured right here in our store.</p>
+    </div>
+    <div class="bgrid rv" id="bgrid"></div>
+  </div>
+</section>
+
+<section class="sec heritage dark" id="story">
+  <div class="wrap">
+    <div class="rv">
+      <div class="year">1960</div>
+      <div class="year-cap">Where it all began</div>
+    </div>
+    <div class="rv">
+      <div class="eyebrow">Our story</div>
+      <h2>From a pen counter to a <em>house of time.</em></h2>
+      <p class="lead">Students World began in 1960 as a small pen store. Generations of Bhilwara families have since come back to us for their first watch, their wedding gift, their reading glasses. That trust is the real collection.</p>
+      <div class="miles">
+        <div class="mile"><b>1960</b><span>Opens as a small pen store serving students and offices.</span></div>
+        <div class="mile"><b>Then</b><span>Grows into watches, becoming a destination for Titan, Casio and Seiko.</span></div>
+        <div class="mile"><b>Today</b><span>Thirteen international brands, in-store eye testing and a full service desk.</span></div>
+        <div class="mile"><b>Next</b><span>The same personal service, now delivered to your door across India.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="services">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <div><div class="eyebrow">In-store services</div><h2>Care that <em>outlasts</em> the sale.</h2></div>
+      <p>Book a slot online and walk in without waiting. We'll confirm on WhatsApp.</p>
+    </div>
+    <div class="svc-wrap">
+      <div class="svc-grid">
+        <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3.2"/></svg></div><h3>Eye testing</h3><p>Computerised eye test, then expert help choosing frames and lenses that suit your face and prescription.</p></div>
+        <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="6.5"/><path d="M12 8.5V12l2.3 1.6M9 2.8h6M9 21.2h6"/></svg></div><h3>Watch servicing</h3><p>Cleaning, water-resistance checks and diagnosis, with brand service-centre referral for advanced repairs.</p></div>
+        <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="6" y="7" width="12" height="12" rx="2"/><path d="M10 4h4M9.5 13h5M12 10.5v5"/></svg></div><h3>Battery &amp; strap</h3><p>Genuine batteries and leather, steel or silicone straps, fitted while you wait.</p></div>
+        <div class="svc rv"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="6.5" cy="13" r="3.8"/><circle cx="17.5" cy="13" r="3.8"/><path d="M10.3 12.4c1.1-.8 2.3-.8 3.4 0M2.7 12 1.5 9M21.3 12l1.2-3"/></svg></div><h3>Eyewear fitting</h3><p>Frame adjustments, nose-pad and screw replacements to keep your glasses sitting just right.</p></div>
+      </div>
+      <form class="book rv" id="bookForm">
+        <div class="eyebrow">Reserve a slot</div>
+        <h3>Book an appointment</h3>
+        <p>Takes 30 seconds. No payment needed.</p>
+        <div class="field"><label for="bService">Service</label>
+          <select id="bService"><option>Eye testing</option><option>Watch servicing</option><option>Battery / strap change</option><option>Eyewear fitting</option><option>Personal shopping visit</option></select></div>
+        <div class="row2">
+          <div class="field"><label for="bName">Name</label><input id="bName" placeholder="Your name" required></div>
+          <div class="field"><label for="bPhone">Mobile</label><input id="bPhone" type="tel" placeholder="+91" required></div>
+        </div>
+        <div class="field"><label for="bDate">Preferred date</label><input id="bDate" type="date" required></div>
+        <button class="btn btn-solid" type="submit">Confirm on WhatsApp</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<div class="assure">
+  <div class="wrap">
+    <div class="as"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.2 7.5 9.5 4.3-1.3 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.4-4.4"/></svg><b>100% authentic</b><span>Sourced directly, with authenticity card.</span></div>
+    <div class="as"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3.5" y="5.5" width="17" height="13" rx="1.5"/><path d="M3.5 10h17M7 15h3"/></svg><b>No-cost EMI</b><span>On cards and UPI pay-later options.</span></div>
+    <div class="as"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2.5 7h11v9h-11zM13.5 10h4l3 3v3h-7"/><circle cx="6.5" cy="17.5" r="1.7"/><circle cx="17" cy="17.5" r="1.7"/></svg><b>Free shipping</b><span>Insured delivery anywhere in India.</span></div>
+    <div class="as"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><b>Brand warranty</b><span>Honoured in store, no courier hassle.</span></div>
+    <div class="as"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v3.6h-3.6M6 21v-3.6h3.6"/></svg><b>Easy returns</b><span>Simple exchanges on unworn pieces.</span></div>
+  </div>
+</div>
+
+<section class="sec visit" id="visit">
+  <div class="wrap">
+    <div class="rv">
+      <div class="eyebrow">Visit the store</div>
+      <h2>Come try it <em>on.</em></h2>
+      <p class="addr">Railway Station Road, Bhopal Ganj,<br>Bhilwara, Rajasthan 311001</p>
+      <div class="vlist">
+        <div><span>Store hours</span><span>Open daily · timings to confirm</span></div>
+        <div><span>Parking</span><span>Nearby, on Station Road</span></div>
+        <div><span>Try at home</span><span>Video call styling on WhatsApp</span></div>
+      </div>
+      <div class="vbtns">
+        <a class="btn btn-ink" href="https://www.google.com/maps/search/?api=1&query=25.344,74.615" target="_blank" rel="noopener">Get directions</a>
+        <button class="btn btn-line" data-demo="Opens WhatsApp chat with the store in the live build.">WhatsApp us</button>
+      </div>
+    </div>
+    <div class="map rv" aria-hidden="true">
+      <svg viewBox="0 0 600 520" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <pattern id="grd" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0v40" fill="none" stroke="rgba(243,238,229,.05)"/></pattern>
+          <radialGradient id="pg" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#dcc39a" stop-opacity=".45"/><stop offset="1" stop-color="#dcc39a" stop-opacity="0"/></radialGradient>
+        </defs>
+        <rect width="600" height="520" fill="url(#grd)"/>
+        <path d="M-20 330 C120 300 220 320 300 300 S480 230 640 250" stroke="rgba(243,238,229,.22)" stroke-width="16" fill="none"/>
+        <path d="M-20 330 C120 300 220 320 300 300 S480 230 640 250" stroke="rgba(243,238,229,.35)" stroke-width="1" stroke-dasharray="10 10" fill="none"/>
+        <path d="M300 -20 C290 120 310 220 300 300 S280 450 310 560" stroke="rgba(243,238,229,.14)" stroke-width="10" fill="none"/>
+        <path d="M80 -20 L160 540M470 -20 L520 540M-20 120 L640 150M-20 450 L640 420" stroke="rgba(243,238,229,.07)" stroke-width="6" fill="none"/>
+        <path d="M40 220 h60 v40 h-60zM360 80 h90 v50 h-90zM420 360 h110 v60 h-110zM120 380 h70 v70 h-70z" fill="rgba(243,238,229,.035)"/>
+        <path d="M-20 175 L640 205" stroke="rgba(220,195,154,.35)" stroke-width="2" stroke-dasharray="2 8"/>
+        <text x="470" y="196" fill="rgba(243,238,229,.35)" font-size="11" letter-spacing="3" font-family="Jost,sans-serif">RAILWAY</text>
+        <text x="40" y="318" fill="rgba(243,238,229,.35)" font-size="11" letter-spacing="3" font-family="Jost,sans-serif">STATION ROAD</text>
+        <circle cx="300" cy="300" r="90" fill="url(#pg)"/>
+        <circle cx="300" cy="300" r="9" fill="#dcc39a"/><circle cx="300" cy="300" r="20" fill="none" stroke="#dcc39a" stroke-opacity=".5"/>
+      </svg>
+      <div class="pin-card" style="top:52%"><b>Students World</b><span>Bhopal Ganj, Bhilwara</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec club dark">
+  <div class="wrap">
+    <div class="eyebrow">The Private List</div>
+    <h2>First look at new arrivals, <em>before anyone else.</em></h2>
+    <p>Join our WhatsApp list for launches, festive offers and early access to limited pieces. No spam, ever.</p>
+    <form id="clubForm"><input type="tel" placeholder="Your WhatsApp number" aria-label="WhatsApp number" required><button class="btn btn-solid" type="submit">Join the list</button></form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a href="#top" class="logo"><span class="logo-mark">STUDENTS WORLD</span><span class="logo-sub">Est. 1960 · Bhilwara</span></a>
+        <p class="about">Authorised retailer of international watches and eyewear. Eye testing, servicing and personal styling since 1960.</p>
+      </div>
+      <div><h5>Shop</h5><ul><li><a href="#collection">Men's watches</a></li><li><a href="#collection">Women's watches</a></li><li><a href="#collection">Sunglasses</a></li><li><a href="#collection">Opticals</a></li><li><a href="#brands">All brands</a></li></ul></div>
+      <div><h5>Services</h5><ul><li><a href="#services">Eye testing</a></li><li><a href="#services">Watch servicing</a></li><li><a href="#services">Battery &amp; straps</a></li><li><a href="#visit">Visit store</a></li></ul></div>
+      <div><h5>Help</h5><ul><li><a href="#">Shipping</a></li><li><a href="#">Returns &amp; refunds</a></li><li><a href="#">Warranty</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 Students World, Bhilwara. All rights reserved.</span><div class="pay"><span>UPI</span><span>CARDS</span><span>EMI</span><span>COD</span></div></div>
+  </div>
+</footer>
+
+<!-- overlays -->
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="cart" aria-label="Shopping bag">
+  <div class="dhead"><h3>Your bag</h3><button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  <div class="dbody" id="cartBody"></div>
+  <div class="dfoot" id="cartFoot"></div>
+</aside>
+<div class="modal" id="quick"><div class="mbox" id="quickBox"></div></div>
+<div class="search" id="search">
+  <div class="wrap">
+    <div class="sbar"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m20 20-4.8-4.8"/></svg><input id="sInput" placeholder="Search Titan, G-Shock, aviators…" autocomplete="off"><button class="x" data-close aria-label="Close search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="sres" id="sRes"></div>
+    <div class="shint" id="sHint">Popular: Casio · Titan · Seiko · Ray-Ban · Armani Exchange</div>
+  </div>
+</div>
+<nav class="mnav" id="mnav">
+  <button class="x" data-close aria-label="Close menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <a href="#collection" data-tab="men">Watches</a><a href="#collection" data-tab="eyewear">Eyewear</a><a href="#brands">Brands</a><a href="#services">Services</a><a href="#story">Our Story</a><a href="#visit">Visit</a>
+</nav>
+<div class="toast" id="toast"><i></i><span id="toastTxt"></span></div>
+<button class="wa" aria-label="Chat on WhatsApp" data-demo="Opens WhatsApp chat with the store in the live build."><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.2A9.7 9.7 0 0 0 3.7 16.9L2.3 21.8l5-1.3A9.7 9.7 0 1 0 12 2.2Zm0 17.7a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 19.9Zm4.4-6c-.2-.1-1.4-.7-1.7-.8-.2-.1-.4-.1-.5.1l-.8.9c-.1.2-.3.2-.5.1a6.6 6.6 0 0 1-3.3-2.9c-.2-.4.3-.4.8-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.5-.4h-.5a.9.9 0 0 0-.6.3 2.7 2.7 0 0 0-.8 2c0 1.2.9 2.3 1 2.5.1.2 1.7 2.6 4.2 3.7 1.6.7 2.2.7 3 .6.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.3-.3Z"/></svg></button>
+<div class="concept">Design concept · Kiwikit</div>
+
+<script>
+const METALS={steel:['#f2f4f6','#a9afb5','#4c5258'],gold:['#f7e5b8','#c49b4d','#6b4c1c'],rose:['#f7d9cb','#c98e75','#784434'],black:['#5d6065','#26282b','#08090a']};
+let uid=0;
+
+function watchSVG(o,opts={}){
+  if(o.type==='aviator'||o.type==='square')return glassesSVG(o);
+  const u='w'+(++uid),m=METALS[o.metal||'steel'],dial=o.dial||['#f8f5ee','#dcd5c6'],idx=o.idx||'#262626',hand=o.hand||idx,acc=o.accent||'#a8834c';
+  const strapFill=o.strap==='metal'?`url(#${u}m)`:(o.strapC||(o.strap==='rubber'?'#18191b':'#3a281e'));
+  let s=`<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+  <linearGradient id="${u}m" x1="0" x2="1"><stop offset="0" stop-color="${m[2]}"/><stop offset=".3" stop-color="${m[0]}"/><stop offset=".62" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>
+  <linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>
+  <radialGradient id="${u}d" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${dial[0]}"/><stop offset="1" stop-color="${dial[1]}"/></radialGradient>
+  <linearGradient id="${u}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
+  </defs>`;
+  const top='M72 0H128L124 86H76Z',bot='M76 194H124L128 280H72Z';
+  s+=`<path d="${top}" fill="${strapFill}"/><path d="${bot}" fill="${strapFill}"/>`;
+  if(o.strap==='metal'){for(let y=8;y<86;y+=13)s+=`<path d="M74 ${y}H126" stroke="${m[2]}" stroke-opacity=".55"/>`;for(let y=200;y<280;y+=13)s+=`<path d="M74 ${y}H126" stroke="${m[2]}" stroke-opacity=".55"/>`;s+=`<path d="M89 0V86M111 0V86M89 194V280M111 194V280" stroke="${m[2]}" stroke-opacity=".35"/>`}
+  else if(o.strap==='rubber'){for(let y=10;y<84;y+=9)s+=`<path d="M80 ${y}H120" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`;for(let y=200;y<276;y+=9)s+=`<path d="M80 ${y}H120" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`}
+  else{s+=`<path d="M79 0 76.5 84M121 0 123.5 84M79.5 196 77 280M120.5 196 123 280" stroke="#fff" stroke-opacity=".28" stroke-dasharray="3 3"/>`}
+  s+=`<path d="${top}" fill="url(#${u}sh)"/><path d="${bot}" fill="url(#${u}sh)"/>`;
+  if(o.type==='digital'){
+    s+=`<rect x="56" y="88" width="88" height="104" rx="18" fill="url(#${u}c)"/><rect x="146" y="112" width="6" height="12" rx="2" fill="${m[1]}"/><rect x="146" y="156" width="6" height="12" rx="2" fill="${m[1]}"/><rect x="48" y="112" width="6" height="12" rx="2" fill="${m[1]}"/><rect x="48" y="156" width="6" height="12" rx="2" fill="${m[1]}"/>
+    <rect x="65" y="100" width="70" height="80" rx="8" fill="#17191a"/>
+    <text x="100" y="113" text-anchor="middle" font-family="Jost,sans-serif" font-size="5" letter-spacing="1.2" fill="${m[0]}" opacity=".85">ALARM CHRONOGRAPH</text>
+    <rect x="71" y="120" width="58" height="36" rx="3" fill="#b5bf9f"/><rect x="71" y="120" width="58" height="12" fill="#fff" opacity=".12"/>
+    <text x="100" y="146" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="600" fill="#232720">10:10</text>
+    <text x="100" y="170" text-anchor="middle" font-family="Jost,sans-serif" font-size="5" letter-spacing="1.5" fill="${m[0]}" opacity=".6">WATER RESIST</text></svg>`;
+    return s;
+  }
+  s+=`<rect x="70" y="72" width="60" height="22" rx="6" fill="url(#${u}c)"/><rect x="70" y="186" width="60" height="22" rx="6" fill="url(#${u}c)"/>`;
+  s+=`<rect x="158" y="130" width="12" height="20" rx="3" fill="url(#${u}c)"/>`;
+  if(o.chrono)s+=`<rect x="150" y="101" width="9" height="12" rx="2" fill="url(#${u}c)" transform="rotate(42 154 107)"/><rect x="150" y="167" width="9" height="12" rx="2" fill="url(#${u}c)" transform="rotate(-42 154 173)"/>`;
+  s+=`<circle cx="100" cy="140" r="62" fill="url(#${u}c)"/>`;
+  if(o.type==='sport'){s+=`<circle cx="100" cy="140" r="58" fill="#141517"/>`;for(let i=0;i<60;i+=5)s+=`<rect x="99" y="83.5" width="2" height="${i%15===0?6:4}" fill="${i===0?acc:'#d9d3c6'}" transform="rotate(${i*6} 100 140)"/>`;s+=`<circle cx="100" cy="140" r="50" fill="url(#${u}d)"/>`}
+  else{s+=`<circle cx="100" cy="140" r="56" fill="${m[2]}" opacity=".55"/><circle cx="100" cy="140" r="53" fill="url(#${u}c)"/><circle cx="100" cy="140" r="50" fill="url(#${u}d)"/>`}
+  const step=o.min?3:1;
+  for(let i=0;i<12;i+=step){const big=i%3===0;s+=`<rect x="${big?98.5:99.3}" y="${o.type==='sport'?95:94}" width="${big?3:1.4}" height="${big?11:7}" rx=".8" fill="${idx}" transform="rotate(${i*30} 100 140)"/>`}
+  if(!o.min)for(let i=0;i<60;i++){if(i%5)s+=`<rect x="99.6" y="91.5" width=".8" height="2" fill="${idx}" opacity=".45" transform="rotate(${i*6} 100 140)"/>`}
+  if(o.chrono){[[100,118],[80,146],[120,146]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="10" fill="#000" fill-opacity=".14" stroke="${idx}" stroke-opacity=".45" stroke-width=".7"/><path d="M${x} ${y}V${y-7}" stroke="${hand}" stroke-width="1"/>`})}
+  else if(o.type!=='sport'&&!o.min){s+=`<rect x="128" y="134" width="13" height="12" rx="1" fill="#fbfaf7" stroke="${m[1]}" stroke-width=".8"/><text x="134.5" y="143" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#222">${new Date().getDate()}</text>`}
+  if(o.type==='sport')s+=`<text x="100" y="168" text-anchor="middle" font-family="Jost,sans-serif" font-size="5" letter-spacing="1.5" fill="${idx}" opacity=".7">200M</text>`;
+  const L=opts.live;
+  s+=`<g ${L?'id="hh"':''} transform="rotate(305 100 140)"><path d="M97.6 146 98.6 110 100 104 101.4 110 102.4 146Z" fill="${hand}"/></g>`;
+  s+=`<g ${L?'id="mm"':''} transform="rotate(60 100 140)"><path d="M98.4 148 99.2 96 100 92 100.8 96 101.6 148Z" fill="${hand}"/></g>`;
+  s+=`<g ${L?'id="ss"':''} transform="rotate(200 100 140)"><path d="M100 156V94" stroke="${acc}" stroke-width="1"/><circle cx="100" cy="153" r="2.4" fill="${acc}"/></g>`;
+  s+=`<circle cx="100" cy="140" r="3.6" fill="${hand}"/><circle cx="100" cy="140" r="1.4" fill="${acc}"/>`;
+  s+=`<path d="M58 124A50 50 0 0 1 124 96 58 58 0 0 0 62 138Z" fill="#fff" opacity=".09"/></svg>`;
+  return s;
+}
+
+function glassesSVG(o){
+  const u='g'+(++uid),m=METALS[o.metal||'gold'],L=o.lens||['#3c4a3a','#0f130f'],op=o.lensOp??.94;
+  const av=o.type==='aviator',fc=av?m[1]:(o.frame||'#141414');
+  const lens=av?'M28 120C28 106 42 102 62 102S94 106 94 118C94 141 84 163 62 163S28 142 28 120Z':'M26 110Q26 102 34 102H88Q96 102 95 110L93 141Q91 160 71 160H48Q28 160 27 141Z';
+  const one=`<path d="${av?'M29 112 7 103':'M27 108 6 100'}" stroke="${fc}" stroke-width="${av?3:6}" stroke-linecap="round"/><path d="${lens}" fill="url(#${u}l)" stroke="${fc}" stroke-width="${av?2.6:7}" stroke-linejoin="round"/><path d="M40 115Q50 107 68 109" stroke="#fff" stroke-opacity=".38" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+  return `<svg class="gl" viewBox="0 70 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${u}l" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${L[0]}" stop-opacity="${op}"/><stop offset="1" stop-color="${L[1]}" stop-opacity="${op}"/></linearGradient></defs>
+  ${one}<g transform="translate(200 0) scale(-1 1)">${one}</g>
+  ${av?`<path d="M94 115Q100 108 106 115" stroke="${fc}" stroke-width="2.6" fill="none"/><path d="M82 103Q100 97 118 103" stroke="${fc}" stroke-width="2.2" fill="none"/>`:`<path d="M95 110Q100 103 105 110" stroke="${fc}" stroke-width="6" fill="none"/>`}</svg>`;
+}
+
+const P=[
+ {id:1,brand:'Casio',name:'Vintage D187',price:5995,who:['men','women'],style:'classic',o:{type:'digital',metal:'steel',strap:'metal'}},
+ {id:2,brand:'Casio',name:'G-Shock G1830',price:26995,who:['men'],style:'sport',tag:'Bestseller',o:{type:'sport',metal:'black',strap:'rubber',dial:['#2b2d31','#0a0b0c'],idx:'#ece6d9',accent:'#c8302e'}},
+ {id:3,brand:'Titan',name:'Classique 95463WM01',price:7195,who:['men'],style:'classic',o:{metal:'gold',strap:'leather',strapC:'#4a2d1d',dial:['#f8f1e2','#dccfb2'],idx:'#5a4728'}},
+ {id:4,brand:'Seiko',name:'SUR601P1',price:35000,who:['men'],style:'classic',soldout:true,o:{metal:'steel',strap:'metal',dial:['#35557a','#0f1b2b'],idx:'#f2f2f2'}},
+ {id:5,brand:'Calvin Klein',name:'Minimal CK-25200217',price:15120,who:['women'],style:'fashion',o:{metal:'rose',strap:'metal',dial:['#fdf6f1','#ead6cb'],idx:'#7a4636',min:true}},
+ {id:6,brand:'Armani Exchange',name:'AX7183 Gift Set',price:15495,who:['men'],style:'fashion',tag:'New',o:{metal:'black',strap:'metal',chrono:true,dial:['#1d1e21','#050506'],idx:'#dcc39a',hand:'#efe6d4'}},
+ {id:7,brand:'Citizen',name:'Eco-Drive Classic',price:14500,who:['men'],style:'classic',o:{metal:'steel',strap:'leather',strapC:'#2b1a12',dial:['#fafafa','#d9d9d6'],idx:'#222'}},
+ {id:8,brand:'Tommy Hilfiger',name:'Decker Chronograph',price:12999,who:['men'],style:'sport',o:{metal:'steel',strap:'metal',chrono:true,dial:['#2a3f66','#0d1629'],idx:'#f2f2f2',accent:'#c8302e'}},
+ {id:9,brand:'Guess',name:'Crystal Bezel Ladies',price:13995,who:['women'],style:'fashion',tag:'New',o:{metal:'gold',strap:'metal',dial:['#f7e9cc','#d6bd8c'],idx:'#5a4728',min:true}},
+ {id:10,brand:'Titan',name:'Raga Ladies',price:9995,who:['women'],style:'fashion',o:{metal:'rose',strap:'leather',strapC:'#7a3b3b',dial:['#fff8f3','#ecd9cf'],idx:'#784434',min:true}},
+ {id:11,brand:'Ray-Ban',name:'Aviator Classic',price:9490,who:['men','women'],style:'classic',eye:true,o:{type:'aviator',metal:'gold',lens:['#4a5a44','#121812']}},
+ {id:12,brand:'Burberry',name:'Square Acetate Sunglasses',price:18990,who:['women'],style:'fashion',eye:true,tag:'New',o:{type:'square',frame:'#3a2417',lens:['#6b4a2e','#22150c']}},
+ {id:13,brand:'Fastrack',name:'Wayfarer UV400',price:1599,who:['men','women'],style:'sport',eye:true,o:{type:'square',frame:'#121212',lens:['#2b2e34','#08090b']}},
+ {id:14,brand:'Timex',name:'Weekender',price:4495,who:['men'],style:'classic',o:{metal:'steel',strap:'leather',strapC:'#4d5236',dial:['#fbfaf6','#e2dfd5'],idx:'#1d1d1d'}},
+ {id:15,brand:'Kenneth Cole',name:'Classic Gold Dress',price:8995,who:['men'],style:'classic',o:{metal:'gold',strap:'leather',strapC:'#141414',dial:['#2a2b2e','#0b0b0c'],idx:'#e8cf9c',hand:'#f1e3c2'}},
+ {id:16,brand:'Sonata',name:'Poze Ladies',price:2495,who:['women'],style:'classic',o:{metal:'steel',strap:'metal',dial:['#e9eef4','#b8c4d2'],idx:'#2a3a4e',min:true}},
+];
+const BRANDS=['Titan','Casio','Seiko','Citizen','Calvin Klein','Guess','Kenneth Cole','Tommy Hilfiger','Fastrack','Timex','Sonata','Ray-Ban','Burberry'];
+const art={};P.forEach(p=>art[p.id]=()=>watchSVG(p.o));
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const inr=n=>'₹'+n.toLocaleString('en-IN');
+const emi=n=>inr(Math.round(n/6));
+const state={tab:'all',sort:'feat',finder:null,cart:{},wish:new Set()};
+
+/* hero live watch */
+$('#heroWatch').innerHTML=watchSVG({metal:'gold',strap:'leather',strapC:'#24160f',dial:['#262b33','#06070a'],idx:'#dcc39a',hand:'#f1e8d6',accent:'#d2ad6f'},{live:true});
+const hh=$('#hh'),mm=$('#mm'),ss=$('#ss');
+(function tick(){const d=new Date(),ms=d.getMilliseconds(),s=d.getSeconds()+ms/1000,m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
+ hh.setAttribute('transform',`rotate(${h*30} 100 140)`);mm.setAttribute('transform',`rotate(${m*6} 100 140)`);ss.setAttribute('transform',`rotate(${s*6} 100 140)`);requestAnimationFrame(tick)})();
+
+/* marquee */
+const mq=BRANDS.concat(['Armani Exchange']).map(b=>`<span>${b}</span><span class="dot">◆</span>`).join('');
+$('#brandMarquee .track').innerHTML=mq+mq;
+
+/* categories */
+const CATS=[
+ {t:'For Him',s:'Watches',f:'men',glow:'rgba(120,150,190,.30)',o:{metal:'steel',strap:'metal',dial:['#35557a','#0f1b2b'],idx:'#f2f2f2'}},
+ {t:'For Her',s:'Watches',f:'women',glow:'rgba(214,150,125,.30)',o:{metal:'rose',strap:'metal',dial:['#fdf6f1','#ead6cb'],idx:'#7a4636',min:true}},
+ {t:'The Luxury Edit',s:'₹20,000 and above',f:'luxury',glow:'rgba(220,195,154,.32)',o:{metal:'gold',strap:'leather',strapC:'#24160f',chrono:true,dial:['#1d1e21','#050506'],idx:'#dcc39a',hand:'#efe6d4'}},
+ {t:'Sport & Tough',s:'G-Shock and more',f:'sport',glow:'rgba(200,48,46,.22)',o:{type:'sport',metal:'black',strap:'rubber',dial:['#2b2d31','#0a0b0c'],idx:'#ece6d9',accent:'#c8302e'}},
+ {t:'Sunglasses',s:'Ray-Ban · Burberry · Fastrack',f:'eyewear',glow:'rgba(110,140,100,.28)',o:{type:'aviator',metal:'gold',lens:['#4a5a44','#121812']}},
+ {t:'Opticals',s:'Frames + free eye test',f:'optical',glow:'rgba(243,238,229,.16)',o:{type:'square',frame:'#7a5236',lens:['#ffffff','#dfe6ea'],lensOp:.14}},
+];
+$('#cats').innerHTML=CATS.map((c,i)=>`<button class="tile rv" style="--glow:${c.glow};transition-delay:${i*60}ms" data-f="${c.f}"><div class="art">${watchSVG(c.o)}</div><div class="lbl"><div><h3>${c.t}</h3><small>${c.s}</small></div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></div></button>`).join('');
+$('#cats').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const f=t.dataset.f;
+ if(f==='optical'){$('#bService').value='Eye testing';$('#services').scrollIntoView();return}
+ if(f==='sport'){state.finder={who:null,style:'sport',budget:null};state.tab='all';syncTabs();render();$('#collection').scrollIntoView();return}
+ setTab(f);$('#collection').scrollIntoView()});
+
+/* brands grid */
+$('#bgrid').innerHTML=BRANDS.map(b=>`<div class="bcell" data-b="${b}">${b}</div>`).join('')+`<div class="bcell meta">+ Armani Exchange</div><div class="bcell meta">Authorised retailer</div>`;
+$('#bgrid').addEventListener('click',e=>{const c=e.target.closest('[data-b]');if(!c)return;openSearch(c.dataset.b)});
+
+/* collection */
+function list(){
+ let a=P.slice();const f=state.finder;
+ if(f){a=a.filter(p=>!p.eye);
+   const by=(arr,fn)=>arr.filter(fn);
+   let r=a;if(f.who&&f.who!=='any')r=by(r,p=>p.who.includes(f.who));
+   if(f.budget)r=by(r,p=>f.budget==='lt10'?p.price<10000:f.budget==='10to20'?p.price>=10000&&p.price<=20000:p.price>20000);
+   let withStyle=f.style?by(r,p=>p.style===f.style):r;
+   a=withStyle.length?withStyle:r;
+ }else{const t=state.tab;
+   if(t==='men')a=a.filter(p=>!p.eye&&p.who.includes('men'));
+   else if(t==='women')a=a.filter(p=>!p.eye&&p.who.includes('women'));
+   else if(t==='eyewear')a=a.filter(p=>p.eye);
+   else if(t==='luxury')a=a.filter(p=>p.price>=20000);
+   else if(t==='under10')a=a.filter(p=>p.price<10000);
+ }
+ if(state.sort==='lo')a.sort((x,y)=>x.price-y.price);if(state.sort==='hi')a.sort((x,y)=>y.price-x.price);
+ return a;
+}
+function card(p,i){
+ const w=state.wish.has(p.id);
+ return `<article class="card rv" style="transition-delay:${(i%4)*70}ms">
+ <div class="media" data-act="quick" data-id="${p.id}">${art[p.id]()}${p.soldout?'<span class="tag so">Sold out</span>':p.tag?`<span class="tag">${p.tag}</span>`:''}
+  <div class="actions"><button data-act="quick" data-id="${p.id}">Quick view</button><button class="add" data-act="add" data-id="${p.id}" ${p.soldout?'disabled':''}>${p.soldout?'Notify me':'Add to bag'}</button></div></div>
+ <button class="wish ${w?'on':''}" data-act="wish" data-id="${p.id}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg></button>
+ <div class="info"><div class="br">${p.brand}</div><h3>${p.name}</h3><div class="price"><b>${inr(p.price)}</b><small>or ${emi(p.price)}/mo</small></div></div></article>`;
+}
+function render(){
+ const a=list();
+ $('#grid').innerHTML=a.length?a.map(card).join(''):'<div class="empty">Nothing here yet. Try another filter.</div>';
+ const f=state.finder;$('#finderNote').classList.toggle('on',!!f);
+ if(f){const parts=[f.who==='men'?'for him':f.who==='women'?'for her':f.who?'as a gift':'',f.style?f.style:'',f.budget==='lt10'?'under ₹10k':f.budget==='10to20'?'₹10k–20k':f.budget==='gt20'?'₹20k+':''].filter(Boolean).join(' · ');$('#finderTxt').textContent=`${a.length} match${a.length===1?'':'es'}${parts?' — '+parts:''}`}
+ observe();
+}
+function syncTabs(){$$('.tab').forEach(t=>t.classList.toggle('on',!state.finder&&t.dataset.t===state.tab))}
+function setTab(t){state.tab=t;state.finder=null;syncTabs();render()}
+$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setTab(t.dataset.t)});
+$('#sort').addEventListener('change',e=>{state.sort=e.target.value;render()});
+$('#clearFinder').addEventListener('click',()=>{state.finder=null;$$('.chip').forEach(c=>c.classList.remove('on'));setTab('all')});
+$$('[data-tab]').forEach(a=>a.addEventListener('click',()=>{setTab(a.dataset.tab);close()}));
+
+/* finder */
+const pick={who:null,style:null,budget:null};
+$$('.chips').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const k=g.dataset.k;
+ const was=c.classList.contains('on');g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));if(!was){c.classList.add('on');pick[k]=c.dataset.v}else pick[k]=null}));
+$('#findGo').addEventListener('click',()=>{state.finder={...pick};state.tab='all';syncTabs();render();$('#collection').scrollIntoView()});
+
+/* delegated product actions */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;e.stopPropagation();
+ const id=+b.dataset.id,p=P.find(x=>x.id===id),act=b.dataset.act;
+ if(act==='quick')openQuick(p);
+ if(act==='add'){if(p.soldout){toast(`We'll message you when ${p.name} is back.`);return}addToCart(id)}
+ if(act==='wish'){state.wish.has(id)?state.wish.delete(id):state.wish.add(id);$$(`.wish[data-id="${id}"]`).forEach(w=>w.classList.toggle('on',state.wish.has(id)));badge('#wishCount',state.wish.size);toast(state.wish.has(id)?`${p.name} saved to wishlist`:'Removed from wishlist')}
+ if(act==='inc'){state.cart[id]++;drawCart()}
+ if(act==='dec'){state.cart[id]--;if(state.cart[id]<=0)delete state.cart[id];drawCart()}
+ if(act==='rm'){delete state.cart[id];drawCart()}
+});
+
+/* cart */
+function addToCart(id){state.cart[id]=(state.cart[id]||0)+1;drawCart();close();openPanel('cart')}
+function drawCart(){
+ const ids=Object.keys(state.cart).map(Number),n=ids.reduce((s,i)=>s+state.cart[i],0);badge('#cartCount',n);
+ if(!ids.length){$('#cartBody').innerHTML='<div class="dempty"><h4>Your bag is empty</h4><p>Pieces you add will appear here.</p></div>';$('#cartFoot').innerHTML='';return}
+ let tot=0;
+ $('#cartBody').innerHTML=ids.map(i=>{const p=P.find(x=>x.id===i),q=state.cart[i];tot+=p.price*q;
+  return `<div class="line"><div class="th">${art[i]()}</div><div><div class="br">${p.brand}</div><h4>${p.name}</h4><div class="qty"><button data-act="dec" data-id="${i}" aria-label="Decrease">−</button><span>${q}</span><button data-act="inc" data-id="${i}" aria-label="Increase">+</button></div></div><div><div>${inr(p.price*q)}</div><button class="rm" data-act="rm" data-id="${i}">Remove</button></div></div>`}).join('');
+ $('#cartFoot').innerHTML=`<div class="tot"><span>Subtotal</span><b>${inr(tot)}</b></div><small>Free insured shipping · No-cost EMI from ${emi(tot)}/mo</small><button class="btn btn-ink" data-demo="Secure checkout (UPI, cards, EMI, COD) is connected in the live build.">Checkout securely</button>`;
+}
+
+/* quick view */
+function openQuick(p){
+ const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+ $('#quickBox').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+ <div class="mmedia">${art[p.id]()}</div>
+ <div class="minfo"><div class="eyebrow">${p.brand}</div><h3>${p.name}</h3><div class="p">${inr(p.price)}</div><div class="emi">or ${emi(p.price)}/month with no-cost EMI · inclusive of taxes</div>
+ <ul><li>${ck}Original box, authenticity card &amp; brand warranty</li><li>${ck}Free insured shipping across India</li><li>${ck}${p.eye?'Free frame fitting &amp; adjustment in store':'Free battery check &amp; strap sizing in store'}</li><li>${ck}Pick up from our Bhilwara store, same day</li></ul>
+ <div class="mbtns">${p.soldout?`<button class="btn btn-ink" data-act="add" data-id="${p.id}">Notify me when back</button>`:`<button class="btn btn-ink" data-act="add" data-id="${p.id}">Add to bag</button>`}<button class="btn btn-wa" data-demo="Sends “Hi, I'm interested in ${p.brand} ${p.name}” to the store's WhatsApp in the live build.">Ask on WhatsApp</button></div></div>`;
+ openPanel('quick');
+}
+
+/* search */
+function openSearch(q=''){openPanel('search');const i=$('#sInput');i.value=q;doSearch();setTimeout(()=>i.focus(),300)}
+function doSearch(){const q=$('#sInput').value.trim().toLowerCase();
+ const r=q?P.filter(p=>(p.brand+' '+p.name+' '+(p.eye?'sunglasses eyewear glasses':'watch')).toLowerCase().includes(q)):[];
+ $('#sRes').innerHTML=r.map(p=>`<button data-act="quick" data-id="${p.id}"><div class="th">${art[p.id]()}</div><div><small>${p.brand}</small><b>${p.name}</b><small style="letter-spacing:0;text-transform:none;margin-top:4px">${inr(p.price)}</small></div></button>`).join('');
+ $('#sHint').textContent=q&&!r.length?'No matches in this sample catalogue. Try “Titan” or “aviator”.':q?'':'Popular: Casio · Titan · Seiko · Ray-Ban · Armani Exchange';}
+$('#sInput').addEventListener('input',doSearch);
+
+/* panels */
+let openId=null;
+function openPanel(id){close(true);openId=id;$('#'+id).classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden'}
+function close(keep){if(openId){$('#'+openId).classList.remove('on');openId=null}if(!keep){$('#scrim').classList.remove('on');document.body.style.overflow=''}}
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.open;if(id==='search')openSearch();else{if(id==='cart')drawCart();openPanel(id)}}));
+document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===$('#scrim')||e.target===$('#quick'))close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$$('#mnav a').forEach(a=>a.addEventListener('click',()=>close()));
+$('#wishBtn').addEventListener('click',()=>{if(!state.wish.size){toast('Tap the heart on any piece to save it here.');return}state.finder=null;state.tab='all';syncTabs();const ids=[...state.wish];$('#grid').innerHTML=P.filter(p=>ids.includes(p.id)).map(card).join('');$('#finderNote').classList.add('on');$('#finderTxt').textContent=`Your wishlist · ${ids.length} saved`;observe();$('#collection').scrollIntoView()});
+
+/* demo actions & forms */
+let tt;function toast(m){$('#toastTxt').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
+document.addEventListener('click',e=>{const d=e.target.closest('[data-demo]');if(d)toast('Concept demo · '+d.dataset.demo)});
+function badge(sel,n){const b=$(sel);b.textContent=n;b.classList.toggle('on',n>0)}
+$('#bookForm').addEventListener('submit',e=>{e.preventDefault();toast(`Concept demo · ${$('#bService').value} request would go to the store's WhatsApp & dashboard.`);e.target.reset()});
+$('#clubForm').addEventListener('submit',e=>{e.preventDefault();toast('Concept demo · number would be added to the WhatsApp broadcast list.');e.target.reset()});
+const dt=$('#bDate');dt.min=new Date().toISOString().slice(0,10);
+
+/* reveal */
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
+function observe(){$$('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
+render();drawCart();observe();
+</script>
+</body>
+</html>

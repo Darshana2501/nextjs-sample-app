@@ -1,108 +1,44 @@
+
 import Head from "next/head";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 
-const EMPTY_FORM = { name: "", email: "" };
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PAGE_SIZE = 8;
-
-const AVATAR_COLORS = [
-  "from-blue-500 to-indigo-500",
-  "from-purple-500 to-pink-500",
-  "from-emerald-500 to-teal-500",
-  "from-orange-500 to-red-500",
-  "from-cyan-500 to-blue-500",
-];
-
-const COLUMNS = [
-  { key: "name", label: "User", sortable: true },
-  { key: "email", label: "Email", sortable: true, className: "hidden md:table-cell" },
-  { key: "createdAt", label: "Joined", sortable: true, className: "hidden w-40 sm:table-cell" },
-];
-
-function initials(name) {
-  return name
-    .trim()
-    .split(/\s+/)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-}
-
-function avatarColor(name) {
-  let sum = 0;
-  for (const ch of name) sum += ch.charCodeAt(0);
-  return AVATAR_COLORS[sum % AVATAR_COLORS.length];
-}
-
-function formatDate(value) {
-  if (!value) return "—";
-  return new Date(value).toLocaleDateString("en-IN", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-  });
-}
-
-function isNew(value) {
-  if (!value) return false;
-  return Date.now() - new Date(value).getTime() < 24 * 60 * 60 * 1000;
-}
-
-function SortIcon({ active, dir }) {
-  return (
-    <span className={`ml-1 inline-flex flex-col text-[8px] leading-[8px] ${active ? "text-indigo-600" : "text-gray-300"}`}>
-      <span className={active && dir === "asc" ? "" : "opacity-40"}>▲</span>
-      <span className={active && dir === "desc" ? "" : "opacity-40"}>▼</span>
-    </span>
-  );
-}
-
-function EditIcon() {
-  return (
-    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M16.862 4.487a2.1 2.1 0 113 3L8.5 18.85 4 20l1.15-4.5L16.862 4.487z" />
-    </svg>
-  );
-}
-
-function TrashIcon() {
-  return (
-    <svg className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" d="M6 7h12M9 7V5a1 1 0 011-1h4a1 1 0 011 1v2m2 0v12a2 2 0 01-2 2H8a2 2 0 01-2-2V7" />
-    </svg>
-  );
-}
+const EMPTY_FORM = {
+  fullName: "",
+  email: "",
+  mobile: "",
+  password: ""
+};
 
 export default function Users() {
   const [users, setUsers] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
-  const [errors, setErrors] = useState({});
   const [editingId, setEditingId] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [search, setSearch] = useState("");
-  const [sort, setSort] = useState({ key: "createdAt", dir: "desc" });
-  const [page, setPage] = useState(1);
+  const [toast, setToast] = useState("");
   const [deleteTarget, setDeleteTarget] = useState(null);
-  const [toast, setToast] = useState(null);
-  const nameInputRef = useRef(null);
-  const toastTimer = useRef(null);
 
-  function showToast(message, type = "success") {
-    clearTimeout(toastTimer.current);
-    setToast({ message, type });
-    toastTimer.current = setTimeout(() => setToast(null), 3000);
+  // NOTIFICATION
+  function notify(message) {
+    setToast(message);
+    setTimeout(() => setToast(""), 3000);
   }
 
+  // GET USERS
   async function loadUsers() {
     try {
       const res = await fetch("/api/users");
       const json = await res.json();
-      if (json.success) setUsers(json.data);
-      else showToast(json.message, "error");
-    } catch {
-      showToast("Could not connect to the server", "error");
+
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || "Unable to load users");
+      }
+
+      setUsers(json.data);
+    } catch (error) {
+      notify(error.message);
     } finally {
       setLoading(false);
     }
@@ -110,520 +46,661 @@ export default function Users() {
 
   useEffect(() => {
     loadUsers();
-    return () => clearTimeout(toastTimer.current);
   }, []);
 
-  function validate() {
-    const next = {};
-    if (!form.name.trim()) next.name = "Name is required";
-    if (!form.email.trim()) next.email = "Email is required";
-    else if (!EMAIL_RE.test(form.email)) next.email = "Enter a valid email";
-    setErrors(next);
-    return Object.keys(next).length === 0;
-  }
-
+  // ADD AND UPDATE USER
   async function handleSubmit(e) {
     e.preventDefault();
-    if (!validate()) return;
+
+    if (
+      !form.fullName.trim() ||
+      !form.email.trim() ||
+      !form.mobile.trim() ||
+      (!editingId && !form.password)
+    ) {
+      notify("Please fill all required fields");
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      notify("Enter a valid email address");
+      return;
+    }
+
+    if (!/^\d{10}$/.test(form.mobile)) {
+      notify("Enter a valid 10-digit mobile number");
+      return;
+    }
 
     setSaving(true);
+
     try {
-      const res = await fetch(
-        editingId ? `/api/users/${editingId}` : "/api/users",
-        {
-          method: editingId ? "PUT" : "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            name: form.name.trim(),
-            email: form.email.trim(),
-          }),
-        }
-      );
+      const url = editingId
+        ? `/api/users/${editingId}`
+        : "/api/users";
+
+      const res = await fetch(url, {
+        method: editingId ? "PUT" : "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify(form)
+      });
+
       const json = await res.json();
 
-      if (!json.success) {
-        showToast(json.message, "error");
-        return;
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || "Operation failed");
       }
 
-      showToast(editingId ? "User updated successfully" : "User added successfully");
-      resetForm();
-      loadUsers();
-    } catch {
-      showToast("Something went wrong, please try again", "error");
+      notify(json.message);
+
+      setForm(EMPTY_FORM);
+      setEditingId(null);
+
+      await loadUsers();
+
+    } catch (error) {
+      notify(error.message);
     } finally {
       setSaving(false);
     }
   }
 
-  function resetForm() {
-    setForm(EMPTY_FORM);
-    setErrors({});
-    setEditingId(null);
-  }
-
+  // EDIT USER
   function handleEdit(user) {
     setEditingId(user._id);
-    setForm({ name: user.name, email: user.email });
-    setErrors({});
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    nameInputRef.current?.focus();
+
+    setForm({
+      fullName: user.fullName,
+      email: user.email,
+      mobile: user.mobile,
+      password: ""
+    });
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
   }
 
-  async function confirmDelete() {
-    const user = deleteTarget;
-    setDeleteTarget(null);
-
+  // DELETE USER
+  async function handleDelete() {
     try {
-      const res = await fetch(`/api/users/${user._id}`, { method: "DELETE" });
+      const res = await fetch(
+        `/api/users/${deleteTarget._id}`,
+        { method: "DELETE" }
+      );
+
       const json = await res.json();
-      if (!json.success) {
-        showToast(json.message, "error");
-        return;
+
+      if (!res.ok || !json.success) {
+        throw new Error(json.message || "Delete failed");
       }
-      if (editingId === user._id) resetForm();
-      showToast(`${user.name} was deleted`);
-      loadUsers();
-    } catch {
-      showToast("Could not delete the user", "error");
+
+      notify(json.message);
+      setDeleteTarget(null);
+
+      if (editingId === deleteTarget._id) {
+        resetForm();
+      }
+
+      await loadUsers();
+
+    } catch (error) {
+      notify(error.message);
     }
   }
 
-  function toggleSort(key) {
-    setSort((prev) =>
-      prev.key === key
-        ? { key, dir: prev.dir === "asc" ? "desc" : "asc" }
-        : { key, dir: "asc" }
-    );
+  // RESET FORM
+  function resetForm() {
+    setForm(EMPTY_FORM);
+    setEditingId(null);
   }
 
-  const query = search.trim().toLowerCase();
+  // SEARCH USERS
+  const filteredUsers = users.filter(user =>
+    [user.fullName, user.email, user.mobile]
+      .some(value =>
+        String(value || "")
+          .toLowerCase()
+          .includes(search.toLowerCase())
+      )
+  );
 
-  const sortedUsers = useMemo(() => {
-    const filtered = query
-      ? users.filter(
-          (u) =>
-            u.name.toLowerCase().includes(query) ||
-            u.email.toLowerCase().includes(query)
-        )
-      : users;
-
-    const factor = sort.dir === "asc" ? 1 : -1;
-    return [...filtered].sort((a, b) => {
-      const av = a[sort.key] ?? "";
-      const bv = b[sort.key] ?? "";
-      if (sort.key === "createdAt") {
-        return (new Date(av).getTime() - new Date(bv).getTime()) * factor;
-      }
-      return String(av).localeCompare(String(bv)) * factor;
-    });
-  }, [users, query, sort]);
-
-  const totalPages = Math.max(1, Math.ceil(sortedUsers.length / PAGE_SIZE));
-  const currentPage = Math.min(page, totalPages);
-  const pageStart = (currentPage - 1) * PAGE_SIZE;
-  const pageUsers = sortedUsers.slice(pageStart, pageStart + PAGE_SIZE);
-  const newToday = users.filter((u) => isNew(u.createdAt)).length;
-
-  const inputClass = (field) =>
-    `w-full rounded-xl border bg-white px-4 py-3 text-gray-800 placeholder-gray-400 transition focus:outline-none focus:ring-4 ${
-      errors[field]
-        ? "border-red-400 focus:ring-red-100"
-        : "border-gray-200 focus:border-indigo-500 focus:ring-indigo-100"
-    }`;
+  // NEW USERS TODAY
+  const newToday = users.filter(user =>
+    user.createdAt &&
+    new Date(user.createdAt).toDateString() ===
+    new Date().toDateString()
+  ).length;
 
   return (
     <>
       <Head>
-        <title>Users | CRUD</title>
+        <title>Users | Management Dashboard</title>
       </Head>
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50 to-purple-100 px-4 py-10">
-        <div className="mx-auto w-full max-w-5xl">
-          {/* Header */}
-          <div className="mb-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-            <div>
-              <Link
-                href="/dashboard"
-                className="mb-3 inline-flex items-center gap-1 text-sm font-medium text-gray-500 transition hover:text-indigo-600"
-              >
-                ← Back to dashboard
-              </Link>
-              <p className="mb-1 text-sm font-semibold uppercase tracking-widest text-indigo-500">
-                Management
-              </p>
-              <h1 className="text-4xl font-extrabold tracking-tight text-gray-900">
-                Users
-              </h1>
-              <p className="mt-1 text-gray-500">
-                Add, edit and manage all your users in one place.
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <div className="rounded-2xl border border-white/60 bg-white/80 px-5 py-3 shadow-sm backdrop-blur">
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                  Total users
-                </p>
-                <p className="text-2xl font-bold text-indigo-600">{users.length}</p>
-              </div>
-              <div className="rounded-2xl border border-white/60 bg-white/80 px-5 py-3 shadow-sm backdrop-blur">
-                <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
-                  New today
-                </p>
-                <p className="text-2xl font-bold text-emerald-600">{newToday}</p>
-              </div>
-            </div>
-          </div>
+      <main className="min-h-screen bg-[#f4f6fc] px-3 py-5 sm:px-6 sm:py-8 lg:px-10">
 
-          {/* Form card */}
-          <form
-            onSubmit={handleSubmit}
-            noValidate
-            className={`mb-6 rounded-2xl border bg-white p-6 shadow-lg transition ${
-              editingId ? "border-amber-300 ring-4 ring-amber-100" : "border-gray-100"
-            }`}
-          >
-            <div className="mb-5 flex items-center justify-between">
+        <div className="mx-auto w-full max-w-7xl">
+
+          {/* HEADER */}
+          <header className="mb-6 overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-indigo-950 to-indigo-800 p-5 text-white shadow-xl sm:mb-8 sm:p-8">
+
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+
               <div>
-                <h2 className="text-lg font-semibold text-gray-900">
-                  {editingId ? "Edit user" : "Add a new user"}
+                <Link
+                  href="/dashboard"
+                  className="mb-4 inline-flex items-center gap-2 text-sm font-medium text-indigo-200 transition hover:text-white sm:mb-5"
+                >
+                  ← Back to dashboard
+                </Link>
+
+                <div className="mb-3 flex items-center gap-3">
+
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-xl sm:h-12 sm:w-12 sm:text-2xl">
+                    👥
+                  </div>
+
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-200">
+                      Management
+                    </p>
+
+                    <h1 className="text-2xl font-extrabold sm:text-4xl">
+                      Users
+                    </h1>
+                  </div>
+
+                </div>
+
+                <p className="max-w-lg text-sm leading-6 text-indigo-100 sm:text-base">
+                  Add, edit and manage all your users in one place.
+                </p>
+              </div>
+
+              {/* STATISTICS */}
+              <div className="grid grid-cols-2 gap-2.5 sm:min-w-[300px] sm:gap-3">
+
+                <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm sm:p-4">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-xs font-medium text-indigo-100">
+                      Total Users
+                    </span>
+                    <span>👤</span>
+                  </div>
+
+                  <p className="text-2xl font-bold sm:text-3xl">
+                    {users.length}
+                  </p>
+
+                  <p className="mt-1 text-xs text-indigo-200">
+                    Registered users
+                  </p>
+                </div>
+
+                <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm sm:p-4">
+                  <div className="mb-2 flex items-center justify-between">
+                    <span className="text-xs font-medium text-indigo-100">
+                      New Today
+                    </span>
+                    <span>✨</span>
+                  </div>
+
+                  <p className="text-2xl font-bold sm:text-3xl">
+                    {newToday}
+                  </p>
+
+                  <p className="mt-1 text-xs text-indigo-200">
+                    Today&apos;s registrations
+                  </p>
+                </div>
+
+              </div>
+            </div>
+          </header>
+
+          {/* ADD / EDIT USER FORM */}
+          <section className="mb-6 overflow-hidden rounded-3xl border border-indigo-100 bg-white shadow-xl shadow-indigo-100/50 sm:mb-8">
+
+            <div className="border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-purple-50 px-5 py-5 sm:px-8 sm:py-6">
+
+              <div className="flex items-center gap-3.5 sm:gap-4">
+
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xl text-white shadow-lg sm:h-14 sm:w-14 sm:text-2xl">
+                  {editingId ? "✏️" : "＋"}
+                </div>
+
+                <div>
+                  <h2 className="text-lg font-extrabold text-slate-800 sm:text-xl">
+                    {editingId ? "Edit User Details" : "Add a New User"}
+                  </h2>
+
+                  <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                    Enter the user information below
+                  </p>
+                </div>
+
+              </div>
+            </div>
+
+            <form
+              onSubmit={handleSubmit}
+              className="p-5 sm:p-8"
+            >
+
+              <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
+
+                {/* FULL NAME */}
+                <div>
+                  <label className="mb-2 block text-sm font-bold text-slate-700">
+                    Full Name <span className="text-red-500">*</span>
+                  </label>
+
+                  <input
+                    type="text"
+                    placeholder="Enter full name"
+                    value={form.fullName}
+                    onChange={e =>
+                      setForm({
+                        ...form,
+                        fullName: e.target.value
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    required
+                  />
+                </div>
+
+                {/* EMAIL */}
+                <div>
+                  <label className="mb-2 block text-sm font-bold text-slate-700">
+                    Email Address <span className="text-red-500">*</span>
+                  </label>
+
+                  <input
+                    type="email"
+                    placeholder="Enter email address"
+                    value={form.email}
+                    onChange={e =>
+                      setForm({
+                        ...form,
+                        email: e.target.value
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    required
+                  />
+                </div>
+
+                {/* MOBILE */}
+                <div>
+                  <label className="mb-2 block text-sm font-bold text-slate-700">
+                    Mobile Number <span className="text-red-500">*</span>
+                  </label>
+
+                  <input
+                    type="tel"
+                    maxLength={10}
+                    placeholder="Enter mobile number"
+                    value={form.mobile}
+                    onChange={e =>
+                      setForm({
+                        ...form,
+                        mobile: e.target.value.replace(/\D/g, "")
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    required
+                  />
+                </div>
+
+                {/* PASSWORD */}
+                <div>
+                  <label className="mb-2 block text-sm font-bold text-slate-700">
+                    Password <span className="text-red-500">*</span>
+                  </label>
+
+                  <input
+                    type="password"
+                    placeholder={
+                      editingId
+                        ? "Leave blank to keep existing password"
+                        : "Enter password"
+                    }
+                    value={form.password}
+                    onChange={e =>
+                      setForm({
+                        ...form,
+                        password: e.target.value
+                      })
+                    }
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    required={!editingId}
+                    minLength={8}
+                  />
+
+                  {editingId && (
+                    <p className="mt-1.5 text-xs text-slate-400">
+                      Leave blank to keep the existing password.
+                    </p>
+                  )}
+                </div>
+
+              </div>
+
+              {/* FORM BUTTONS */}
+              <div className="mt-8 flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-6 sm:flex-row">
+
+                {editingId && (
+                  <button
+                    type="button"
+                    onClick={resetForm}
+                    className="rounded-xl border border-slate-300 bg-white px-7 py-3 font-semibold text-slate-600 transition hover:bg-slate-100"
+                  >
+                    Cancel
+                  </button>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={saving}
+                  className="rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-9 py-3 font-bold text-white shadow-lg shadow-indigo-200 transition hover:-translate-y-0.5 hover:shadow-xl disabled:opacity-60"
+                >
+                  {saving
+                    ? "Saving..."
+                    : editingId
+                      ? "Update User"
+                      : "＋ Add User"}
+                </button>
+
+              </div>
+            </form>
+          </section>
+
+          {/* ALL USERS TABLE */}
+          <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
+
+            {/* TABLE HEADER */}
+            <div className="flex flex-col justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/50 p-5 sm:flex-row sm:items-center sm:gap-5 sm:px-8 sm:py-6">
+
+              <div>
+                <h2 className="text-xl font-extrabold text-slate-800">
+                  All Users
                 </h2>
-                <p className="text-sm text-gray-400">
-                  {editingId
-                    ? "Update the details and save your changes."
-                    : "Fill in the details below to create a user."}
+
+                <p className="mt-1 text-sm text-slate-500">
+                  {filteredUsers.length} users found
                 </p>
               </div>
-              {editingId && (
-                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-700">
-                  Editing
+
+              {/* SEARCH */}
+              <div className="relative w-full sm:max-w-sm">
+
+                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+                  🔍
                 </span>
-              )}
-            </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="mb-1 block text-sm font-medium text-gray-600">
-                  Full name
-                </label>
                 <input
-                  ref={nameInputRef}
                   type="text"
-                  placeholder="e.g. Darshana Bachhav"
-                  value={form.name}
-                  onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className={inputClass("name")}
+                  placeholder="Search users..."
+                  value={search}
+                  onChange={e => setSearch(e.target.value)}
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                 />
-                {errors.name && (
-                  <p className="mt-1 text-sm text-red-500">{errors.name}</p>
-                )}
               </div>
-              <div>
-                <label className="mb-1 block text-sm font-medium text-gray-600">
-                  Email address
-                </label>
-                <input
-                  type="email"
-                  placeholder="e.g. name@example.com"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className={inputClass("email")}
-                />
-                {errors.email && (
-                  <p className="mt-1 text-sm text-red-500">{errors.email}</p>
-                )}
-              </div>
+
             </div>
 
-            <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:justify-end">
-              {editingId && (
+            {/* USERS LIST / TABLE */}
+            {loading ? (
+              <div className="px-5 py-12 text-center text-sm text-slate-400">
+                <div className="flex flex-col items-center gap-3">
+                  <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-100 border-t-indigo-600"></div>
+                  Loading users...
+                </div>
+              </div>
+            ) : filteredUsers.length === 0 ? (
+              <div className="px-5 py-14 text-center text-slate-400">
+                <div className="flex flex-col items-center">
+                  <span className="mb-3 text-4xl">👥</span>
+
+                  <p className="font-semibold text-slate-600">
+                    No users found
+                  </p>
+
+                  <p className="mt-1 text-xs">
+                    Add a new user or try another search.
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <>
+                {/* MOBILE CARD VIEW */}
+                <div className="divide-y divide-slate-100 md:hidden">
+                  {filteredUsers.map((user, index) => (
+                    <div key={user._id} className="space-y-4 p-4">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex min-w-0 items-center gap-3">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 font-bold text-white shadow-sm">
+                            {(user.fullName || "U")
+                              .charAt(0)
+                              .toUpperCase()}
+                          </div>
+                          <div className="min-w-0">
+                            <p className="truncate font-bold text-slate-800">
+                              {user.fullName}
+                            </p>
+                            <p className="mt-0.5 break-all text-xs text-slate-500">
+                              {user.email}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">
+                          #{index + 1}
+                        </span>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-xs">
+                        <div>
+                          <p className="font-medium text-slate-400">Mobile</p>
+                          <p className="mt-1 font-semibold text-slate-700">
+                            {user.mobile}
+                          </p>
+                        </div>
+                        <div className="min-w-0">
+                          <p className="font-medium text-slate-400">Password</p>
+                          <p className="mt-1 truncate font-mono tracking-widest text-slate-600">
+                            {user.password || "••••••••"}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex gap-2">
+                        <button
+                          type="button"
+                          onClick={() => handleEdit(user)}
+                          className="flex-1 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
+                        >
+                          ✏️ Edit
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setDeleteTarget(user)}
+                          className="flex-1 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-500 transition hover:bg-red-500 hover:text-white"
+                        >
+                          🗑️ Delete
+                        </button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* DESKTOP TABLE VIEW */}
+                <div className="hidden w-full overflow-x-auto md:block">
+
+                  <table className="w-full min-w-[850px] text-left text-sm">
+
+                    <thead>
+                      <tr className="bg-slate-900 text-xs uppercase tracking-wider text-white">
+
+                        <th className="px-5 py-5">#</th>
+                        <th className="px-5 py-5">Full Name</th>
+                        <th className="px-5 py-5">Email Address</th>
+                        <th className="px-5 py-5">Mobile Number</th>
+                        <th className="px-5 py-5">Password</th>
+                        <th className="px-5 py-5 text-right">Actions</th>
+
+                      </tr>
+                    </thead>
+
+                    <tbody className="divide-y divide-slate-100">
+                      {filteredUsers.map((user, index) => (
+                        <tr
+                          key={user._id}
+                          className="transition hover:bg-indigo-50/70"
+                        >
+
+                          <td className="px-5 py-5 font-semibold text-slate-400">
+                            {index + 1}
+                          </td>
+
+                          <td className="px-5 py-5">
+                            <div className="flex items-center gap-3">
+
+                              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 font-bold text-white shadow-sm">
+                                {(user.fullName || "U")
+                                  .charAt(0)
+                                  .toUpperCase()}
+                              </div>
+
+                              <span className="font-bold text-slate-800">
+                                {user.fullName}
+                              </span>
+
+                            </div>
+                          </td>
+
+                          <td className="px-5 py-5 text-slate-600">
+                            {user.email}
+                          </td>
+
+                          <td className="px-5 py-5 text-slate-600">
+                            {user.mobile}
+                          </td>
+
+                          <td className="px-5 py-5">
+                            <span className="rounded-lg bg-slate-100 px-3 py-2 font-mono text-xs tracking-widest text-slate-500">
+                              {user.password || "••••••••"}
+                            </span>
+                          </td>
+
+                          <td className="px-5 py-5">
+                            <div className="flex justify-end gap-2">
+
+                              {/* EDIT */}
+                              <button
+                                type="button"
+                                onClick={() => handleEdit(user)}
+                                className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
+                                title="Edit"
+                              >
+                                ✏️ Edit
+                              </button>
+
+                              {/* DELETE */}
+                              <button
+                                type="button"
+                                onClick={() => setDeleteTarget(user)}
+                                className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-500 transition hover:bg-red-500 hover:text-white"
+                                title="Delete"
+                              >
+                                🗑️ Delete
+                              </button>
+
+                            </div>
+                          </td>
+
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </>
+            )}
+
+            {/* TABLE FOOTER */}
+            <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 text-xs text-slate-500">
+              Showing {filteredUsers.length} of {users.length} users
+            </div>
+
+          </section>
+
+          <footer className="py-6 text-center text-xs text-slate-400">
+            User Management Dashboard
+          </footer>
+
+        </div>
+
+        {/* DELETE CONFIRMATION MODAL */}
+        {deleteTarget && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm">
+
+            <div className="w-full max-w-md rounded-3xl border border-white/50 bg-white p-6 shadow-2xl sm:p-8">
+
+              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-3xl">
+                🗑️
+              </div>
+
+              <h3 className="text-center text-xl font-bold text-slate-800">
+                Delete User?
+              </h3>
+
+              <p className="mt-3 text-center text-sm leading-6 text-slate-500">
+                Are you sure you want to delete{" "}
+                <span className="font-bold text-slate-800">
+                  {deleteTarget.fullName}
+                </span>
+                ? This action cannot be undone.
+              </p>
+
+              <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row">
+
                 <button
                   type="button"
-                  onClick={resetForm}
-                  className="rounded-xl border border-gray-200 px-6 py-3 font-semibold text-gray-600 transition hover:bg-gray-50"
+                  onClick={() => setDeleteTarget(null)}
+                  className="flex-1 rounded-xl border border-slate-200 px-5 py-3 text-sm font-semibold text-slate-600 transition hover:bg-slate-50"
                 >
                   Cancel
                 </button>
-              )}
-              <button
-                type="submit"
-                disabled={saving}
-                className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-8 py-3 font-semibold text-white shadow-lg shadow-indigo-200 transition hover:shadow-xl active:scale-95 disabled:cursor-not-allowed disabled:opacity-60"
-              >
-                {saving && (
-                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent" />
-                )}
-                {saving ? "Saving..." : editingId ? "Update user" : "Add user"}
-              </button>
-            </div>
-          </form>
 
-          {/* Table card */}
-          <div className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-lg">
-            {/* Toolbar */}
-            <div className="flex flex-col gap-3 border-b border-gray-100 p-5 sm:flex-row sm:items-center sm:justify-between">
-              <div>
-                <h2 className="text-lg font-semibold text-gray-900">All users</h2>
-                <p className="text-sm text-gray-400">
-                  {query
-                    ? `${sortedUsers.length} of ${users.length} users match`
-                    : `${users.length} users in total`}
-                </p>
-              </div>
-              <div className="relative w-full sm:w-72">
-                <svg
-                  className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
+                <button
+                  type="button"
+                  onClick={handleDelete}
+                  className="flex-1 rounded-xl bg-red-500 px-5 py-3 text-sm font-bold text-white shadow-lg shadow-red-100 transition hover:bg-red-600"
                 >
-                  <circle cx="11" cy="11" r="7" />
-                  <path strokeLinecap="round" d="M20 20l-3.5-3.5" />
-                </svg>
-                <input
-                  type="text"
-                  placeholder="Search by name or email..."
-                  value={search}
-                  onChange={(e) => {
-                    setSearch(e.target.value);
-                    setPage(1);
-                  }}
-                  className="w-full rounded-xl border border-gray-200 bg-gray-50 py-2.5 pl-10 pr-4 text-sm text-gray-800 placeholder-gray-400 transition focus:border-indigo-500 focus:bg-white focus:outline-none focus:ring-4 focus:ring-indigo-100"
-                />
+                  Yes, Delete
+                </button>
+
               </div>
             </div>
-
-            <div className="overflow-x-auto">
-              <table className="w-full table-fixed text-left text-sm">
-                <thead className="bg-gray-50 text-xs uppercase tracking-wider text-gray-500">
-                  <tr>
-                    <th scope="col" className="w-14 px-5 py-3 font-semibold">#</th>
-                    {COLUMNS.map((col) => (
-                      <th
-                        key={col.key}
-                        scope="col"
-                        className={`px-5 py-3 font-semibold ${col.className ?? ""}`}
-                        aria-sort={
-                          sort.key === col.key
-                            ? sort.dir === "asc" ? "ascending" : "descending"
-                            : "none"
-                        }
-                      >
-                        <button
-                          type="button"
-                          onClick={() => toggleSort(col.key)}
-                          className="inline-flex items-center uppercase tracking-wider transition hover:text-gray-800"
-                        >
-                          {col.label}
-                          <SortIcon active={sort.key === col.key} dir={sort.dir} />
-                        </button>
-                      </th>
-                    ))}
-                    <th scope="col" className="w-32 px-5 py-3 text-right font-semibold">
-                      Actions
-                    </th>
-                  </tr>
-                </thead>
-
-                <tbody className="divide-y divide-gray-100">
-                  {loading ? (
-                    [1, 2, 3, 4].map((n) => (
-                      <tr key={n} className="animate-pulse">
-                        <td className="px-5 py-4"><div className="h-3 w-4 rounded bg-gray-200" /></td>
-                        <td className="px-5 py-4">
-                          <div className="flex items-center gap-3">
-                            <div className="h-10 w-10 rounded-full bg-gray-200" />
-                            <div className="h-4 w-32 rounded bg-gray-200" />
-                          </div>
-                        </td>
-                        <td className="hidden px-5 py-4 md:table-cell"><div className="h-3 w-40 rounded bg-gray-100" /></td>
-                        <td className="hidden px-5 py-4 sm:table-cell"><div className="h-3 w-20 rounded bg-gray-100" /></td>
-                        <td className="px-5 py-4"><div className="ml-auto h-8 w-16 rounded bg-gray-100" /></td>
-                      </tr>
-                    ))
-                  ) : pageUsers.length === 0 ? (
-                    <tr>
-                      <td colSpan={5} className="px-5 py-16 text-center">
-                        <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-indigo-50 text-2xl">
-                          {query ? "🔎" : "📭"}
-                        </div>
-                        <p className="font-semibold text-gray-700">
-                          {query ? "No matching users" : "No users yet"}
-                        </p>
-                        <p className="mt-1 text-sm text-gray-400">
-                          {query
-                            ? `No user matches "${search}"`
-                            : "Use the form above to add your first user."}
-                        </p>
-                      </td>
-                    </tr>
-                  ) : (
-                    pageUsers.map((user, i) => (
-                      <tr
-                        key={user._id}
-                        className={`transition ${
-                          editingId === user._id
-                            ? "bg-amber-50"
-                            : "hover:bg-indigo-50/40"
-                        }`}
-                      >
-                        <td className="px-5 py-4 font-medium text-gray-400">
-                          {pageStart + i + 1}
-                        </td>
-                        <td className="px-5 py-4">
-                          <div className="flex min-w-0 items-center gap-3">
-                            <div
-                              className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br text-sm font-bold text-white shadow-sm ${avatarColor(
-                                user.name
-                              )}`}
-                            >
-                              {initials(user.name)}
-                            </div>
-                            <div className="min-w-0">
-                              <p className="flex items-center gap-2 truncate font-semibold text-gray-900">
-                                <span className="truncate">{user.name}</span>
-                                {isNew(user.createdAt) && (
-                                  <span className="shrink-0 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold uppercase text-emerald-700">
-                                    New
-                                  </span>
-                                )}
-                              </p>
-                              {/* Email shown under the name on small screens */}
-                              <p className="truncate text-xs text-gray-500 md:hidden">
-                                {user.email}
-                              </p>
-                            </div>
-                          </div>
-                        </td>
-                        <td className="hidden truncate px-5 py-4 text-gray-600 md:table-cell">
-                          <a href={`mailto:${user.email}`} className="hover:text-indigo-600">
-                            {user.email}
-                          </a>
-                        </td>
-                        <td className="hidden whitespace-nowrap px-5 py-4 text-gray-500 sm:table-cell">
-                          {formatDate(user.createdAt)}
-                        </td>
-                        <td className="px-5 py-4">
-                          <div className="flex justify-end gap-2">
-                            <button
-                              onClick={() => handleEdit(user)}
-                              title="Edit"
-                              aria-label={`Edit ${user.name}`}
-                              className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-600"
-                            >
-                              <EditIcon />
-                            </button>
-                            <button
-                              onClick={() => setDeleteTarget(user)}
-                              title="Delete"
-                              aria-label={`Delete ${user.name}`}
-                              className="rounded-lg border border-gray-200 p-2 text-gray-500 transition hover:border-red-200 hover:bg-red-50 hover:text-red-600"
-                            >
-                              <TrashIcon />
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                    ))
-                  )}
-                </tbody>
-              </table>
-            </div>
-
-            {/* Pagination */}
-            {!loading && sortedUsers.length > 0 && (
-              <div className="flex flex-col items-center justify-between gap-3 border-t border-gray-100 bg-gray-50/60 px-5 py-3 text-sm text-gray-500 sm:flex-row">
-                <p>
-                  Showing{" "}
-                  <span className="font-semibold text-gray-700">{pageStart + 1}</span>–
-                  <span className="font-semibold text-gray-700">
-                    {pageStart + pageUsers.length}
-                  </span>{" "}
-                  of <span className="font-semibold text-gray-700">{sortedUsers.length}</span>
-                </p>
-                <div className="flex items-center gap-1">
-                  <button
-                    onClick={() => setPage(currentPage - 1)}
-                    disabled={currentPage === 1}
-                    className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 font-medium transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    Prev
-                  </button>
-                  {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((n) => (
-                    <button
-                      key={n}
-                      onClick={() => setPage(n)}
-                      className={`h-8 min-w-8 rounded-lg px-2 font-medium transition ${
-                        n === currentPage
-                          ? "bg-indigo-600 text-white shadow"
-                          : "hover:bg-gray-100"
-                      }`}
-                    >
-                      {n}
-                    </button>
-                  ))}
-                  <button
-                    onClick={() => setPage(currentPage + 1)}
-                    disabled={currentPage === totalPages}
-                    className="rounded-lg border border-gray-200 bg-white px-3 py-1.5 font-medium transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    Next
-                  </button>
-                </div>
-              </div>
-            )}
           </div>
-        </div>
-      </div>
+        )}
 
-      {/* Delete confirmation modal */}
-      {deleteTarget && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm"
-          onClick={() => setDeleteTarget(null)}
-        >
-          <div
-            className="w-full max-w-sm rounded-2xl bg-white p-6 text-center shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-red-100 text-red-600">
-              <TrashIcon />
-            </div>
-            <h3 className="mb-2 text-xl font-bold text-gray-900">Delete user?</h3>
-            <p className="mb-6 text-gray-500">
-              <span className="font-semibold text-gray-700">{deleteTarget.name}</span>{" "}
-              will be permanently deleted. This action cannot be undone.
-            </p>
-            <div className="flex gap-3">
-              <button
-                onClick={() => setDeleteTarget(null)}
-                className="flex-1 rounded-xl border border-gray-200 py-3 font-semibold text-gray-600 transition hover:bg-gray-50"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={confirmDelete}
-                className="flex-1 rounded-xl bg-red-500 py-3 font-semibold text-white shadow-lg transition hover:bg-red-600 active:scale-95"
-              >
-                Delete
-              </button>
-            </div>
+        {/* TOAST MESSAGE */}
+        {toast && (
+          <div className="fixed bottom-5 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl border border-slate-700 bg-slate-900 px-5 py-4 text-center text-sm font-medium text-white shadow-2xl sm:bottom-8">
+            <span className="mr-2">●</span>
+            {toast}
           </div>
-        </div>
-      )}
+        )}
 
-      {/* Toast */}
-      {toast && (
-        <div
-          className={`fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 items-center gap-2 rounded-xl px-5 py-3 font-medium text-white shadow-2xl ${
-            toast.type === "error" ? "bg-red-500" : "bg-gray-900"
-          }`}
-        >
-          <span>{toast.type === "error" ? "✕" : "✓"}</span>
-          {toast.message}
-        </div>
-      )}
+      </main>
     </>
   );
 }
+
+
