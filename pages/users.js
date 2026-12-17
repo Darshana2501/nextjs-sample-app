@@ -19,6 +19,7 @@ export default function Users() {
   const [search, setSearch] = useState("");
   const [toast, setToast] = useState("");
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [showPassword, setShowPassword] = useState(false);
 
   // NOTIFICATION
   function notify(message) {
@@ -72,6 +73,17 @@ export default function Users() {
       return;
     }
 
+    // PASSWORD VALIDATION
+    if (
+      form.password &&
+      !/^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}$/.test(form.password)
+    ) {
+      notify(
+        "At least 8 characters, including a letter, number and special character."
+      );
+      return;
+    }
+
     setSaving(true);
 
     try {
@@ -97,6 +109,7 @@ export default function Users() {
 
       setForm(EMPTY_FORM);
       setEditingId(null);
+      setShowPassword(false);
 
       await loadUsers();
 
@@ -117,6 +130,8 @@ export default function Users() {
       mobile: user.mobile,
       password: ""
     });
+
+    setShowPassword(false);
 
     window.scrollTo({
       top: 0,
@@ -156,6 +171,7 @@ export default function Users() {
   function resetForm() {
     setForm(EMPTY_FORM);
     setEditingId(null);
+    setShowPassword(false);
   }
 
   // SEARCH USERS
@@ -363,24 +379,73 @@ export default function Users() {
                     Password <span className="text-red-500">*</span>
                   </label>
 
-                  <input
-                    type="password"
-                    placeholder={
-                      editingId
-                        ? "Leave blank to keep existing password"
-                        : "Enter password"
-                    }
-                    value={form.password}
-                    onChange={e =>
-                      setForm({
-                        ...form,
-                        password: e.target.value
-                      })
-                    }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
-                    required={!editingId}
-                    minLength={8}
-                  />
+                  <div className="relative">
+                    <input
+                      type={showPassword ? "text" : "password"}
+                      placeholder={
+                        editingId
+                          ? "Leave blank to keep existing password"
+                          : "Enter your password"
+                      }
+                      value={form.password}
+                      onChange={e =>
+                        setForm({
+                          ...form,
+                          password: e.target.value
+                        })
+                      }
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                      required={!editingId}
+                      minLength={8}
+                      pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
+                      title="At least 8 characters, including a letter, number and special character."
+                    />
+
+                    <button
+                      type="button"
+                      onClick={() => setShowPassword(!showPassword)}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500 transition hover:text-slate-800"
+                      aria-label={showPassword ? "Hide password" : "Show password"}
+                    >
+                      {showPassword ? (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M3 3l18 18" />
+                          <path d="M10.6 10.6a2 2 0 002.8 2.8" />
+                          <path d="M9.9 5.2A11 11 0 0112 5c5 0 9 7 9 7a15 15 0 01-3 3.8" />
+                          <path d="M6.2 6.2C3.5 8 2 12 2 12s4 7 10 7a10 10 0 004-.8" />
+                        </svg>
+                      ) : (
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          width="24"
+                          height="24"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        >
+                          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                          <circle cx="12" cy="12" r="3" />
+                        </svg>
+                      )}
+                    </button>
+                  </div>
+
+                  <p className="mt-1.5 text-xs text-slate-500">
+                    At least 8 characters, including a letter, number and special character.
+                  </p>
 
                   {editingId && (
                     <p className="mt-1.5 text-xs text-slate-400">
@@ -702,5 +767,6 @@ export default function Users() {
     </>
   );
 }
+
 
 

@@ -681,15 +681,11 @@ function watchSVG(o,opts={}){
   return s;
 }
 
+
 function glassesSVG(o){
-  const u='g'+(++uid),m=METALS[o.metal||'gold'],L=o.lens||['#3c4a3a','#0f130f'],op=o.lensOp??.94;
-  const av=o.type==='aviator',fc=av?m[1]:(o.frame||'#141414');
-  const lens=av?'M28 120C28 106 42 102 62 102S94 106 94 118C94 141 84 163 62 163S28 142 28 120Z':'M26 110Q26 102 34 102H88Q96 102 95 110L93 141Q91 160 71 160H48Q28 160 27 141Z';
-  const one=`<path d="${av?'M29 112 7 103':'M27 108 6 100'}" stroke="${fc}" stroke-width="${av?3:6}" stroke-linecap="round"/><path d="${lens}" fill="url(#${u}l)" stroke="${fc}" stroke-width="${av?2.6:7}" stroke-linejoin="round"/><path d="M40 115Q50 107 68 109" stroke="#fff" stroke-opacity=".38" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
-  return `<svg class="gl" viewBox="0 70 200 120" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="${u}l" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="${L[0]}" stop-opacity="${op}"/><stop offset="1" stop-color="${L[1]}" stop-opacity="${op}"/></linearGradient></defs>
-  ${one}<g transform="translate(200 0) scale(-1 1)">${one}</g>
-  ${av?`<path d="M94 115Q100 108 106 115" stroke="${fc}" stroke-width="2.6" fill="none"/><path d="M82 103Q100 97 118 103" stroke="${fc}" stroke-width="2.2" fill="none"/>`:`<path d="M95 110Q100 103 105 110" stroke="${fc}" stroke-width="6" fill="none"/>`}</svg>`;
+  return `<img src="https://ik.imagekit.io/darsh1725/tr:n-ik_ml_thumbnail/dashboard/watche3_lbPb_4exP.jpg" alt="Watch" style="width:100%;height:100%;object-fit:contain;">`;
 }
+
 
 const P=[
  {id:1,brand:'Casio',name:'Vintage D187',price:5995,who:['men','women'],style:'classic',o:{type:'digital',metal:'steel',strap:'metal'}},
