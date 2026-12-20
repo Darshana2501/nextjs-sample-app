@@ -1,27 +1,17 @@
 
-import fs from "fs";
-import path from "path";
-
-export default function Watches({ html }) {
+export default function Watches() {
   return (
-    <div
-      style={{ width: "100%", minHeight: "100vh" }}
-      dangerouslySetInnerHTML={{ __html: html }}
+    <iframe
+      src="/api/watches"
+      title="Watches Collection"
+      style={{
+        width: "100%",
+        height: "100vh",
+        border: "none",
+        display: "block",
+      }}
     />
   );
 }
 
-export async function getStaticProps() {
-  const filePath = path.join(
-    process.cwd(),
-    "views",
-    "watches.html"
-  );
-
-  const html = fs.readFileSync(filePath, "utf8");
-
-  return {
-    props: { html },
-  };
-}
 
