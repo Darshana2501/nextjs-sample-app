@@ -1,5 +1,6 @@
+
 import { useSession, signOut } from "next-auth/react";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/router";
 import Link from "next/link";
 import ImageUploader from "@/components/ImageUploader";
@@ -7,6 +8,7 @@ import ImageUploader from "@/components/ImageUploader";
 export default function Dashboard() {
   const { data: session, status } = useSession();
   const router = useRouter();
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
   useEffect(() => {
     if (status === "unauthenticated") {
@@ -16,7 +18,7 @@ export default function Dashboard() {
 
   if (status === "loading") {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-slate-950 text-white">
+      <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-white">
         <div className="text-center">
           <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-indigo-400 border-t-transparent" />
           <p className="text-slate-300">Loading your dashboard...</p>
@@ -31,101 +33,136 @@ export default function Dashboard() {
   const userEmail = session.user?.email || "Not available";
   const avatar = session.user?.image;
 
+  const closeSidebar = () => setIsSidebarOpen(false);
+
   return (
-    <div className="min-h-screen bg-slate-100 text-slate-800">
+    <div className="min-h-screen w-full bg-slate-100 text-slate-800">
+
+      {/* Mobile Sidebar Overlay */}
+      {isSidebarOpen && (
+        <button
+          type="button"
+          aria-label="Close sidebar"
+          onClick={closeSidebar}
+          className="fixed inset-0 z-20 bg-black/50 md:hidden"
+        />
+      )}
 
       {/* Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col bg-slate-950 text-white md:flex">
-        <div className="flex h-20 items-center gap-3 border-b border-white/10 px-7">
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500 text-xl font-bold shadow-lg shadow-indigo-500/30">
-            D
+      <aside
+        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-slate-950 text-white transition-transform duration-300 ease-in-out md:translate-x-0 ${
+          isSidebarOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <div className="flex h-20 shrink-0 items-center justify-between gap-3 border-b border-white/10 px-7">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-500 text-xl font-bold shadow-lg shadow-indigo-500/30">
+              D
+            </div>
+            <div>
+              <h1 className="text-xl font-bold tracking-wide">Dashboard</h1>
+              <p className="text-xs text-slate-400">WORKSPACE</p>
+            </div>
           </div>
-          <div>
-            <h1 className="text-xl font-bold tracking-wide">Dashboard</h1>
-            <p className="text-xs text-slate-400">WORKSPACE</p>
-          </div>
+
+          <button
+            type="button"
+            onClick={closeSidebar}
+            aria-label="Close sidebar"
+            className="text-2xl text-slate-300 hover:text-white md:hidden"
+          >
+            ×
+          </button>
         </div>
 
-        <nav className="flex-1 space-y-2 px-4 py-7">
-  <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-slate-500">
-    Main Menu
-  </p>
+        <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-7">
+          <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-slate-500">
+            Main Menu
+          </p>
 
-  <Link
-    href="/dashboard"
-    className="flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-white shadow-lg  transition-all duration-300 hover:bg-indigo-400 hover:shadow-indigo-500/30"
-  >
-    <span>▦</span>
-    Overview
-  </Link>
+          <Link
+            href="/dashboard"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 font-medium text-white shadow-lg transition-all duration-300 hover:bg-indigo-400 hover:shadow-indigo-500/30"
+          >
+            <span>▦</span>
+            Overview
+          </Link>
 
-  <a
-    href="#analytics"
-    className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
-  >
-    <span>▥</span>
-    Analytics
-  </a>
+          <a
+            href="#analytics"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
+          >
+            <span>▥</span>
+            Analytics
+          </a>
 
-  <a
-    href="#activity"
-    className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
-  >
-    <span>◷</span>
-    Activity
-  </a>
+          <a
+            href="#activity"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
+          >
+            <span>◷</span>
+            Activity
+          </a>
 
-  <a
-    href="#images"
-    className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
-  >
-    <span>▣</span>
-    Images
-  </a>
+          <a
+            href="#images"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
+          >
+            <span>▣</span>
+            Images
+          </a>
 
-  <Link
-    href="/users"
-    className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
-  >
-    <span>☷</span>
-    Users
-  </Link>
+          <Link
+            href="/users"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
+          >
+            <span>☷</span>
+            Users
+          </Link>
 
-  <Link
-  href="/catalog"
-  className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white"
->
-  <span>▤</span>
-  Catalog
-</Link>
+          <Link
+            href="/catalog"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white"
+          >
+            <span>▤</span>
+            Catalog
+          </Link>
 
-<Link
-  href="/watches"
-  className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white"
->
-  <span>⌚</span>
-  Watches
-</Link>
+          <Link
+            href="/watches"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white"
+          >
+            <span>⌚</span>
+            Watches
+          </Link>
 
-  <a
-    href="#profile"
-    className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
-  >
-    <span>♙</span>
-    My Profile
-  </a>
-</nav>
+          <a
+            href="#profile"
+            onClick={closeSidebar}
+            className="flex items-center gap-3 rounded-xl px-4 py-3 text-slate-400 transition-all duration-300 hover:bg-indigo-500 hover:text-white hover:shadow-lg hover:shadow-indigo-950/30"
+          >
+            <span>♙</span>
+            My Profile
+          </a>
+        </nav>
 
-        <div className="border-t border-white/10 p-5">
+        <div className="shrink-0 border-t border-white/10 p-5">
           <div className="mb-4 flex items-center gap-3 rounded-xl bg-white/5 p-3">
             {avatar ? (
               <img
                 src={avatar}
                 alt="Profile"
-                className="h-10 w-10 rounded-full object-cover"
+                className="h-10 w-10 shrink-0 rounded-full object-cover"
               />
             ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-500 font-bold">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-500 font-bold">
                 {userName.charAt(0).toUpperCase()}
               </div>
             )}
@@ -145,17 +182,36 @@ export default function Dashboard() {
       </aside>
 
       {/* Main Content */}
-      <main className="min-h-screen md:ml-64">
+      <main className="min-h-screen min-w-0 w-full overflow-visible md:ml-64 md:w-[calc(100%-16rem)]">
 
-        {/* Top Navigation */}
-        <header className="sticky top-0 z-10 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-5 backdrop-blur-md sm:px-8 lg:px-10">
-          <div>
-            <p className="text-sm text-slate-500">Workspace / Overview</p>
-            <h2 className="text-lg font-bold text-slate-900">Dashboard</h2>
+        {/* Sticky Top Navigation */}
+        <header className="sticky top-0 z-40 flex min-h-20 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 shadow-md sm:px-8 lg:px-10">
+
+          <div className="flex min-w-0 items-center gap-3">
+            {/* Mobile Menu Button */}
+            <button
+              type="button"
+              onClick={() => setIsSidebarOpen(true)}
+              aria-label="Open sidebar"
+              aria-expanded={isSidebarOpen}
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-white text-2xl text-slate-700 transition hover:bg-slate-100 md:hidden"
+            >
+              ☰
+            </button>
+
+            <div className="min-w-0">
+              <p className="text-xs text-slate-500 sm:text-sm">
+                Workspace / Overview
+              </p>
+              <h2 className="text-lg font-bold text-slate-900">
+                Dashboard
+              </h2>
+            </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden text-right sm:block">
+          {/* Account Overview - Always Visible */}
+          <div className="flex shrink-0 items-center gap-3">
+            <div className="block text-right">
               <p className="text-sm font-semibold text-slate-800">
                 {userName}
               </p>
@@ -166,26 +222,26 @@ export default function Dashboard() {
               <img
                 src={avatar}
                 alt="Profile"
-                className="h-11 w-11 rounded-full border-2 border-indigo-100 object-cover"
+                className="h-10 w-10 rounded-full border-2 border-indigo-100 object-cover sm:h-11 sm:w-11"
               />
             ) : (
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-indigo-100 font-bold text-indigo-700">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-bold text-indigo-700 sm:h-11 sm:w-11">
                 {userName.charAt(0).toUpperCase()}
               </div>
             )}
           </div>
         </header>
 
-        <div className="mx-auto max-w-7xl space-y-8 p-5 sm:p-8 lg:p-10">
+        <div className="mx-auto w-full max-w-7xl space-y-6 p-4 sm:space-y-8 sm:p-8 lg:p-10">
 
           {/* Welcome Banner */}
-          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-violet-600 p-7 text-white shadow-xl shadow-indigo-200 sm:p-10">
+          <section className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-indigo-700 via-indigo-600 to-violet-600 p-6 text-white shadow-xl shadow-indigo-200 sm:p-10">
             <div className="relative z-10 max-w-2xl">
-              <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium">
+              <span className="inline-block rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium">
                 ✨ PERSONAL WORKSPACE
               </span>
 
-              <h1 className="mt-5 text-3xl font-bold tracking-tight sm:text-4xl">
+              <h1 className="mt-5 break-words text-2xl font-bold tracking-tight sm:text-4xl">
                 Welcome back, {userName.split(" ")[0]}!
               </h1>
 
@@ -212,7 +268,7 @@ export default function Dashboard() {
 
           {/* Statistics */}
           <section id="analytics">
-            <div className="mb-5 flex items-center justify-between">
+            <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <h2 className="text-xl font-bold text-slate-900">
                   Overview
@@ -226,10 +282,11 @@ export default function Dashboard() {
               </span>
             </div>
 
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
+            <div className="grid min-w-0 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+
               {/* Card 1 */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex items-start justify-between">
+              <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium text-slate-500">
                       Account Status
@@ -238,19 +295,19 @@ export default function Dashboard() {
                       Active
                     </h3>
                   </div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-emerald-50 text-2xl text-emerald-600">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-2xl text-emerald-600">
                     ✓
                   </div>
                 </div>
                 <div className="mt-5 flex items-center gap-2 text-sm text-emerald-600">
-                  <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                  <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
                   Authenticated successfully
                 </div>
               </div>
 
               {/* Card 2 */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="flex items-start justify-between">
+              <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div className="flex items-start justify-between gap-3">
                   <div>
                     <p className="text-sm font-medium text-slate-500">
                       Authentication
@@ -259,7 +316,7 @@ export default function Dashboard() {
                       Secure
                     </h3>
                   </div>
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-indigo-50 text-2xl text-indigo-600">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-2xl text-indigo-600">
                     ♙
                   </div>
                 </div>
@@ -269,8 +326,8 @@ export default function Dashboard() {
               </div>
 
               {/* Card 3 */}
-              <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:col-span-2 xl:col-span-1">
-                <div className="flex items-start justify-between">
+              <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg sm:col-span-2 xl:col-span-1">
+                <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="text-sm font-medium text-slate-500">
                       Profile
@@ -291,12 +348,12 @@ export default function Dashboard() {
           </section>
 
           {/* Profile and Quick Actions */}
-          <section className="grid gap-6 lg:grid-cols-5">
+          <section className="grid min-w-0 gap-6 lg:grid-cols-5">
 
             {/* Profile Details */}
             <div
               id="profile"
-              className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-3"
+              className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 lg:col-span-3"
             >
               <div className="mb-6">
                 <h2 className="text-lg font-bold text-slate-900">
@@ -307,28 +364,28 @@ export default function Dashboard() {
                 </p>
               </div>
 
-              <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <div className="flex min-w-0 flex-col gap-5 sm:flex-row sm:items-center">
                 {avatar ? (
                   <img
                     src={avatar}
                     alt="User avatar"
-                    className="h-20 w-20 rounded-2xl object-cover ring-4 ring-indigo-50"
+                    className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-4 ring-indigo-50"
                   />
                 ) : (
-                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-indigo-100 text-3xl font-bold text-indigo-700 ring-4 ring-indigo-50">
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-indigo-100 text-3xl font-bold text-indigo-700 ring-4 ring-indigo-50">
                     {userName.charAt(0).toUpperCase()}
                   </div>
                 )}
 
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-xl font-bold text-slate-900">
+                  <h3 className="break-words text-xl font-bold text-slate-900">
                     {userName}
                   </h3>
                   <p className="mt-1 break-all text-sm text-slate-500">
                     {userEmail}
                   </p>
                   <span className="mt-3 inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-700">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                    <span className="h-2 w-2 shrink-0 rounded-full bg-emerald-500" />
                     Verified session
                   </span>
                 </div>
@@ -346,7 +403,7 @@ export default function Dashboard() {
             </div>
 
             {/* Quick Actions */}
-            <div className="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-sm lg:col-span-2">
+            <div className="min-w-0 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-sm sm:p-6 lg:col-span-2">
               <h2 className="text-lg font-bold text-slate-900">
                 Quick Actions
               </h2>
@@ -357,12 +414,12 @@ export default function Dashboard() {
               <div className="mt-6 space-y-3">
                 <button
                   onClick={() => router.push("/")}
-                  className="flex w-full items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-indigo-200 hover:bg-indigo-50/60"
+                  className="flex w-full min-w-0 items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-indigo-200 hover:bg-indigo-50/60"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-indigo-100 text-xl text-indigo-700">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-indigo-100 text-xl text-indigo-700">
                     ⌂
                   </span>
-                  <span className="flex-1">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-slate-800">
                       Home Page
                     </span>
@@ -370,17 +427,17 @@ export default function Dashboard() {
                       Visit your login page
                     </span>
                   </span>
-                  <span className="text-slate-400">→</span>
+                  <span className="shrink-0 text-slate-400">→</span>
                 </button>
 
                 <button
                   onClick={() => router.push("/dashboard")}
-                  className="flex w-full items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-indigo-200 hover:bg-indigo-50/60"
+                  className="flex w-full min-w-0 items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-indigo-200 hover:bg-indigo-50/60"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 text-xl text-violet-700">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-violet-100 text-xl text-violet-700">
                     ▦
                   </span>
-                  <span className="flex-1">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-slate-800">
                       Dashboard
                     </span>
@@ -388,17 +445,17 @@ export default function Dashboard() {
                       View account overview
                     </span>
                   </span>
-                  <span className="text-slate-400">→</span>
+                  <span className="shrink-0 text-slate-400">→</span>
                 </button>
 
                 <button
                   onClick={() => router.push("/users")}
-                  className="flex w-full items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-indigo-200 hover:bg-indigo-50/60"
+                  className="flex w-full min-w-0 items-center gap-4 rounded-xl border border-slate-200 p-4 text-left transition hover:border-indigo-200 hover:bg-indigo-50/60"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-100 text-xl text-emerald-700">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-xl text-emerald-700">
                     ☷
                   </span>
-                  <span className="flex-1">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-slate-800">
                       Manage Users
                     </span>
@@ -406,17 +463,17 @@ export default function Dashboard() {
                       Add, edit and delete users
                     </span>
                   </span>
-                  <span className="text-slate-400">→</span>
+                  <span className="shrink-0 text-slate-400">→</span>
                 </button>
 
                 <button
                   onClick={() => signOut({ callbackUrl: "/" })}
-                  className="flex w-full items-center gap-4 rounded-xl border border-red-100 p-4 text-left transition hover:bg-red-50"
+                  className="flex w-full min-w-0 items-center gap-4 rounded-xl border border-red-100 p-4 text-left transition hover:bg-red-50"
                 >
-                  <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-100 text-xl text-red-600">
+                  <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-red-100 text-xl text-red-600">
                     ↗
                   </span>
-                  <span className="flex-1">
+                  <span className="min-w-0 flex-1">
                     <span className="block text-sm font-semibold text-slate-800">
                       Sign Out
                     </span>
@@ -424,21 +481,26 @@ export default function Dashboard() {
                       End your current session
                     </span>
                   </span>
-                  <span className="text-slate-400">→</span>
+                  <span className="shrink-0 text-slate-400">→</span>
                 </button>
               </div>
             </div>
           </section>
 
           {/* Image Uploads (ImageKit) */}
-          <ImageUploader />
+          <div
+            id="images"
+            className="min-w-0 w-full overflow-hidden"
+          >
+            <ImageUploader />
+          </div>
 
           {/* Recent Activity */}
           <section
             id="activity"
-            className="overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
+            className="min-w-0 overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-sm"
           >
-            <div className="border-b border-slate-100 px-6 py-5">
+            <div className="border-b border-slate-100 px-5 py-5 sm:px-6">
               <h2 className="text-lg font-bold text-slate-900">
                 Recent Activity
               </h2>
@@ -447,7 +509,7 @@ export default function Dashboard() {
               </p>
             </div>
 
-            <div className="overflow-x-auto">
+            <div className="w-full overflow-x-auto">
               <table className="w-full min-w-[500px] text-left text-sm">
                 <thead className="bg-slate-50 text-xs uppercase tracking-wider text-slate-500">
                   <tr>
@@ -512,3 +574,5 @@ export default function Dashboard() {
     </div>
   );
 }
+
+

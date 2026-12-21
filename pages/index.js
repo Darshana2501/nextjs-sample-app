@@ -1,3 +1,4 @@
+
 import { useSession, signIn, signOut } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/router";
@@ -11,11 +12,10 @@ export default function Home() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
 
   const passwordPattern =
     /^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}$/;
-  const [showPassword, setShowPassword] = useState(false);
-
 
   async function handleLogin(e) {
     e.preventDefault();
@@ -34,12 +34,14 @@ export default function Home() {
     }
 
     setLoading(true);
+
     // Signup varun banavlelya account ne login (MongoDB madhe check hoto)
     const result = await signIn("credentials", {
       mobile,
       password,
       redirect: false,
     });
+
     setLoading(false);
 
     if (!result?.ok) {
@@ -53,8 +55,8 @@ export default function Home() {
   // Original login logic
   if (session.data == null) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-blue-100 via-white to-purple-100 px-4 py-8">
-        <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl">
+      <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-blue-100 via-white to-purple-100 px-4 py-6 sm:py-8">
+        <div className="w-full min-w-0 max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl sm:p-8">
 
           {/* Header */}
           <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-100 text-4xl">
@@ -70,7 +72,10 @@ export default function Home() {
           </p>
 
           {error && (
-            <p role="alert" className="mb-4 rounded-lg bg-red-50 p-3 text-left text-sm text-red-700">
+            <p
+              role="alert"
+              className="mb-4 rounded-lg bg-red-50 p-3 text-left text-sm text-red-700"
+            >
               {error}
             </p>
           )}
@@ -79,7 +84,7 @@ export default function Home() {
           <form onSubmit={handleLogin} className="space-y-5 text-left">
 
             {/* Mobile Number */}
-            <div>
+            <div className="min-w-0">
               <label
                 htmlFor="mobile"
                 className="mb-2 block text-sm font-semibold text-gray-700"
@@ -102,73 +107,70 @@ export default function Home() {
                 pattern="[6-9][0-9]{9}"
                 placeholder="Enter 10-digit mobile number"
                 required
-                className="w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                className="box-border w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
             </div>
 
             {/* Password */}
-            
-<div className="relative">
-  <input
-    id="password"
-    type={showPassword ? "text" : "password"}
-    autoComplete="current-password"
-    value={password}
-    onChange={(e) => setPassword(e.target.value)}
-    minLength={8}
-    pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
-    title="Password must contain at least 8 characters, one alphabet, one number, and one special character."
-    placeholder="Enter your password"
-    required
-    className="w-full rounded-xl border border-gray-300 px-4 py-3 pr-12 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-  />
+            <div className="relative min-w-0">
+              <input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                minLength={8}
+                pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
+                title="Password must contain at least 8 characters, one alphabet, one number, and one special character."
+                placeholder="Enter your password"
+                required
+                className="box-border w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 pr-12 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              />
 
-  <button
-    type="button"
-    onClick={() => setShowPassword(!showPassword)}
-    className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-4 text-gray-500 hover:text-blue-600"
-    aria-label={showPassword ? "Hide password" : "Show password"}
-    title={showPassword ? "Hide password" : "Show password"}
-  >
-    {showPassword ? (
-      // Eye-off icon
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M3 3l18 18" />
-        <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
-        <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.3 4.2 9 7-.3 1.1-1 2.3-2 3.3" />
-        <path d="M6.2 6.2C3.9 7.7 2.4 10 2 12c.7 2.8 4 7 10 7 1.2 0 2.3-.2 3.3-.6" />
-      </svg>
-    ) : (
-      // Eye icon
-      <svg
-        xmlns="http://www.w3.org/2000/svg"
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-      >
-        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
-        <circle cx="12" cy="12" r="3" />
-      </svg>
-    )}
-  </button>
-</div>
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute inset-y-0 right-0 flex cursor-pointer items-center px-4 text-gray-500 hover:text-blue-600"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                title={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M3 3l18 18" />
+                    <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8" />
+                    <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c5 0 8.3 4.2 9 7-.3 1.1-1 2.3-2 3.3" />
+                    <path d="M6.2 6.2C3.9 7.7 2.4 10 2 12c.7 2.8 4 7 10 7 1.2 0 2.3-.2 3.3-.6" />
+                  </svg>
+                ) : (
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                )}
+              </button>
+            </div>
 
             {/* Sign in Button */}
             <button
@@ -181,21 +183,21 @@ export default function Home() {
 
             {/* Forgot Password */}
             <div className="mt-3 text-right">
-            <Link
-             href="/forgot-password"
-             className="text-sm text flex items-center justify-center  font-semibold text-blue-600 hover:text-blue-800 hover:underline">
-              Forgot Password
+              <Link
+                href="/forgot-password"
+                className="flex items-center justify-center text-sm font-semibold text-blue-600 hover:text-blue-800 hover:underline"
+              >
+                Forgot Password
               </Link>
             </div>
-
-
-   
 
           </form>
 
           <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-gray-200" />
-            <span className="text-sm text-gray-400">Or Sign in with</span>
+            <span className="shrink-0 text-sm text-gray-400">
+              Or Sign in with
+            </span>
             <div className="h-px flex-1 bg-gray-200" />
           </div>
 
@@ -203,7 +205,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
-              className="rounded-xl border border-gray-300 px-3 py-3 font-medium transition hover:bg-gray-50"
+              className="min-w-0 rounded-xl border border-gray-300 px-3 py-3 font-medium transition hover:bg-gray-50"
             >
               Google
             </button>
@@ -211,7 +213,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => signIn("github", { callbackUrl: "/dashboard" })}
-              className="rounded-xl border border-gray-300 px-3 py-3 font-medium transition hover:bg-gray-50"
+              className="min-w-0 rounded-xl border border-gray-300 px-3 py-3 font-medium transition hover:bg-gray-50"
             >
               GitHub
             </button>
@@ -219,7 +221,10 @@ export default function Home() {
 
           <p className="mt-6 text-sm text-gray-600">
             Don&apos;t have an account?{" "}
-            <Link href="/signup" className="font-semibold text-blue-600 hover:underline">
+            <Link
+              href="/signup"
+              className="font-semibold text-blue-600 hover:underline"
+            >
               Sign up
             </Link>
           </p>
@@ -231,14 +236,14 @@ export default function Home() {
 
   // Original logged-in UI
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-purple-100 via-white to-blue-100 px-4">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 text-center shadow-2xl">
+    <div className="flex min-h-screen w-full items-center justify-center bg-gradient-to-br from-purple-100 via-white to-blue-100 px-4 py-6 sm:py-8">
+      <div className="w-full min-w-0 max-w-md rounded-2xl bg-white p-6 text-center shadow-2xl sm:p-8">
 
         <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full bg-blue-100 text-4xl">
           👤
         </div>
 
-        <h1 className="mb-3 text-3xl font-bold text-gray-800">
+        <h1 className="mb-3 break-words text-3xl font-bold text-gray-800">
           hello {session?.data?.user?.name}
         </h1>
 
@@ -258,3 +263,5 @@ export default function Home() {
     </div>
   );
 }
+
+
