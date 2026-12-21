@@ -325,7 +325,7 @@ export default function Users() {
                         fullName: e.target.value
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                     required
                   />
                 </div>
@@ -346,7 +346,7 @@ export default function Users() {
                         email: e.target.value
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                     required
                   />
                 </div>
@@ -368,7 +368,7 @@ export default function Users() {
                         mobile: e.target.value.replace(/\D/g, "")
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                     required
                   />
                 </div>
@@ -394,7 +394,7 @@ export default function Users() {
                           password: e.target.value
                         })
                       }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
                       required={!editingId}
                       minLength={8}
                       pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
@@ -513,7 +513,7 @@ export default function Users() {
                   placeholder="Search users..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                 />
               </div>
 
@@ -767,6 +767,7 @@ export default function Users() {
     </>
   );
 }
+
 
 
 
