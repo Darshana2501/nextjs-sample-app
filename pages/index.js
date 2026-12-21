@@ -195,9 +195,11 @@ export default function Home() {
 
           <div className="my-5 flex items-center gap-3">
             <div className="h-px flex-1 bg-gray-200" />
-            <span className="shrink-0 text-sm text-gray-400">
+
+            <span className="shrink-0 text-sm text-gray-400 max-sm:!text-gray-900">
               Or Sign in with
             </span>
+
             <div className="h-px flex-1 bg-gray-200" />
           </div>
 
@@ -205,7 +207,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => signIn("google", { callbackUrl: "/dashboard" })}
-              className="min-w-0 rounded-xl border border-gray-300 px-3 py-3 font-medium transition hover:bg-gray-50"
+              className="min-w-0 rounded-xl border border-gray-300 px-3 py-3 font-medium text-gray-700 max-sm:!text-gray-900 transition hover:bg-gray-50"
             >
               Google
             </button>
@@ -213,7 +215,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => signIn("github", { callbackUrl: "/dashboard" })}
-              className="min-w-0 rounded-xl border border-gray-300 px-3 py-3 font-medium transition hover:bg-gray-50"
+              className="min-w-0 rounded-xl border border-gray-300 px-3 py-3 font-medium text-gray-700 max-sm:!text-gray-900 transition hover:bg-gray-50"
             >
               GitHub
             </button>
@@ -263,6 +265,8 @@ export default function Home() {
     </div>
   );
 }
+
+
 
 
 
