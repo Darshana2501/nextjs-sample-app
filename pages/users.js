@@ -297,7 +297,7 @@ export default function Users() {
                 {/* FULL NAME */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
-                    Full Name <span className="text-red-500">*</span>
+                    Full Name 
                   </label>
 
                   <input
@@ -318,7 +318,7 @@ export default function Users() {
                 {/* EMAIL */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
-                    Email Address <span className="text-red-500">*</span>
+                    Email Address 
                   </label>
 
                   <input
@@ -339,7 +339,7 @@ export default function Users() {
                 {/* MOBILE */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
-                    Mobile Number <span className="text-red-500">*</span>
+                    Mobile Number 
                   </label>
 
                   <input
@@ -361,7 +361,7 @@ export default function Users() {
                 {/* PASSWORD */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
-                    Password <span className="text-red-500">*</span>
+                    Password 
                   </label>
 
                   <div className="relative">
