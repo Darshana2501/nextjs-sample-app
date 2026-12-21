@@ -16,6 +16,22 @@ export default function Dashboard() {
     }
   }, [status, router]);
 
+  // Lock background scrolling while mobile sidebar is open
+  useEffect(() => {
+    if (!isSidebarOpen || window.innerWidth >= 768) return;
+
+    const previousBodyOverflow = document.body.style.overflow;
+    const previousHtmlOverflow = document.documentElement.style.overflow;
+
+    document.body.style.overflow = "hidden";
+    document.documentElement.style.overflow = "hidden";
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow;
+      document.documentElement.style.overflow = previousHtmlOverflow;
+    };
+  }, [isSidebarOpen]);
+
   if (status === "loading") {
     return (
       <div className="flex min-h-screen items-center justify-center bg-slate-950 px-4 text-white">
@@ -50,7 +66,7 @@ export default function Dashboard() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-slate-950 text-white transition-transform duration-300 ease-in-out ${
+        className={`fixed inset-y-0 left-0 z-30 flex h-dvh w-64 flex-col overflow-hidden bg-slate-950 text-white transition-transform duration-300 ease-in-out ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
         } md:!translate-x-0`}
       >
@@ -75,7 +91,8 @@ export default function Dashboard() {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-2 overflow-y-hidden px-4 py-7">
+        {/* Independently Scrollable Sidebar Navigation - Hidden Scrollbar */}
+        <nav className="min-h-0 flex-1 space-y-2 overflow-y-auto overscroll-contain px-4 py-7 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-slate-500">
             Main Menu
           </p>
@@ -153,7 +170,8 @@ export default function Dashboard() {
           </a>
         </nav>
 
-        <div className="shrink-0 border-t border-white/10 p-5">
+        {/* Fixed Profile and Sign Out at Sidebar Bottom */}
+        <div className="shrink-0 border-t border-white/10 bg-slate-950 p-5">
           <div className="mb-4 flex items-center gap-3 rounded-xl bg-white/5 p-3">
             {avatar ? (
               <img
@@ -574,6 +592,9 @@ export default function Dashboard() {
     </div>
   );
 }
+
+
+
 
 
 
