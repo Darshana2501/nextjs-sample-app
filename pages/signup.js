@@ -10,6 +10,9 @@ const EMPTY_FORM = {
   password: ""
 };
 
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm";
+
 export default function Users() {
   const [users, setUsers] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -112,7 +115,6 @@ export default function Users() {
       setShowPassword(false);
 
       await loadUsers();
-
     } catch (error) {
       notify(error.message);
     } finally {
@@ -161,7 +163,6 @@ export default function Users() {
       }
 
       await loadUsers();
-
     } catch (error) {
       notify(error.message);
     }
@@ -176,12 +177,11 @@ export default function Users() {
 
   // SEARCH USERS
   const filteredUsers = users.filter(user =>
-    [user.fullName, user.email, user.mobile]
-      .some(value =>
-        String(value || "")
-          .toLowerCase()
-          .includes(search.toLowerCase())
-      )
+    [user.fullName, user.email, user.mobile].some(value =>
+      String(value || "")
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    )
   );
 
   // NEW USERS TODAY
@@ -215,7 +215,6 @@ export default function Users() {
                 </Link>
 
                 <div className="mb-3 flex items-center gap-3">
-
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-xl sm:h-12 sm:w-12 sm:text-2xl">
                     👥
                   </div>
@@ -229,7 +228,6 @@ export default function Users() {
                       Users
                     </h1>
                   </div>
-
                 </div>
 
                 <p className="max-w-lg text-sm leading-6 text-indigo-100 sm:text-base">
@@ -270,7 +268,7 @@ export default function Users() {
                   </p>
 
                   <p className="mt-1 text-xs text-indigo-200">
-                    Today&apos;s registrations
+                    Today's registrations
                   </p>
                 </div>
 
@@ -284,7 +282,6 @@ export default function Users() {
             <div className="border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-purple-50 px-5 py-5 sm:px-8 sm:py-6">
 
               <div className="flex items-center gap-3.5 sm:gap-4">
-
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xl text-white shadow-lg sm:h-14 sm:w-14 sm:text-2xl">
                   {editingId ? "✏️" : "＋"}
                 </div>
@@ -298,14 +295,10 @@ export default function Users() {
                     Enter the user information below
                   </p>
                 </div>
-
               </div>
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="p-5 sm:p-8"
-            >
+            <form onSubmit={handleSubmit} className="p-5 sm:p-8">
 
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
 
@@ -325,7 +318,7 @@ export default function Users() {
                         fullName: e.target.value
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className={inputClass}
                     required
                   />
                 </div>
@@ -346,7 +339,7 @@ export default function Users() {
                         email: e.target.value
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className={inputClass}
                     required
                   />
                 </div>
@@ -368,7 +361,7 @@ export default function Users() {
                         mobile: e.target.value.replace(/\D/g, "")
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className={inputClass}
                     required
                   />
                 </div>
@@ -394,7 +387,7 @@ export default function Users() {
                           password: e.target.value
                         })
                       }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
                       required={!editingId}
                       minLength={8}
                       pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
@@ -421,7 +414,7 @@ export default function Users() {
                         >
                           <path d="M3 3l18 18" />
                           <path d="M10.6 10.6a2 2 0 002.8 2.8" />
-                          <path d="M9.9 5.2A11 11 0 0112 5c5 0 9 7 9 7a15 15 0 01-3 3.8" />
+                          <path d="M9.9 5.2A11 11 0 0112 5c5 0 9 7 9 7s-1.1 2-3 3.8" />
                           <path d="M6.2 6.2C3.5 8 2 12 2 12s4 7 10 7a10 10 0 004-.8" />
                         </svg>
                       ) : (
@@ -503,7 +496,6 @@ export default function Users() {
 
               {/* SEARCH */}
               <div className="relative w-full sm:max-w-sm">
-
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
                   🔍
                 </span>
@@ -513,10 +505,9 @@ export default function Users() {
                   placeholder="Search users..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base placeholder:text-gray-500 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                 />
               </div>
-
             </div>
 
             {/* USERS LIST / TABLE */}
@@ -542,20 +533,26 @@ export default function Users() {
                 </div>
               </div>
             ) : (
-              <div className="w-full overflow-x-auto">
+              <div className="w-full max-w-full overflow-x-auto">
+                <table className="w-full table-fixed text-left text-[10px] sm:text-sm">
 
-                <table className="w-full min-w-[850px] text-left text-sm">
+                  <colgroup>
+                    <col className="w-[5%]" />
+                    <col className="w-[19%]" />
+                    <col className="w-[22%]" />
+                    <col className="w-[17%]" />
+                    <col className="w-[12%]" />
+                    <col className="w-[25%]" />
+                  </colgroup>
 
                   <thead>
-                    <tr className="bg-slate-900 text-xs uppercase tracking-wider text-white">
-
-                      <th className="px-5 py-5">#</th>
-                      <th className="px-5 py-5">Full Name</th>
-                      <th className="px-5 py-5">Email Address</th>
-                      <th className="px-5 py-5">Mobile Number</th>
-                      <th className="px-5 py-5">Password</th>
-                      <th className="px-5 py-5 text-right">Actions</th>
-
+                    <tr className="bg-slate-900 text-[8px] uppercase tracking-wide text-white sm:text-xs sm:tracking-wider">
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">#</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Full Name</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Email Address</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Mobile Number</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Password</th>
+                      <th className="break-words px-1 py-3 text-center sm:px-5 sm:py-5 sm:text-right">Actions</th>
                     </tr>
                   </thead>
 
@@ -565,59 +562,52 @@ export default function Users() {
                         key={user._id}
                         className="transition hover:bg-indigo-50/70"
                       >
-
-                        <td className="px-5 py-5 font-semibold text-slate-400">
+                        <td className="break-words px-1 py-3 font-semibold text-slate-400 sm:px-5 sm:py-5">
                           {index + 1}
                         </td>
 
-                        <td className="px-5 py-5">
-                          <div className="flex items-center gap-3">
-
-                            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 font-bold text-white shadow-sm">
-                              {(user.fullName || "U")
-                                .charAt(0)
-                                .toUpperCase()}
+                        <td className="break-words px-1 py-3 sm:px-5 sm:py-5">
+                          <div className="flex min-w-0 items-center gap-1 sm:gap-3">
+                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-[9px] font-bold text-white shadow-sm sm:h-10 sm:w-10 sm:text-base">
+                              {(user.fullName || "U").charAt(0).toUpperCase()}
                             </div>
 
-                            <span className="font-bold text-slate-800">
+                            <span className="min-w-0 break-all font-bold text-slate-800">
                               {user.fullName}
                             </span>
-
                           </div>
                         </td>
 
-                        <td className="px-5 py-5 text-slate-600">
+                        <td className="break-all px-1 py-3 text-slate-600 sm:px-5 sm:py-5">
                           {user.email}
                         </td>
 
-                        <td className="px-5 py-5 text-slate-600">
+                        <td className="break-all px-1 py-3 text-slate-600 sm:px-5 sm:py-5">
                           {user.mobile}
                         </td>
 
-                        <td className="px-5 py-5">
-                          <span className="rounded-lg bg-slate-100 px-3 py-2 font-mono text-xs tracking-widest text-slate-500">
+                        <td className="break-words px-1 py-3 sm:px-5 sm:py-5">
+                          <span className="rounded-lg bg-slate-100 px-1 py-1 font-mono text-[8px] tracking-normal text-slate-500 sm:px-3 sm:py-2 sm:text-xs sm:tracking-widest">
                             {user.password || "••••••••"}
                           </span>
                         </td>
 
-                        <td className="px-5 py-5">
-                          <div className="flex justify-end gap-2">
+                        <td className="px-1 py-3 sm:px-5 sm:py-5">
+                          <div className="flex flex-col items-center justify-end gap-1 sm:flex-row sm:gap-2">
 
-                            {/* EDIT */}
                             <button
                               type="button"
                               onClick={() => handleEdit(user)}
-                              className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
+                              className="w-full rounded-md border border-indigo-200 bg-indigo-50 px-1 py-1.5 text-[8px] font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white sm:w-auto sm:rounded-xl sm:px-4 sm:py-2 sm:text-sm"
                               title="Edit"
                             >
                               ✏️ Edit
                             </button>
 
-                            {/* DELETE */}
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(user)}
-                              className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-500 transition hover:bg-red-500 hover:text-white"
+                              className="w-full rounded-md border border-red-200 bg-red-50 px-1 py-1.5 text-[8px] font-semibold text-red-500 transition hover:bg-red-500 hover:text-white sm:w-auto sm:rounded-xl sm:px-4 sm:py-2 sm:text-sm"
                               title="Delete"
                             >
                               🗑️ Delete
@@ -625,7 +615,6 @@ export default function Users() {
 
                           </div>
                         </td>
-
                       </tr>
                     ))}
                   </tbody>
@@ -637,13 +626,11 @@ export default function Users() {
             <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 text-xs text-slate-500">
               Showing {filteredUsers.length} of {users.length} users
             </div>
-
           </section>
 
           <footer className="py-6 text-center text-xs text-slate-400">
             User Management Dashboard
           </footer>
-
         </div>
 
         {/* DELETE CONFIRMATION MODAL */}
@@ -703,6 +690,8 @@ export default function Users() {
     </>
   );
 }
+
+
 
 
 
