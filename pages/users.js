@@ -11,7 +11,7 @@ const EMPTY_FORM = {
 };
 
 const inputClass =
-  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base !placeholder:text-gray-500 sm:!placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm";
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm";
 
 export default function Users() {
   const [users, setUsers] = useState([]);
@@ -24,11 +24,13 @@ export default function Users() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
 
+  // NOTIFICATION
   function notify(message) {
     setToast(message);
     setTimeout(() => setToast(""), 3000);
   }
 
+  // GET USERS
   async function loadUsers() {
     try {
       const res = await fetch("/api/users");
@@ -50,6 +52,7 @@ export default function Users() {
     loadUsers();
   }, []);
 
+  // ADD AND UPDATE USER
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -73,6 +76,7 @@ export default function Users() {
       return;
     }
 
+    // PASSWORD VALIDATION
     if (
       form.password &&
       !/^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}$/.test(form.password)
@@ -118,6 +122,7 @@ export default function Users() {
     }
   }
 
+  // EDIT USER
   function handleEdit(user) {
     setEditingId(user._id);
 
@@ -136,6 +141,7 @@ export default function Users() {
     });
   }
 
+  // DELETE USER
   async function handleDelete() {
     try {
       const res = await fetch(
@@ -162,12 +168,14 @@ export default function Users() {
     }
   }
 
+  // RESET FORM
   function resetForm() {
     setForm(EMPTY_FORM);
     setEditingId(null);
     setShowPassword(false);
   }
 
+  // SEARCH USERS
   const filteredUsers = users.filter(user =>
     [user.fullName, user.email, user.mobile].some(value =>
       String(value || "")
@@ -176,6 +184,7 @@ export default function Users() {
     )
   );
 
+  // NEW USERS TODAY
   const newToday = users.filter(user =>
     user.createdAt &&
     new Date(user.createdAt).toDateString() ===
@@ -191,6 +200,7 @@ export default function Users() {
       <main className="min-h-screen bg-[#f4f6fc] px-3 py-5 sm:px-6 sm:py-8 lg:px-10">
         <div className="mx-auto w-full max-w-7xl">
 
+          {/* HEADER */}
           <header className="mb-6 overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-indigo-950 to-indigo-800 p-5 text-white shadow-xl sm:mb-8 sm:p-8">
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
               <div>
@@ -222,6 +232,7 @@ export default function Users() {
                 </p>
               </div>
 
+              {/* STATISTICS */}
               <div className="grid grid-cols-2 gap-2.5 sm:min-w-[300px] sm:gap-3">
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm sm:p-4">
                   <div className="mb-2 flex items-center justify-between">
@@ -260,6 +271,7 @@ export default function Users() {
             </div>
           </header>
 
+          {/* ADD / EDIT USER FORM */}
           <section className="mb-6 overflow-hidden rounded-3xl border border-indigo-100 bg-white shadow-xl shadow-indigo-100/50 sm:mb-8">
             <div className="border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-purple-50 px-5 py-5 sm:px-8 sm:py-6">
               <div className="flex items-center gap-3.5 sm:gap-4">
@@ -282,6 +294,7 @@ export default function Users() {
             <form onSubmit={handleSubmit} className="p-5 sm:p-8">
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
 
+                {/* FULL NAME */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Full Name <span className="text-red-500">*</span>
@@ -302,6 +315,7 @@ export default function Users() {
                   />
                 </div>
 
+                {/* EMAIL */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Email Address <span className="text-red-500">*</span>
@@ -322,6 +336,7 @@ export default function Users() {
                   />
                 </div>
 
+                {/* MOBILE */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Mobile Number <span className="text-red-500">*</span>
@@ -343,6 +358,7 @@ export default function Users() {
                   />
                 </div>
 
+                {/* PASSWORD */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Password <span className="text-red-500">*</span>
@@ -363,7 +379,7 @@ export default function Users() {
                           password: e.target.value
                         })
                       }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base !placeholder:text-gray-500 sm:!placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
                       required={!editingId}
                       minLength={8}
                       pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
@@ -424,6 +440,7 @@ export default function Users() {
                 </div>
               </div>
 
+              {/* FORM BUTTONS */}
               <div className="mt-8 flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-6 sm:flex-row">
                 {editingId && (
                   <button
@@ -450,7 +467,10 @@ export default function Users() {
             </form>
           </section>
 
+          {/* ALL USERS TABLE */}
           <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
+
+            {/* TABLE HEADER */}
             <div className="flex flex-col justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/50 p-5 sm:flex-row sm:items-center sm:gap-5 sm:px-8 sm:py-6">
               <div>
                 <h2 className="text-xl font-extrabold text-slate-800">
@@ -462,6 +482,7 @@ export default function Users() {
                 </p>
               </div>
 
+              {/* SEARCH */}
               <div className="relative w-full sm:max-w-sm">
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
                   🔍
@@ -472,11 +493,12 @@ export default function Users() {
                   placeholder="Search users..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base !placeholder:text-gray-500 sm:!placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base placeholder:text-gray-500 sm:placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                 />
               </div>
             </div>
 
+            {/* USERS LIST / TABLE */}
             {loading ? (
               <div className="px-5 py-12 text-center text-sm text-slate-400">
                 <div className="flex flex-col items-center gap-3">
@@ -499,8 +521,9 @@ export default function Users() {
                 </div>
               </div>
             ) : (
-              <div className="w-full max-w-full overflow-x-auto">
-                <table className="w-full table-fixed text-left text-[10px] sm:text-sm">
+              <div className="w-full max-w-full overflow-x-auto overscroll-x-contain">
+                <table className="w-full min-w-[900px] table-fixed text-left text-sm">
+
                   <colgroup>
                     <col className="w-[5%]" />
                     <col className="w-[19%]" />
@@ -511,13 +534,13 @@ export default function Users() {
                   </colgroup>
 
                   <thead>
-                    <tr className="bg-slate-900 text-[8px] uppercase tracking-wide text-white sm:text-xs sm:tracking-wider">
-                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">#</th>
-                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Full Name</th>
-                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Email Address</th>
-                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Mobile Number</th>
-                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Password</th>
-                      <th className="break-words px-1 py-3 text-center sm:px-5 sm:py-5 sm:text-right">Actions</th>
+                    <tr className="bg-slate-900 text-xs uppercase tracking-wider text-white">
+                      <th className="break-words px-5 py-5">#</th>
+                      <th className="break-words px-5 py-5">Full Name</th>
+                      <th className="break-words px-5 py-5">Email Address</th>
+                      <th className="break-words px-5 py-5">Mobile Number</th>
+                      <th className="break-words px-5 py-5">Password</th>
+                      <th className="break-words px-5 py-5 text-right">Actions</th>
                     </tr>
                   </thead>
 
@@ -527,13 +550,13 @@ export default function Users() {
                         key={user._id}
                         className="transition hover:bg-indigo-50/70"
                       >
-                        <td className="break-words px-1 py-3 font-semibold text-slate-400 sm:px-5 sm:py-5">
+                        <td className="break-words px-5 py-5 font-semibold text-slate-400">
                           {index + 1}
                         </td>
 
-                        <td className="break-words px-1 py-3 sm:px-5 sm:py-5">
-                          <div className="flex min-w-0 items-center gap-1 sm:gap-3">
-                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-[9px] font-bold text-white shadow-sm sm:h-10 sm:w-10 sm:text-base">
+                        <td className="break-words px-5 py-5">
+                          <div className="flex min-w-0 items-center gap-3">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-base font-bold text-white shadow-sm">
                               {(user.fullName || "U").charAt(0).toUpperCase()}
                             </div>
 
@@ -543,26 +566,26 @@ export default function Users() {
                           </div>
                         </td>
 
-                        <td className="break-all px-1 py-3 text-slate-600 sm:px-5 sm:py-5">
+                        <td className="break-all px-5 py-5 text-slate-600">
                           {user.email}
                         </td>
 
-                        <td className="break-all px-1 py-3 text-slate-600 sm:px-5 sm:py-5">
+                        <td className="break-all px-5 py-5 text-slate-600">
                           {user.mobile}
                         </td>
 
-                        <td className="break-words px-1 py-3 sm:px-5 sm:py-5">
-                          <span className="rounded-lg bg-slate-100 px-1 py-1 font-mono text-[8px] tracking-normal text-slate-500 sm:px-3 sm:py-2 sm:text-xs sm:tracking-widest">
+                        <td className="break-words px-5 py-5">
+                          <span className="rounded-lg bg-slate-100 px-3 py-2 font-mono text-xs tracking-widest text-slate-500">
                             {user.password || "••••••••"}
                           </span>
                         </td>
 
-                        <td className="px-1 py-3 sm:px-5 sm:py-5">
-                          <div className="flex flex-col items-center justify-end gap-1 sm:flex-row sm:gap-2">
+                        <td className="px-5 py-5">
+                          <div className="flex items-center justify-end gap-2">
                             <button
                               type="button"
                               onClick={() => handleEdit(user)}
-                              className="w-full rounded-md border border-indigo-200 bg-indigo-50 px-1 py-1.5 text-[8px] font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white sm:w-auto sm:rounded-xl sm:px-4 sm:py-2 sm:text-sm"
+                              className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
                               title="Edit"
                             >
                               ✏️ Edit
@@ -571,7 +594,7 @@ export default function Users() {
                             <button
                               type="button"
                               onClick={() => setDeleteTarget(user)}
-                              className="w-full rounded-md border border-red-200 bg-red-50 px-1 py-1.5 text-[8px] font-semibold text-red-500 transition hover:bg-red-500 hover:text-white sm:w-auto sm:rounded-xl sm:px-4 sm:py-2 sm:text-sm"
+                              className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-sm font-semibold text-red-500 transition hover:bg-red-500 hover:text-white"
                               title="Delete"
                             >
                               🗑️ Delete
@@ -585,6 +608,7 @@ export default function Users() {
               </div>
             )}
 
+            {/* TABLE FOOTER */}
             <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 text-xs text-slate-500">
               Showing {filteredUsers.length} of {users.length} users
             </div>
@@ -595,6 +619,7 @@ export default function Users() {
           </footer>
         </div>
 
+        {/* DELETE CONFIRMATION MODAL */}
         {deleteTarget && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm">
             <div className="w-full max-w-md rounded-3xl border border-white/50 bg-white p-6 shadow-2xl sm:p-8">
@@ -635,6 +660,7 @@ export default function Users() {
           </div>
         )}
 
+        {/* TOAST MESSAGE */}
         {toast && (
           <div className="fixed bottom-5 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl border border-slate-700 bg-slate-900 px-5 py-4 text-center text-sm font-medium text-white shadow-2xl sm:bottom-8">
             <span className="mr-2">●</span>
@@ -645,6 +671,7 @@ export default function Users() {
     </>
   );
 }
+
 
 
 
