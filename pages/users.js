@@ -10,6 +10,9 @@ const EMPTY_FORM = {
   password: ""
 };
 
+const inputClass =
+  "w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base !placeholder:text-gray-500 sm:!placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm";
+
 export default function Users() {
   const [users, setUsers] = useState([]);
   const [form, setForm] = useState(EMPTY_FORM);
@@ -21,13 +24,11 @@ export default function Users() {
   const [deleteTarget, setDeleteTarget] = useState(null);
   const [showPassword, setShowPassword] = useState(false);
 
-  // NOTIFICATION
   function notify(message) {
     setToast(message);
     setTimeout(() => setToast(""), 3000);
   }
 
-  // GET USERS
   async function loadUsers() {
     try {
       const res = await fetch("/api/users");
@@ -49,7 +50,6 @@ export default function Users() {
     loadUsers();
   }, []);
 
-  // ADD AND UPDATE USER
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -73,7 +73,6 @@ export default function Users() {
       return;
     }
 
-    // PASSWORD VALIDATION
     if (
       form.password &&
       !/^(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}$/.test(form.password)
@@ -112,7 +111,6 @@ export default function Users() {
       setShowPassword(false);
 
       await loadUsers();
-
     } catch (error) {
       notify(error.message);
     } finally {
@@ -120,7 +118,6 @@ export default function Users() {
     }
   }
 
-  // EDIT USER
   function handleEdit(user) {
     setEditingId(user._id);
 
@@ -139,7 +136,6 @@ export default function Users() {
     });
   }
 
-  // DELETE USER
   async function handleDelete() {
     try {
       const res = await fetch(
@@ -161,30 +157,25 @@ export default function Users() {
       }
 
       await loadUsers();
-
     } catch (error) {
       notify(error.message);
     }
   }
 
-  // RESET FORM
   function resetForm() {
     setForm(EMPTY_FORM);
     setEditingId(null);
     setShowPassword(false);
   }
 
-  // SEARCH USERS
   const filteredUsers = users.filter(user =>
-    [user.fullName, user.email, user.mobile]
-      .some(value =>
-        String(value || "")
-          .toLowerCase()
-          .includes(search.toLowerCase())
-      )
+    [user.fullName, user.email, user.mobile].some(value =>
+      String(value || "")
+        .toLowerCase()
+        .includes(search.toLowerCase())
+    )
   );
 
-  // NEW USERS TODAY
   const newToday = users.filter(user =>
     user.createdAt &&
     new Date(user.createdAt).toDateString() ===
@@ -198,14 +189,10 @@ export default function Users() {
       </Head>
 
       <main className="min-h-screen bg-[#f4f6fc] px-3 py-5 sm:px-6 sm:py-8 lg:px-10">
-
         <div className="mx-auto w-full max-w-7xl">
 
-          {/* HEADER */}
           <header className="mb-6 overflow-hidden rounded-3xl bg-gradient-to-r from-slate-950 via-indigo-950 to-indigo-800 p-5 text-white shadow-xl sm:mb-8 sm:p-8">
-
             <div className="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-
               <div>
                 <Link
                   href="/dashboard"
@@ -215,7 +202,6 @@ export default function Users() {
                 </Link>
 
                 <div className="mb-3 flex items-center gap-3">
-
                   <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-white/15 text-xl sm:h-12 sm:w-12 sm:text-2xl">
                     👥
                   </div>
@@ -229,7 +215,6 @@ export default function Users() {
                       Users
                     </h1>
                   </div>
-
                 </div>
 
                 <p className="max-w-lg text-sm leading-6 text-indigo-100 sm:text-base">
@@ -237,9 +222,7 @@ export default function Users() {
                 </p>
               </div>
 
-              {/* STATISTICS */}
               <div className="grid grid-cols-2 gap-2.5 sm:min-w-[300px] sm:gap-3">
-
                 <div className="rounded-2xl border border-white/15 bg-white/10 p-3.5 backdrop-blur-sm sm:p-4">
                   <div className="mb-2 flex items-center justify-between">
                     <span className="text-xs font-medium text-indigo-100">
@@ -273,18 +256,13 @@ export default function Users() {
                     Today&apos;s registrations
                   </p>
                 </div>
-
               </div>
             </div>
           </header>
 
-          {/* ADD / EDIT USER FORM */}
           <section className="mb-6 overflow-hidden rounded-3xl border border-indigo-100 bg-white shadow-xl shadow-indigo-100/50 sm:mb-8">
-
             <div className="border-b border-indigo-100 bg-gradient-to-r from-indigo-50 to-purple-50 px-5 py-5 sm:px-8 sm:py-6">
-
               <div className="flex items-center gap-3.5 sm:gap-4">
-
                 <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-indigo-600 to-purple-600 text-xl text-white shadow-lg sm:h-14 sm:w-14 sm:text-2xl">
                   {editingId ? "✏️" : "＋"}
                 </div>
@@ -298,18 +276,12 @@ export default function Users() {
                     Enter the user information below
                   </p>
                 </div>
-
               </div>
             </div>
 
-            <form
-              onSubmit={handleSubmit}
-              className="p-5 sm:p-8"
-            >
-
+            <form onSubmit={handleSubmit} className="p-5 sm:p-8">
               <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
 
-                {/* FULL NAME */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Full Name <span className="text-red-500">*</span>
@@ -325,12 +297,11 @@ export default function Users() {
                         fullName: e.target.value
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className={inputClass}
                     required
                   />
                 </div>
 
-                {/* EMAIL */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Email Address <span className="text-red-500">*</span>
@@ -346,12 +317,11 @@ export default function Users() {
                         email: e.target.value
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className={inputClass}
                     required
                   />
                 </div>
 
-                {/* MOBILE */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Mobile Number <span className="text-red-500">*</span>
@@ -368,12 +338,11 @@ export default function Users() {
                         mobile: e.target.value.replace(/\D/g, "")
                       })
                     }
-                    className="w-full rounded-xl border border-slate-200 bg-slate-50 px-4 py-3.5 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                    className={inputClass}
                     required
                   />
                 </div>
 
-                {/* PASSWORD */}
                 <div>
                   <label className="mb-2 block text-sm font-bold text-slate-700">
                     Password <span className="text-red-500">*</span>
@@ -394,7 +363,7 @@ export default function Users() {
                           password: e.target.value
                         })
                       }
-                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
+                      className="w-full rounded-xl border border-slate-200 bg-white px-4 py-3.5 pr-12 text-base !placeholder:text-gray-500 sm:!placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 sm:text-sm"
                       required={!editingId}
                       minLength={8}
                       pattern="(?=.*[A-Za-z])(?=.*[0-9])(?=.*[^A-Za-z0-9\s])\S{8,}"
@@ -421,7 +390,7 @@ export default function Users() {
                         >
                           <path d="M3 3l18 18" />
                           <path d="M10.6 10.6a2 2 0 002.8 2.8" />
-                          <path d="M9.9 5.2A11 11 0 0112 5c5 0 9 7 9 7a15 15 0 01-3 3.8" />
+                          <path d="M9.9 5.2A11 11 0 0112 5c5 0 9 7 9 7s-1.1 2-3 3.8" />
                           <path d="M6.2 6.2C3.5 8 2 12 2 12s4 7 10 7a10 10 0 004-.8" />
                         </svg>
                       ) : (
@@ -453,12 +422,9 @@ export default function Users() {
                     </p>
                   )}
                 </div>
-
               </div>
 
-              {/* FORM BUTTONS */}
               <div className="mt-8 flex flex-col-reverse justify-end gap-3 border-t border-slate-100 pt-6 sm:flex-row">
-
                 {editingId && (
                   <button
                     type="button"
@@ -480,17 +446,12 @@ export default function Users() {
                       ? "Update User"
                       : "＋ Add User"}
                 </button>
-
               </div>
             </form>
           </section>
 
-          {/* ALL USERS TABLE */}
           <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-200/60">
-
-            {/* TABLE HEADER */}
             <div className="flex flex-col justify-between gap-4 border-b border-slate-100 bg-gradient-to-r from-slate-50 to-indigo-50/50 p-5 sm:flex-row sm:items-center sm:gap-5 sm:px-8 sm:py-6">
-
               <div>
                 <h2 className="text-xl font-extrabold text-slate-800">
                   All Users
@@ -501,9 +462,7 @@ export default function Users() {
                 </p>
               </div>
 
-              {/* SEARCH */}
               <div className="relative w-full sm:max-w-sm">
-
                 <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
                   🔍
                 </span>
@@ -513,13 +472,11 @@ export default function Users() {
                   placeholder="Search users..."
                   value={search}
                   onChange={e => setSearch(e.target.value)}
-                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base placeholder:text-slate-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
+                  className="w-full rounded-xl border border-slate-200 bg-white py-3 pl-11 pr-4 text-base !placeholder:text-gray-500 sm:!placeholder:text-gray-400 outline-none transition focus:border-indigo-500 focus:ring-4 focus:ring-indigo-100 sm:text-sm"
                 />
               </div>
-
             </div>
 
-            {/* USERS LIST / TABLE */}
             {loading ? (
               <div className="px-5 py-12 text-center text-sm text-slate-400">
                 <div className="flex flex-col items-center gap-3">
@@ -542,180 +499,105 @@ export default function Users() {
                 </div>
               </div>
             ) : (
-              <>
-                {/* MOBILE CARD VIEW */}
-                <div className="divide-y divide-slate-100 md:hidden">
-                  {filteredUsers.map((user, index) => (
-                    <div key={user._id} className="space-y-4 p-4">
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 items-center gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 font-bold text-white shadow-sm">
-                            {(user.fullName || "U")
-                              .charAt(0)
-                              .toUpperCase()}
-                          </div>
-                          <div className="min-w-0">
-                            <p className="truncate font-bold text-slate-800">
+              <div className="w-full max-w-full overflow-x-auto">
+                <table className="w-full table-fixed text-left text-[10px] sm:text-sm">
+                  <colgroup>
+                    <col className="w-[5%]" />
+                    <col className="w-[19%]" />
+                    <col className="w-[22%]" />
+                    <col className="w-[17%]" />
+                    <col className="w-[12%]" />
+                    <col className="w-[25%]" />
+                  </colgroup>
+
+                  <thead>
+                    <tr className="bg-slate-900 text-[8px] uppercase tracking-wide text-white sm:text-xs sm:tracking-wider">
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">#</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Full Name</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Email Address</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Mobile Number</th>
+                      <th className="break-words px-1 py-3 sm:px-5 sm:py-5">Password</th>
+                      <th className="break-words px-1 py-3 text-center sm:px-5 sm:py-5 sm:text-right">Actions</th>
+                    </tr>
+                  </thead>
+
+                  <tbody className="divide-y divide-slate-100">
+                    {filteredUsers.map((user, index) => (
+                      <tr
+                        key={user._id}
+                        className="transition hover:bg-indigo-50/70"
+                      >
+                        <td className="break-words px-1 py-3 font-semibold text-slate-400 sm:px-5 sm:py-5">
+                          {index + 1}
+                        </td>
+
+                        <td className="break-words px-1 py-3 sm:px-5 sm:py-5">
+                          <div className="flex min-w-0 items-center gap-1 sm:gap-3">
+                            <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 text-[9px] font-bold text-white shadow-sm sm:h-10 sm:w-10 sm:text-base">
+                              {(user.fullName || "U").charAt(0).toUpperCase()}
+                            </div>
+
+                            <span className="min-w-0 break-all font-bold text-slate-800">
                               {user.fullName}
-                            </p>
-                            <p className="mt-0.5 break-all text-xs text-slate-500">
-                              {user.email}
-                            </p>
-                          </div>
-                        </div>
-
-                        <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">
-                          #{index + 1}
-                        </span>
-                      </div>
-
-                      <div className="grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3 text-xs">
-                        <div>
-                          <p className="font-medium text-slate-400">Mobile</p>
-                          <p className="mt-1 font-semibold text-slate-700">
-                            {user.mobile}
-                          </p>
-                        </div>
-                        <div className="min-w-0">
-                          <p className="font-medium text-slate-400">Password</p>
-                          <p className="mt-1 truncate font-mono tracking-widest text-slate-600">
-                            {user.password || "••••••••"}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="flex gap-2">
-                        <button
-                          type="button"
-                          onClick={() => handleEdit(user)}
-                          className="flex-1 rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2.5 text-sm font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
-                        >
-                          ✏️ Edit
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => setDeleteTarget(user)}
-                          className="flex-1 rounded-xl border border-red-200 bg-red-50 px-4 py-2.5 text-sm font-semibold text-red-500 transition hover:bg-red-500 hover:text-white"
-                        >
-                          🗑️ Delete
-                        </button>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-
-                {/* DESKTOP TABLE VIEW */}
-                <div className="hidden w-full overflow-x-auto md:block">
-
-                  <table className="w-full min-w-[850px] text-left text-sm">
-
-                    <thead>
-                      <tr className="bg-slate-900 text-xs uppercase tracking-wider text-white">
-
-                        <th className="px-5 py-5">#</th>
-                        <th className="px-5 py-5">Full Name</th>
-                        <th className="px-5 py-5">Email Address</th>
-                        <th className="px-5 py-5">Mobile Number</th>
-                        <th className="px-5 py-5">Password</th>
-                        <th className="px-5 py-5 text-right">Actions</th>
-
-                      </tr>
-                    </thead>
-
-                    <tbody className="divide-y divide-slate-100">
-                      {filteredUsers.map((user, index) => (
-                        <tr
-                          key={user._id}
-                          className="transition hover:bg-indigo-50/70"
-                        >
-
-                          <td className="px-5 py-5 font-semibold text-slate-400">
-                            {index + 1}
-                          </td>
-
-                          <td className="px-5 py-5">
-                            <div className="flex items-center gap-3">
-
-                              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-purple-600 font-bold text-white shadow-sm">
-                                {(user.fullName || "U")
-                                  .charAt(0)
-                                  .toUpperCase()}
-                              </div>
-
-                              <span className="font-bold text-slate-800">
-                                {user.fullName}
-                              </span>
-
-                            </div>
-                          </td>
-
-                          <td className="px-5 py-5 text-slate-600">
-                            {user.email}
-                          </td>
-
-                          <td className="px-5 py-5 text-slate-600">
-                            {user.mobile}
-                          </td>
-
-                          <td className="px-5 py-5">
-                            <span className="rounded-lg bg-slate-100 px-3 py-2 font-mono text-xs tracking-widest text-slate-500">
-                              {user.password || "••••••••"}
                             </span>
-                          </td>
+                          </div>
+                        </td>
 
-                          <td className="px-5 py-5">
-                            <div className="flex justify-end gap-2">
+                        <td className="break-all px-1 py-3 text-slate-600 sm:px-5 sm:py-5">
+                          {user.email}
+                        </td>
 
-                              {/* EDIT */}
-                              <button
-                                type="button"
-                                onClick={() => handleEdit(user)}
-                                className="rounded-xl border border-indigo-200 bg-indigo-50 px-4 py-2 font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white"
-                                title="Edit"
-                              >
-                                ✏️ Edit
-                              </button>
+                        <td className="break-all px-1 py-3 text-slate-600 sm:px-5 sm:py-5">
+                          {user.mobile}
+                        </td>
 
-                              {/* DELETE */}
-                              <button
-                                type="button"
-                                onClick={() => setDeleteTarget(user)}
-                                className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 font-semibold text-red-500 transition hover:bg-red-500 hover:text-white"
-                                title="Delete"
-                              >
-                                🗑️ Delete
-                              </button>
+                        <td className="break-words px-1 py-3 sm:px-5 sm:py-5">
+                          <span className="rounded-lg bg-slate-100 px-1 py-1 font-mono text-[8px] tracking-normal text-slate-500 sm:px-3 sm:py-2 sm:text-xs sm:tracking-widest">
+                            {user.password || "••••••••"}
+                          </span>
+                        </td>
 
-                            </div>
-                          </td>
+                        <td className="px-1 py-3 sm:px-5 sm:py-5">
+                          <div className="flex flex-col items-center justify-end gap-1 sm:flex-row sm:gap-2">
+                            <button
+                              type="button"
+                              onClick={() => handleEdit(user)}
+                              className="w-full rounded-md border border-indigo-200 bg-indigo-50 px-1 py-1.5 text-[8px] font-semibold text-indigo-600 transition hover:bg-indigo-600 hover:text-white sm:w-auto sm:rounded-xl sm:px-4 sm:py-2 sm:text-sm"
+                              title="Edit"
+                            >
+                              ✏️ Edit
+                            </button>
 
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </>
+                            <button
+                              type="button"
+                              onClick={() => setDeleteTarget(user)}
+                              className="w-full rounded-md border border-red-200 bg-red-50 px-1 py-1.5 text-[8px] font-semibold text-red-500 transition hover:bg-red-500 hover:text-white sm:w-auto sm:rounded-xl sm:px-4 sm:py-2 sm:text-sm"
+                              title="Delete"
+                            >
+                              🗑️ Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
             )}
 
-            {/* TABLE FOOTER */}
             <div className="border-t border-slate-100 bg-slate-50 px-6 py-4 text-xs text-slate-500">
               Showing {filteredUsers.length} of {users.length} users
             </div>
-
           </section>
 
           <footer className="py-6 text-center text-xs text-slate-400">
             User Management Dashboard
           </footer>
-
         </div>
 
-        {/* DELETE CONFIRMATION MODAL */}
         {deleteTarget && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 px-4 py-6 backdrop-blur-sm">
-
             <div className="w-full max-w-md rounded-3xl border border-white/50 bg-white p-6 shadow-2xl sm:p-8">
-
               <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-3xl">
                 🗑️
               </div>
@@ -733,7 +615,6 @@ export default function Users() {
               </p>
 
               <div className="mt-7 flex flex-col-reverse gap-3 sm:flex-row">
-
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(null)}
@@ -749,24 +630,22 @@ export default function Users() {
                 >
                   Yes, Delete
                 </button>
-
               </div>
             </div>
           </div>
         )}
 
-        {/* TOAST MESSAGE */}
         {toast && (
           <div className="fixed bottom-5 left-1/2 z-[60] w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl border border-slate-700 bg-slate-900 px-5 py-4 text-center text-sm font-medium text-white shadow-2xl sm:bottom-8">
             <span className="mr-2">●</span>
             {toast}
           </div>
         )}
-
       </main>
     </>
   );
 }
+
 
 
 
