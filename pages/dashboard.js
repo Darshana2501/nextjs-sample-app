@@ -50,9 +50,9 @@ export default function Dashboard() {
 
       {/* Sidebar */}
       <aside
-        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-slate-950 text-white transition-transform duration-300 ease-in-out md:translate-x-0 ${
+        className={`fixed inset-y-0 left-0 z-30 flex w-64 flex-col bg-slate-950 text-white transition-transform duration-300 ease-in-out ${
           isSidebarOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        } md:!translate-x-0`}
       >
         <div className="flex h-20 shrink-0 items-center justify-between gap-3 border-b border-white/10 px-7">
           <div className="flex items-center gap-3">
@@ -75,7 +75,7 @@ export default function Dashboard() {
           </button>
         </div>
 
-        <nav className="flex-1 space-y-2 overflow-y-auto px-4 py-7">
+        <nav className="flex-1 space-y-2 overflow-y-hidden px-4 py-7">
           <p className="mb-4 px-3 text-xs font-semibold uppercase tracking-widest text-slate-500">
             Main Menu
           </p>
@@ -574,5 +574,7 @@ export default function Dashboard() {
     </div>
   );
 }
+
+
 
 

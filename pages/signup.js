@@ -84,7 +84,7 @@ export default function Signup() {
   }
 
   const inputClass =
-    "w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200";
+    "w-full rounded-xl border border-gray-300 px-4 py-3 outline-none transition placeholder:text-gray-500 sm:placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200";
 
   // EYE ICON
   function EyeIcon({ visible }) {
@@ -363,3 +363,4 @@ export default function Signup() {
     </main>
   );
 }
+

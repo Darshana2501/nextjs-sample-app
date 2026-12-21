@@ -107,7 +107,7 @@ export default function Home() {
                 pattern="[6-9][0-9]{9}"
                 placeholder="Enter 10-digit mobile number"
                 required
-                className="box-border w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                className="box-border w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 text-base outline-none transition placeholder:text-gray-500 sm:placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
             </div>
 
@@ -124,7 +124,7 @@ export default function Home() {
                 title="Password must contain at least 8 characters, one alphabet, one number, and one special character."
                 placeholder="Enter your password"
                 required
-                className="box-border w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 pr-12 text-base outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                className="box-border w-full min-w-0 rounded-xl border border-gray-300 px-4 py-3 pr-12 text-base outline-none transition placeholder:text-gray-500 sm:placeholder:text-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
               />
 
               <button
@@ -263,5 +263,6 @@ export default function Home() {
     </div>
   );
 }
+
 
 
