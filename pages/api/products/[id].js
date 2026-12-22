@@ -1,7 +1,24 @@
 
-
 import clientPromise from "../../../lib/mongodb";
 import { ObjectId } from "mongodb";
+
+// Normalize collection value
+function normalizeCollection(value) {
+  const collection = String(value || "both")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]/g, "");
+
+  if (["forher", "her", "women", "woman", "female"].includes(collection)) {
+    return "forHer";
+  }
+
+  if (["forhim", "him", "men", "man", "male"].includes(collection)) {
+    return "forHim";
+  }
+
+  return "both";
+}
 
 export default async function handler(req, res) {
   try {
@@ -75,6 +92,7 @@ export default async function handler(req, res) {
         price,
         stock,
         image,
+        collection: productCollection,
       } = body;
 
       if (!name || !image || price === "" || price === undefined) {
@@ -90,6 +108,10 @@ export default async function handler(req, res) {
         price: Number(price),
         stock: Number(stock || 0),
         image,
+
+        // SAVE SELECTED COLLECTION
+        collection: normalizeCollection(productCollection),
+
         cardType: "catalog",
         updatedAt: new Date(),
       };
@@ -123,3 +145,4 @@ export default async function handler(req, res) {
     });
   }
 }
+

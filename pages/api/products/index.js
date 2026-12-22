@@ -1,6 +1,23 @@
 
-
 import clientPromise from "../../../lib/mongodb";
+
+// Normalize collection value
+function normalizeCollection(value) {
+  const collection = String(value || "both")
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]/g, "");
+
+  if (["forher", "her", "women", "woman", "female"].includes(collection)) {
+    return "forher";
+  }
+
+  if (["forhim", "him", "men", "man", "male"].includes(collection)) {
+    return "forhim";
+  }
+
+  return "both";
+}
 
 export default async function handler(req, res) {
   try {
@@ -37,8 +54,11 @@ export default async function handler(req, res) {
         }
 
         const validItems = body.items.every(
-          (item) => item.name && item.image &&
-            item.price !== "" && item.price !== undefined
+          (item) =>
+            item.name &&
+            item.image &&
+            item.price !== "" &&
+            item.price !== undefined
         );
 
         if (!validItems) {
@@ -74,6 +94,7 @@ export default async function handler(req, res) {
           price,
           stock,
           image,
+          collection: productCollection,
         } = body;
 
         if (!name || !image || price === "" || price === undefined) {
@@ -89,6 +110,10 @@ export default async function handler(req, res) {
           price: Number(price),
           stock: Number(stock || 0),
           image,
+
+          // SAVE PRODUCT COLLECTION
+          collection: normalizeCollection(productCollection),
+
           cardType: "catalog",
           createdAt: new Date(),
           updatedAt: new Date(),
@@ -115,3 +140,4 @@ export default async function handler(req, res) {
     });
   }
 }
+

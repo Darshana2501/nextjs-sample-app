@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -112,6 +113,7 @@ h2 em,h1 em{font-style:italic;color:var(--gold)}
 .tile .art{position:absolute;inset:6% 18% 22%;display:grid;place-items:center;transition:transform .9s var(--ease)}
 .tile .art svg{height:100%;width:auto;max-width:100%;filter:drop-shadow(0 30px 30px rgba(0,0,0,.55))}
 .tile .art svg.gl{width:100%;height:auto}
+.tile .art img{width:100%;height:100%;object-fit:contain;display:block}
 .tile:hover .art{transform:scale(1.06) translateY(-6px)}
 .tile .lbl{position:absolute;left:28px;right:28px;bottom:26px;display:flex;justify-content:space-between;align-items:flex-end}
 .tile h3{font-size:34px}
@@ -370,6 +372,64 @@ footer{background:#08090a;color:rgba(243,238,229,.6);padding:90px 0 36px;font-si
   .nav-right .hide-sm{display:none}
   .club form{flex-direction:column}.club .btn{width:100%}
   .fgrid{grid-template-columns:1fr}
+}
+/* Mobile and tablet image fitting — uploaded images only */
+@media (max-width: 900px) {
+
+  /* Product card images */
+  .media img {
+    width: 90%;
+    height: 90%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+  }
+
+  /* Category images */
+  .tile .art img {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  /* Product quick-view images */
+  .mmedia img {
+    width: 90%;
+    height: 90%;
+    max-width: 100%;
+    max-height: 320px;
+    object-fit: contain;
+    display: block;
+    margin: auto;
+  }
+
+  /* Cart images */
+  .line .th img {
+    width: 90%;
+    height: 90%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* Search result images */
+  .sres .th img {
+    width: 90%;
+    height: 90%;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  /* Prevent images from overflowing their containers */
+  img {
+    max-width: 100%;
+  }
 }
 </style>
 </head>
@@ -950,6 +1010,50 @@ $('#cats').innerHTML=CATS.map((c,i)=>`
     </div>
   </button>
 `).join('');
+
+/* Load only the two category images from the images collection.
+   The original category artwork remains as a fallback if no image is found. */
+async function loadCategoryImages(){
+  const categoryImages=[
+    {category:'forhim',title:'For Him'},
+    {category:'forher',title:'For Her'}
+  ];
+
+  for(const item of categoryImages){
+    try{
+      const response=await fetch(
+        `/api/images?category=${encodeURIComponent(item.category)}`,
+        {method:'GET',headers:{Accept:'application/json'},cache:'no-store'}
+      );
+
+      if(!response.ok) continue;
+
+      const result=await response.json();
+      if(!result.success || !result.data) continue;
+
+      const tile=[...document.querySelectorAll('#cats .tile')]
+        .find(element=>
+          element.querySelector('h3')?.textContent.trim()===item.title
+        );
+
+      if(!tile) continue;
+
+      const artElement=tile.querySelector('.art');
+      if(!artElement) continue;
+
+      const image=document.createElement('img');
+      image.src=result.data;
+      image.alt=`${item.title} watches`;
+      image.loading='lazy';
+      image.decoding='async';
+      artElement.replaceChildren(image);
+    }catch(error){
+      console.error(`Unable to load ${item.title} category image:`,error);
+    }
+  }
+}
+
+loadCategoryImages();
 
 $('#cats').addEventListener('click',e=>{
   const t=e.target.closest('.tile');
