@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/300.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/jost@5/500.css">
+
 <style>
 :root{
   --ink:#0c0d0f;--ink2:#131417;--ink3:#1c1e22;
@@ -137,6 +138,7 @@ h2 em,h1 em{font-style:italic;color:var(--gold)}
 .media{position:relative;aspect-ratio:4/4.6;background:radial-gradient(70% 60% at 50% 42%,#fff,#ece5d8 95%);overflow:hidden;display:grid;place-items:center;cursor:pointer}
 .media svg{height:80%;width:auto;transition:transform .8s var(--ease);filter:drop-shadow(0 22px 20px rgba(12,13,15,.22))}
 .media svg.gl{width:80%;height:auto}
+.media img{width:82%;height:82%;object-fit:contain;display:block;margin:auto}
 .card:hover .media svg{transform:translateY(-8px) rotate(-3deg)}
 .tag{position:absolute;top:16px;left:16px;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;padding:6px 10px;background:var(--ink);color:var(--ivory)}
 .tag.so{background:transparent;color:var(--mute);border:1px solid var(--line)}
@@ -266,6 +268,7 @@ footer{background:#08090a;color:rgba(243,238,229,.6);padding:90px 0 36px;font-si
 .line{display:grid;grid-template-columns:86px 1fr auto;gap:18px;padding:20px 0;border-bottom:1px solid var(--line);align-items:center}
 .line .th{aspect-ratio:1;background:radial-gradient(#fff,#ece5d8);display:grid;place-items:center}
 .line .th svg{height:84%;width:auto}.line .th svg.gl{width:86%;height:auto}
+.line .th img{width:84%;height:84%;object-fit:contain}
 .line .br{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:var(--stone)}
 .line h4{font-family:var(--serif);font-weight:500;font-size:19px;line-height:1.15}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--line);margin-top:10px}
@@ -286,6 +289,7 @@ footer{background:#08090a;color:rgba(243,238,229,.6);padding:90px 0 36px;font-si
 .mmedia{background:radial-gradient(70% 60% at 50% 45%,#fff,#e9e1d3);display:grid;place-items:center;min-height:520px}
 .mmedia svg{height:78%;max-height:440px;width:auto;filter:drop-shadow(0 30px 30px rgba(12,13,15,.25))}
 .mmedia svg.gl{width:80%;height:auto}
+.mmedia img{width:80%;height:80%;object-fit:contain}
 .minfo{padding:56px 48px;display:flex;flex-direction:column}
 .minfo h3{font-size:44px;margin:10px 0 18px;line-height:1.05}
 .minfo .p{font-size:22px;font-family:var(--serif)}
@@ -308,6 +312,7 @@ footer{background:#08090a;color:rgba(243,238,229,.6);padding:90px 0 36px;font-si
 .sres button:hover{background:var(--ivory)}
 .sres .th{aspect-ratio:1;background:radial-gradient(#fff,#ece5d8);display:grid;place-items:center}
 .sres .th svg{height:82%;width:auto}.sres .th svg.gl{width:84%;height:auto}
+.sres .th img{width:84%;height:84%;object-fit:contain}
 .sres small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);display:block}
 .sres b{font-family:var(--serif);font-weight:500;font-size:18px;line-height:1.15;display:block}
 .shint{margin-top:18px;color:var(--mute);font-size:13px}
@@ -368,6 +373,7 @@ footer{background:#08090a;color:rgba(243,238,229,.6);padding:90px 0 36px;font-si
 }
 </style>
 </head>
+
 <body>
 
 <div class="topbar"><div class="ticker" aria-hidden="true">
@@ -632,25 +638,53 @@ footer{background:#08090a;color:rgba(243,238,229,.6);padding:90px 0 36px;font-si
 <div class="concept">Design concept · Kiwikit</div>
 
 <script>
-const METALS={steel:['#f2f4f6','#a9afb5','#4c5258'],gold:['#f7e5b8','#c49b4d','#6b4c1c'],rose:['#f7d9cb','#c98e75','#784434'],black:['#5d6065','#26282b','#08090a']};
+const METALS={
+  steel:['#f2f4f6','#a9afb5','#4c5258'],
+  gold:['#f7e5b8','#c49b4d','#6b4c1c'],
+  rose:['#f7d9cb','#c98e75','#784434'],
+  black:['#5d6065','#26282b','#08090a']
+};
 let uid=0;
 
 function watchSVG(o,opts={}){
   if(o.type==='aviator'||o.type==='square')return glassesSVG(o);
-  const u='w'+(++uid),m=METALS[o.metal||'steel'],dial=o.dial||['#f8f5ee','#dcd5c6'],idx=o.idx||'#262626',hand=o.hand||idx,acc=o.accent||'#a8834c';
-  const strapFill=o.strap==='metal'?`url(#${u}m)`:(o.strapC||(o.strap==='rubber'?'#18191b':'#3a281e'));
+
+  const u='w'+(++uid),
+        m=METALS[o.metal||'steel'],
+        dial=o.dial||['#f8f5ee','#dcd5c6'],
+        idx=o.idx||'#262626',
+        hand=o.hand||idx,
+        acc=o.accent||'#a8834c';
+
+  const strapFill=o.strap==='metal'
+    ?`url(#${u}m)`
+    :(o.strapC||(o.strap==='rubber'?'#18191b':'#3a281e'));
+
   let s=`<svg viewBox="0 0 200 280" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
   <linearGradient id="${u}m" x1="0" x2="1"><stop offset="0" stop-color="${m[2]}"/><stop offset=".3" stop-color="${m[0]}"/><stop offset=".62" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>
   <linearGradient id="${u}c" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${m[0]}"/><stop offset=".5" stop-color="${m[1]}"/><stop offset="1" stop-color="${m[2]}"/></linearGradient>
   <radialGradient id="${u}d" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${dial[0]}"/><stop offset="1" stop-color="${dial[1]}"/></radialGradient>
   <linearGradient id="${u}sh" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".38"/><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".42"/></linearGradient>
   </defs>`;
-  const top='M72 0H128L124 86H76Z',bot='M76 194H124L128 280H72Z';
+
+  const top='M72 0H128L124 86H76Z',
+        bot='M76 194H124L128 280H72Z';
+
   s+=`<path d="${top}" fill="${strapFill}"/><path d="${bot}" fill="${strapFill}"/>`;
-  if(o.strap==='metal'){for(let y=8;y<86;y+=13)s+=`<path d="M74 ${y}H126" stroke="${m[2]}" stroke-opacity=".55"/>`;for(let y=200;y<280;y+=13)s+=`<path d="M74 ${y}H126" stroke="${m[2]}" stroke-opacity=".55"/>`;s+=`<path d="M89 0V86M111 0V86M89 194V280M111 194V280" stroke="${m[2]}" stroke-opacity=".35"/>`}
-  else if(o.strap==='rubber'){for(let y=10;y<84;y+=9)s+=`<path d="M80 ${y}H120" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`;for(let y=200;y<276;y+=9)s+=`<path d="M80 ${y}H120" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`}
-  else{s+=`<path d="M79 0 76.5 84M121 0 123.5 84M79.5 196 77 280M120.5 196 123 280" stroke="#fff" stroke-opacity=".28" stroke-dasharray="3 3"/>`}
+
+  if(o.strap==='metal'){
+    for(let y=8;y<86;y+=13)s+=`<path d="M74 ${y}H126" stroke="${m[2]}" stroke-opacity=".55"/>`;
+    for(let y=200;y<280;y+=13)s+=`<path d="M74 ${y}H126" stroke="${m[2]}" stroke-opacity=".55"/>`;
+    s+=`<path d="M89 0V86M111 0V86M89 194V280M111 194V280" stroke="${m[2]}" stroke-opacity=".35"/>`;
+  }else if(o.strap==='rubber'){
+    for(let y=10;y<84;y+=9)s+=`<path d="M80 ${y}H120" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`;
+    for(let y=200;y<276;y+=9)s+=`<path d="M80 ${y}H120" stroke="#000" stroke-opacity=".5" stroke-width="2"/>`;
+  }else{
+    s+=`<path d="M79 0 76.5 84M121 0 123.5 84M79.5 196 77 280M120.5 196 123 280" stroke="#fff" stroke-opacity=".28" stroke-dasharray="3 3"/>`;
+  }
+
   s+=`<path d="${top}" fill="url(#${u}sh)"/><path d="${bot}" fill="url(#${u}sh)"/>`;
+
   if(o.type==='digital'){
     s+=`<rect x="56" y="88" width="88" height="104" rx="18" fill="url(#${u}c)"/><rect x="146" y="112" width="6" height="12" rx="2" fill="${m[1]}"/><rect x="146" y="156" width="6" height="12" rx="2" fill="${m[1]}"/><rect x="48" y="112" width="6" height="12" rx="2" fill="${m[1]}"/><rect x="48" y="156" width="6" height="12" rx="2" fill="${m[1]}"/>
     <rect x="65" y="100" width="70" height="80" rx="8" fill="#17191a"/>
@@ -659,33 +693,58 @@ function watchSVG(o,opts={}){
     <text x="100" y="146" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-size="19" font-weight="600" fill="#232720">10:10</text>
     <text x="100" y="170" text-anchor="middle" font-family="Jost,sans-serif" font-size="5" letter-spacing="1.5" fill="${m[0]}" opacity=".6">WATER RESIST</text></svg>`;
     return s;
-}
+  }
+
   s+=`<rect x="70" y="72" width="60" height="22" rx="6" fill="url(#${u}c)"/><rect x="70" y="186" width="60" height="22" rx="6" fill="url(#${u}c)"/>`;
   s+=`<rect x="158" y="130" width="12" height="20" rx="3" fill="url(#${u}c)"/>`;
+
   if(o.chrono)s+=`<rect x="150" y="101" width="9" height="12" rx="2" fill="url(#${u}c)" transform="rotate(42 154 107)"/><rect x="150" y="167" width="9" height="12" rx="2" fill="url(#${u}c)" transform="rotate(-42 154 173)"/>`;
+
   s+=`<circle cx="100" cy="140" r="62" fill="url(#${u}c)"/>`;
-  if(o.type==='sport'){s+=`<circle cx="100" cy="140" r="58" fill="#141517"/>`;for(let i=0;i<60;i+=5)s+=`<rect x="99" y="83.5" width="2" height="${i%15===0?6:4}" fill="${i===0?acc:'#d9d3c6'}" transform="rotate(${i*6} 100 140)"/>`;s+=`<circle cx="100" cy="140" r="50" fill="url(#${u}d)"/>`}
-  else{s+=`<circle cx="100" cy="140" r="56" fill="${m[2]}" opacity=".55"/><circle cx="100" cy="140" r="53" fill="url(#${u}c)"/><circle cx="100" cy="140" r="50" fill="url(#${u}d)"/>`}
+
+  if(o.type==='sport'){
+    s+=`<circle cx="100" cy="140" r="58" fill="#141517"/>`;
+    for(let i=0;i<60;i+=5)s+=`<rect x="99" y="83.5" width="2" height="${i%15===0?6:4}" fill="${i===0?acc:'#d9d3c6'}" transform="rotate(${i*6} 100 140)"/>`;
+    s+=`<circle cx="100" cy="140" r="50" fill="url(#${u}d)"/>`;
+  }else{
+    s+=`<circle cx="100" cy="140" r="56" fill="${m[2]}" opacity=".55"/><circle cx="100" cy="140" r="53" fill="url(#${u}c)"/><circle cx="100" cy="140" r="50" fill="url(#${u}d)"/>`;
+  }
+
   const step=o.min?3:1;
-  for(let i=0;i<12;i+=step){const big=i%3===0;s+=`<rect x="${big?98.5:99.3}" y="${o.type==='sport'?95:94}" width="${big?3:1.4}" height="${big?11:7}" rx=".8" fill="${idx}" transform="rotate(${i*30} 100 140)"/>`}
-  if(!o.min)for(let i=0;i<60;i++){if(i%5)s+=`<rect x="99.6" y="91.5" width=".8" height="2" fill="${idx}" opacity=".45" transform="rotate(${i*6} 100 140)"/>`}
-  if(o.chrono){[[100,118],[80,146],[120,146]].forEach(([x,y])=>{s+=`<circle cx="${x}" cy="${y}" r="10" fill="#000" fill-opacity=".14" stroke="${idx}" stroke-opacity=".45" stroke-width=".7"/><path d="M${x} ${y}V${y-7}" stroke="${hand}" stroke-width="1"/>`})}
-  else if(o.type!=='sport'&&!o.min){s+=`<rect x="128" y="134" width="13" height="12" rx="1" fill="#fbfaf7" stroke="${m[1]}" stroke-width=".8"/><text x="134.5" y="143" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#222">${new Date().getDate()}</text>`}
+  for(let i=0;i<12;i+=step){
+    const big=i%3===0;
+    s+=`<rect x="${big?98.5:99.3}" y="${o.type==='sport'?95:94}" width="${big?3:1.4}" height="${big?11:7}" rx=".8" fill="${idx}" transform="rotate(${i*30} 100 140)"/>`;
+  }
+
+  if(!o.min){
+    for(let i=0;i<60;i++){
+      if(i%5)s+=`<rect x="99.6" y="91.5" width=".8" height="2" fill="${idx}" opacity=".45" transform="rotate(${i*6} 100 140)"/>`;
+    }
+  }
+
+  if(o.chrono){
+    [[100,118],[80,146],[120,146]].forEach(([x,y])=>{
+      s+=`<circle cx="${x}" cy="${y}" r="10" fill="#000" fill-opacity=".14" stroke="${idx}" stroke-opacity=".45" stroke-width=".7"/><path d="M${x} ${y}V${y-7}" stroke="${hand}" stroke-width="1"/>`;
+    });
+  }else if(o.type!=='sport'&&!o.min){
+    s+=`<rect x="128" y="134" width="13" height="12" rx="1" fill="#fbfaf7" stroke="${m[1]}" stroke-width=".8"/><text x="134.5" y="143" text-anchor="middle" font-family="Jost,sans-serif" font-size="8" fill="#222">${new Date().getDate()}</text>`;
+  }
+
   if(o.type==='sport')s+=`<text x="100" y="168" text-anchor="middle" font-family="Jost,sans-serif" font-size="5" letter-spacing="1.5" fill="${idx}" opacity=".7">200M</text>`;
+
   const L=opts.live;
   s+=`<g ${L?'id="hh"':''} transform="rotate(305 100 140)"><path d="M97.6 146 98.6 110 100 104 101.4 110 102.4 146Z" fill="${hand}"/></g>`;
   s+=`<g ${L?'id="mm"':''} transform="rotate(60 100 140)"><path d="M98.4 148 99.2 96 100 92 100.8 96 101.6 148Z" fill="${hand}"/></g>`;
   s+=`<g ${L?'id="ss"':''} transform="rotate(200 100 140)"><path d="M100 156V94" stroke="${acc}" stroke-width="1"/><circle cx="100" cy="153" r="2.4" fill="${acc}"/></g>`;
   s+=`<circle cx="100" cy="140" r="3.6" fill="${hand}"/><circle cx="100" cy="140" r="1.4" fill="${acc}"/>`;
   s+=`<path d="M58 124A50 50 0 0 1 124 96 58 58 0 0 0 62 138Z" fill="#fff" opacity=".09"/></svg>`;
+
   return s;
 }
-
 
 function glassesSVG(o){
   return `<img src="https://ik.imagekit.io/darsh1725/dashboard/sunglasses1_sV4BuOVov.png" alt="Watch" style="width:100%;height:100%;object-fit:contain;">`;
 }
-
 
 const P=[
  {id:1,brand:'Casio',name:'Vintage D187',price:5995,who:['men','women'],style:'classic',o:{type:'digital',metal:'steel',strap:'metal'}},
@@ -705,21 +764,171 @@ const P=[
  {id:15,brand:'Kenneth Cole',name:'Classic Gold Dress',price:8995,who:['men'],style:'classic',o:{metal:'gold',strap:'leather',strapC:'#141414',dial:['#2a2b2e','#0b0b0c'],idx:'#e8cf9c',hand:'#f1e3c2'}},
  {id:16,brand:'Sonata',name:'Poze Ladies',price:2495,who:['women'],style:'classic',o:{metal:'steel',strap:'metal',dial:['#e9eef4','#b8c4d2'],idx:'#2a3a4e',min:true}},
 ];
+
 const BRANDS=['Titan','Casio','Seiko','Citizen','Calvin Klein','Guess','Kenneth Cole','Tommy Hilfiger','Fastrack','Timex','Sonata','Ray-Ban','Burberry'];
-const art={};P.forEach(p=>art[p.id]=()=>watchSVG(p.o));
-const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const art={};
+P.forEach(p=>art[p.id]=()=>watchSVG(p.o));
+
+/* MongoDB catalog integration */
+function escapeHTML(value){
+  return String(value ?? '').replace(/[&<>"']/g,char=>({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[char]);
+}
+
+/* Normalize collection values saved from the admin catalog */
+function normalizeCollection(value){
+  const collection=String(value??'both')
+    .trim()
+    .toLowerCase()
+    .replace(/[\s_-]/g,'');
+
+  if(['forher','her','women','woman','female'].includes(collection)){
+    return 'forher';
+  }
+
+  if(['forhim','him','men','man','male'].includes(collection)){
+    return 'forhim';
+  }
+
+  return 'both';
+}
+
+async function loadCatalogProducts(){
+  try{
+    const response=await fetch('/api/products',{
+      method:'GET',
+      headers:{Accept:'application/json'},
+      cache:'no-store'
+    });
+
+    if(!response.ok){
+      throw new Error('Products API error: '+response.status);
+    }
+
+    const data=await response.json();
+
+    const rows=Array.isArray(data)
+      ?data
+      :Array.isArray(data.products)
+        ?data.products
+        :[];
+
+    const catalogProducts=rows.filter(product=>
+      product &&
+      product.cardType!=='shopping' &&
+      product.name &&
+      product.image
+    );
+
+    catalogProducts.forEach((product,index)=>{
+      const id=100000+index;
+      const price=Number(product.price)||0;
+      const category=String(product.category||'Products');
+      const isEyewear=/eye|glass|sunglass|spectacle|optical|frame/i.test(category);
+      const stock=Number(product.stock);
+
+      // Read and normalize the collection saved in the admin catalog.
+      // Missing collection is treated as Both.
+      const collection=normalizeCollection(product.collection);
+
+      let who=['men','women'];
+
+      if(collection==='forher'){
+        who=['women'];
+      }else if(collection==='forhim'){
+        who=['men'];
+      }
+
+      const newProduct={
+        id,
+        mongoId:String(product._id||''),
+        brand:category,
+        name:String(product.name),
+        price,
+        who,
+        style:'classic',
+        eye:isEyewear,
+        tag:'New',
+        soldout:Number.isFinite(stock)&&stock<=0,
+        catalog:true,
+        collection,
+        description:String(product.description||''),
+        image:String(product.image)
+      };
+
+      P.unshift(newProduct);
+
+      // Keep the original catalog image URL
+      art[id]=()=>`
+        <img
+          src="${escapeHTML(newProduct.image)}"
+          alt="${escapeHTML(newProduct.name)}"
+          loading="lazy"
+        >
+      `;
+    });
+
+    render();
+    drawCart();
+
+    console.log('Catalog products loaded:',catalogProducts.length);
+
+  }catch(error){
+    console.error('Unable to load catalog products:',error);
+  }
+}
+
+const $=s=>document.querySelector(s),
+      $$=s=>[...document.querySelectorAll(s)];
+
 const inr=n=>'₹'+n.toLocaleString('en-IN');
 const emi=n=>inr(Math.round(n/6));
-const state={tab:'all',sort:'feat',finder:null,cart:{},wish:new Set()};
+
+const state={
+  tab:'all',
+  sort:'feat',
+  finder:null,
+  cart:{},
+  wish:new Set()
+};
 
 /* hero live watch */
-$('#heroWatch').innerHTML=watchSVG({metal:'gold',strap:'leather',strapC:'#24160f',dial:['#262b33','#06070a'],idx:'#dcc39a',hand:'#f1e8d6',accent:'#d2ad6f'},{live:true});
+$('#heroWatch').innerHTML=watchSVG({
+  metal:'gold',
+  strap:'leather',
+  strapC:'#24160f',
+  dial:['#262b33','#06070a'],
+  idx:'#dcc39a',
+  hand:'#f1e8d6',
+  accent:'#d2ad6f'
+},{live:true});
+
 const hh=$('#hh'),mm=$('#mm'),ss=$('#ss');
-(function tick(){const d=new Date(),ms=d.getMilliseconds(),s=d.getSeconds()+ms/1000,m=d.getMinutes()+s/60,h=(d.getHours()%12)+m/60;
- hh.setAttribute('transform',`rotate(${h*30} 100 140)`);mm.setAttribute('transform',`rotate(${m*6} 100 140)`);ss.setAttribute('transform',`rotate(${s*6} 100 140)`);requestAnimationFrame(tick)})();
+
+(function tick(){
+  const d=new Date(),
+        ms=d.getMilliseconds(),
+        s=d.getSeconds()+ms/1000,
+        m=d.getMinutes()+s/60,
+        h=(d.getHours()%12)+m/60;
+
+  hh.setAttribute('transform',`rotate(${h*30} 100 140)`);
+  mm.setAttribute('transform',`rotate(${m*6} 100 140)`);
+  ss.setAttribute('transform',`rotate(${s*6} 100 140)`);
+
+  requestAnimationFrame(tick);
+})();
 
 /* marquee */
-const mq=BRANDS.concat(['Armani Exchange']).map(b=>`<span>${b}</span><span class="dot">◆</span>`).join('');
+const mq=BRANDS.concat(['Armani Exchange'])
+  .map(b=>`<span>${b}</span><span class="dot">◆</span>`)
+  .join('');
+
 $('#brandMarquee .track').innerHTML=mq+mq;
 
 /* categories */
@@ -731,127 +940,572 @@ const CATS=[
  {t:'Sunglasses',s:'Ray-Ban · Burberry · Fastrack',f:'eyewear',glow:'rgba(110,140,100,.28)',o:{type:'aviator',metal:'gold',lens:['#4a5a44','#121812']}},
  {t:'Opticals',s:'Frames + free eye test',f:'optical',glow:'rgba(243,238,229,.16)',o:{type:'square',frame:'#7a5236',lens:['#ffffff','#dfe6ea'],lensOp:.14}},
 ];
-$('#cats').innerHTML=CATS.map((c,i)=>`<button class="tile rv" style="--glow:${c.glow};transition-delay:${i*60}ms" data-f="${c.f}"><div class="art">${watchSVG(c.o)}</div><div class="lbl"><div><h3>${c.t}</h3><small>${c.s}</small></div><span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span></div></button>`).join('');
-$('#cats').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;const f=t.dataset.f;
- if(f==='optical'){$('#bService').value='Eye testing';$('#services').scrollIntoView();return}
- if(f==='sport'){state.finder={who:null,style:'sport',budget:null};state.tab='all';syncTabs();render();$('#collection').scrollIntoView();return}
- setTab(f);$('#collection').scrollIntoView()});
+
+$('#cats').innerHTML=CATS.map((c,i)=>`
+  <button class="tile rv" style="--glow:${c.glow};transition-delay:${i*60}ms" data-f="${c.f}">
+    <div class="art">${watchSVG(c.o)}</div>
+    <div class="lbl">
+      <div><h3>${c.t}</h3><small>${c.s}</small></div>
+      <span class="arr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 12h14m-5-5 5 5-5 5"/></svg></span>
+    </div>
+  </button>
+`).join('');
+
+$('#cats').addEventListener('click',e=>{
+  const t=e.target.closest('.tile');
+  if(!t)return;
+
+  const f=t.dataset.f;
+
+  if(f==='optical'){
+    $('#bService').value='Eye testing';
+    $('#services').scrollIntoView();
+    return;
+  }
+
+  if(f==='sport'){
+    state.finder={who:null,style:'sport',budget:null};
+    state.tab='all';
+    syncTabs();
+    render();
+    $('#collection').scrollIntoView();
+    return;
+  }
+
+  setTab(f);
+  $('#collection').scrollIntoView();
+});
 
 /* brands grid */
-$('#bgrid').innerHTML=BRANDS.map(b=>`<div class="bcell" data-b="${b}">${b}</div>`).join('')+`<div class="bcell meta">+ Armani Exchange</div><div class="bcell meta">Authorised retailer</div>`;
-$('#bgrid').addEventListener('click',e=>{const c=e.target.closest('[data-b]');if(!c)return;openSearch(c.dataset.b)});
+$('#bgrid').innerHTML=BRANDS.map(b=>`
+  <div class="bcell" data-b="${b}">${b}</div>
+`).join('')+`
+  <div class="bcell meta">+ Armani Exchange</div>
+  <div class="bcell meta">Authorised retailer</div>
+`;
+
+$('#bgrid').addEventListener('click',e=>{
+  const c=e.target.closest('[data-b]');
+  if(!c)return;
+  openSearch(c.dataset.b);
+});
 
 /* collection */
 function list(){
- let a=P.slice();const f=state.finder;
- if(f){a=a.filter(p=>!p.eye);
-   const by=(arr,fn)=>arr.filter(fn);
-   let r=a;if(f.who&&f.who!=='any')r=by(r,p=>p.who.includes(f.who));
-   if(f.budget)r=by(r,p=>f.budget==='lt10'?p.price<10000:f.budget==='10to20'?p.price>=10000&&p.price<=20000:p.price>20000);
-   let withStyle=f.style?by(r,p=>p.style===f.style):r;
-   a=withStyle.length?withStyle:r;
- }else{const t=state.tab;
-   if(t==='men')a=a.filter(p=>!p.eye&&p.who.includes('men'));
-   else if(t==='women')a=a.filter(p=>!p.eye&&p.who.includes('women'));
-   else if(t==='eyewear')a=a.filter(p=>p.eye);
-   else if(t==='luxury')a=a.filter(p=>p.price>=20000);
-   else if(t==='under10')a=a.filter(p=>p.price<10000);
- }
- if(state.sort==='lo')a.sort((x,y)=>x.price-y.price);if(state.sort==='hi')a.sort((x,y)=>y.price-x.price);
- return a;
+  let a=P.slice();
+  const f=state.finder;
+
+  if(f){
+    a=a.filter(p=>!p.eye);
+    const by=(arr,fn)=>arr.filter(fn);
+    let r=a;
+
+    if(f.who&&f.who!=='any'){
+      r=by(r,p=>{
+        if(p.catalog){
+          return p.collection==='both' ||
+            (f.who==='women'&&p.collection==='forher') ||
+            (f.who==='men'&&p.collection==='forhim');
+        }
+        return p.who.includes(f.who);
+      });
+    }
+
+    if(f.budget){
+      r=by(r,p=>
+        f.budget==='lt10'
+          ?p.price<10000
+          :f.budget==='10to20'
+            ?p.price>=10000&&p.price<=20000
+            :p.price>20000
+      );
+    }
+
+    let withStyle=f.style?by(r,p=>p.style===f.style):r;
+    a=withStyle.length?withStyle:r;
+
+  }else{
+    const t=state.tab;
+
+    if(t==='men'){
+      a=a.filter(p=>
+        !p.eye &&
+        (
+          p.catalog
+            ?['forhim','both'].includes(p.collection)
+            :p.who.includes('men')
+        )
+      );
+    }else if(t==='women'){
+      a=a.filter(p=>
+        !p.eye &&
+        (
+          p.catalog
+            ?['forher','both'].includes(p.collection)
+            :p.who.includes('women')
+        )
+      );
+    }else if(t==='eyewear')a=a.filter(p=>p.eye);
+    else if(t==='luxury')a=a.filter(p=>p.price>=20000);
+    else if(t==='under10')a=a.filter(p=>p.price<10000);
+  }
+
+  if(state.sort==='lo')a.sort((x,y)=>x.price-y.price);
+  if(state.sort==='hi')a.sort((x,y)=>y.price-x.price);
+
+  return a;
 }
+
 function card(p,i){
- const w=state.wish.has(p.id);
- return `<article class="card rv" style="transition-delay:${(i%4)*70}ms">
- <div class="media" data-act="quick" data-id="${p.id}">${art[p.id]()}${p.soldout?'<span class="tag so">Sold out</span>':p.tag?`<span class="tag">${p.tag}</span>`:''}
-  <div class="actions"><button data-act="quick" data-id="${p.id}">Quick view</button><button class="add" data-act="add" data-id="${p.id}" ${p.soldout?'disabled':''}>${p.soldout?'Notify me':'Add to bag'}</button></div></div>
- <button class="wish ${w?'on':''}" data-act="wish" data-id="${p.id}" aria-label="Save to wishlist"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/></svg></button>
- <div class="info"><div class="br">${p.brand}</div><h3>${p.name}</h3><div class="price"><b>${inr(p.price)}</b><small>or ${emi(p.price)}/mo</small></div></div></article>`;
+  const w=state.wish.has(p.id);
+
+  return `
+    <article class="card rv" style="transition-delay:${(i%4)*70}ms">
+      <div class="media" data-act="quick" data-id="${p.id}">
+        ${art[p.id]()}
+        ${p.soldout
+          ?'<span class="tag so">Sold out</span>'
+          :p.tag?`<span class="tag">${p.tag}</span>`:''}
+        <div class="actions">
+          <button data-act="quick" data-id="${p.id}">Quick view</button>
+          <button class="add" data-act="add" data-id="${p.id}" ${p.soldout?'disabled':''}>
+            ${p.soldout?'Notify me':'Add to bag'}
+          </button>
+        </div>
+      </div>
+
+      <button class="wish ${w?'on':''}" data-act="wish" data-id="${p.id}" aria-label="Save to wishlist">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+          <path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.2a4.3 4.3 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/>
+        </svg>
+      </button>
+
+      <div class="info">
+        <div class="br">${escapeHTML(p.brand)}</div>
+        <h3>${escapeHTML(p.name)}</h3>
+        <div class="price">
+          <b>${inr(p.price)}</b>
+          <small>or ${emi(p.price)}/mo</small>
+        </div>
+      </div>
+    </article>
+  `;
 }
+
 function render(){
- const a=list();
- $('#grid').innerHTML=a.length?a.map(card).join(''):'<div class="empty">Nothing here yet. Try another filter.</div>';
- const f=state.finder;$('#finderNote').classList.toggle('on',!!f);
- if(f){const parts=[f.who==='men'?'for him':f.who==='women'?'for her':f.who?'as a gift':'',f.style?f.style:'',f.budget==='lt10'?'under ₹10k':f.budget==='10to20'?'₹10k–20k':f.budget==='gt20'?'₹20k+':''].filter(Boolean).join(' · ');$('#finderTxt').textContent=`${a.length} match${a.length===1?'':'es'}${parts?' — '+parts:''}`}
- observe();
+  const a=list();
+
+  $('#grid').innerHTML=a.length
+    ?a.map(card).join('')
+    :'<div class="empty">Nothing here yet. Try another filter.</div>';
+
+  const f=state.finder;
+  $('#finderNote').classList.toggle('on',!!f);
+
+  if(f){
+    const parts=[
+      f.who==='men'?'for him':f.who==='women'?'for her':f.who?'as a gift':'',
+      f.style?f.style:'',
+      f.budget==='lt10'?'under ₹10k':f.budget==='10to20'?'₹10k–20k':f.budget==='gt20'?'₹20k+':''
+    ].filter(Boolean).join(' · ');
+
+    $('#finderTxt').textContent=`${a.length} match${a.length===1?'':'es'}${parts?' — '+parts:''}`;
+  }
+
+  observe();
 }
-function syncTabs(){$$('.tab').forEach(t=>t.classList.toggle('on',!state.finder&&t.dataset.t===state.tab))}
-function setTab(t){state.tab=t;state.finder=null;syncTabs();render()}
-$('#tabs').addEventListener('click',e=>{const t=e.target.closest('.tab');if(t)setTab(t.dataset.t)});
-$('#sort').addEventListener('change',e=>{state.sort=e.target.value;render()});
-$('#clearFinder').addEventListener('click',()=>{state.finder=null;$$('.chip').forEach(c=>c.classList.remove('on'));setTab('all')});
-$$('[data-tab]').forEach(a=>a.addEventListener('click',()=>{setTab(a.dataset.tab);close()}));
+
+function syncTabs(){
+  $$('.tab').forEach(t=>
+    t.classList.toggle('on',!state.finder&&t.dataset.t===state.tab)
+  );
+}
+
+function setTab(t){
+  state.tab=t;
+  state.finder=null;
+  syncTabs();
+  render();
+}
+
+$('#tabs').addEventListener('click',e=>{
+  const t=e.target.closest('.tab');
+  if(t)setTab(t.dataset.t);
+});
+
+$('#sort').addEventListener('change',e=>{
+  state.sort=e.target.value;
+  render();
+});
+
+$('#clearFinder').addEventListener('click',()=>{
+  state.finder=null;
+  $$('.chip').forEach(c=>c.classList.remove('on'));
+  setTab('all');
+});
+
+$$('[data-tab]').forEach(a=>a.addEventListener('click',()=>{
+  setTab(a.dataset.tab);
+  close();
+}));
 
 /* finder */
 const pick={who:null,style:null,budget:null};
-$$('.chips').forEach(g=>g.addEventListener('click',e=>{const c=e.target.closest('.chip');if(!c)return;const k=g.dataset.k;
- const was=c.classList.contains('on');g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));if(!was){c.classList.add('on');pick[k]=c.dataset.v}else pick[k]=null}));
-$('#findGo').addEventListener('click',()=>{state.finder={...pick};state.tab='all';syncTabs();render();$('#collection').scrollIntoView()});
+
+$$('.chips').forEach(g=>g.addEventListener('click',e=>{
+  const c=e.target.closest('.chip');
+  if(!c)return;
+
+  const k=g.dataset.k;
+  const was=c.classList.contains('on');
+
+  g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+
+  if(!was){
+    c.classList.add('on');
+    pick[k]=c.dataset.v;
+  }else{
+    pick[k]=null;
+  }
+}));
+
+$('#findGo').addEventListener('click',()=>{
+  state.finder={...pick};
+  state.tab='all';
+  syncTabs();
+  render();
+  $('#collection').scrollIntoView();
+});
 
 /* delegated product actions */
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-act]');if(!b)return;e.stopPropagation();
- const id=+b.dataset.id,p=P.find(x=>x.id===id),act=b.dataset.act;
- if(act==='quick')openQuick(p);
- if(act==='add'){if(p.soldout){toast(`We'll message you when ${p.name} is back.`);return}addToCart(id)}
- if(act==='wish'){state.wish.has(id)?state.wish.delete(id):state.wish.add(id);$$(`.wish[data-id="${id}"]`).forEach(w=>w.classList.toggle('on',state.wish.has(id)));badge('#wishCount',state.wish.size);toast(state.wish.has(id)?`${p.name} saved to wishlist`:'Removed from wishlist')}
- if(act==='inc'){state.cart[id]++;drawCart()}
- if(act==='dec'){state.cart[id]--;if(state.cart[id]<=0)delete state.cart[id];drawCart()}
- if(act==='rm'){delete state.cart[id];drawCart()}
+  const b=e.target.closest('[data-act]');
+  if(!b)return;
+
+  e.stopPropagation();
+
+  const id=Number(b.dataset.id);
+  const p=P.find(x=>x.id===id);
+  const act=b.dataset.act;
+
+  if(!p)return;
+
+  if(act==='quick')openQuick(p);
+
+  if(act==='add'){
+    if(p.soldout){
+      toast(`We'll message you when ${p.name} is back.`);
+      return;
+    }
+    addToCart(id);
+  }
+
+  if(act==='wish'){
+    state.wish.has(id)
+      ?state.wish.delete(id)
+      :state.wish.add(id);
+
+    $$(`.wish[data-id="${id}"]`).forEach(w=>
+      w.classList.toggle('on',state.wish.has(id))
+    );
+
+    badge('#wishCount',state.wish.size);
+
+    toast(state.wish.has(id)
+      ?`${p.name} saved to wishlist`
+      :'Removed from wishlist'
+    );
+  }
+
+  if(act==='inc'){
+    state.cart[id]++;
+    drawCart();
+  }
+
+  if(act==='dec'){
+    state.cart[id]--;
+    if(state.cart[id]<=0)delete state.cart[id];
+    drawCart();
+  }
+
+  if(act==='rm'){
+    delete state.cart[id];
+    drawCart();
+  }
 });
 
 /* cart */
-function addToCart(id){state.cart[id]=(state.cart[id]||0)+1;drawCart();close();openPanel('cart')}
+function addToCart(id){
+  state.cart[id]=(state.cart[id]||0)+1;
+  drawCart();
+  close();
+  openPanel('cart');
+}
+
 function drawCart(){
- const ids=Object.keys(state.cart).map(Number),n=ids.reduce((s,i)=>s+state.cart[i],0);badge('#cartCount',n);
- if(!ids.length){$('#cartBody').innerHTML='<div class="dempty"><h4>Your bag is empty</h4><p>Pieces you add will appear here.</p></div>';$('#cartFoot').innerHTML='';return}
- let tot=0;
- $('#cartBody').innerHTML=ids.map(i=>{const p=P.find(x=>x.id===i),q=state.cart[i];tot+=p.price*q;
-  return `<div class="line"><div class="th">${art[i]()}</div><div><div class="br">${p.brand}</div><h4>${p.name}</h4><div class="qty"><button data-act="dec" data-id="${i}" aria-label="Decrease">−</button><span>${q}</span><button data-act="inc" data-id="${i}" aria-label="Increase">+</button></div></div><div><div>${inr(p.price*q)}</div><button class="rm" data-act="rm" data-id="${i}">Remove</button></div></div>`}).join('');
- $('#cartFoot').innerHTML=`<div class="tot"><span>Subtotal</span><b>${inr(tot)}</b></div><small>Free insured shipping · No-cost EMI from ${emi(tot)}/mo</small><button class="btn btn-ink" data-demo="Secure checkout (UPI, cards, EMI, COD) is connected in the live build.">Checkout securely</button>`;
+  const ids=Object.keys(state.cart).map(Number);
+  const n=ids.reduce((s,i)=>s+state.cart[i],0);
+
+  badge('#cartCount',n);
+
+  if(!ids.length){
+    $('#cartBody').innerHTML='<div class="dempty"><h4>Your bag is empty</h4><p>Pieces you add will appear here.</p></div>';
+    $('#cartFoot').innerHTML='';
+    return;
+  }
+
+  let tot=0;
+
+  $('#cartBody').innerHTML=ids.map(i=>{
+    const p=P.find(x=>x.id===i);
+    const q=state.cart[i];
+
+    if(!p)return '';
+
+    tot+=p.price*q;
+
+    return `
+      <div class="line">
+        <div class="th">${art[i]()}</div>
+        <div>
+          <div class="br">${escapeHTML(p.brand)}</div>
+          <h4>${escapeHTML(p.name)}</h4>
+          <div class="qty">
+            <button data-act="dec" data-id="${i}" aria-label="Decrease">−</button>
+            <span>${q}</span>
+            <button data-act="inc" data-id="${i}" aria-label="Increase">+</button>
+          </div>
+        </div>
+        <div>
+          <div>${inr(p.price*q)}</div>
+          <button class="rm" data-act="rm" data-id="${i}">Remove</button>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  $('#cartFoot').innerHTML=`
+    <div class="tot"><span>Subtotal</span><b>${inr(tot)}</b></div>
+    <small>Free insured shipping · No-cost EMI from ${emi(tot)}/mo</small>
+    <button class="btn btn-ink" data-demo="Secure checkout (UPI, cards, EMI, COD) is connected in the live build.">Checkout securely</button>
+  `;
 }
 
 /* quick view */
 function openQuick(p){
- const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
- $('#quickBox').innerHTML=`<button class="x" data-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
- <div class="mmedia">${art[p.id]()}</div>
- <div class="minfo"><div class="eyebrow">${p.brand}</div><h3>${p.name}</h3><div class="p">${inr(p.price)}</div><div class="emi">or ${emi(p.price)}/month with no-cost EMI · inclusive of taxes</div>
- <ul><li>${ck}Original box, authenticity card &amp; brand warranty</li><li>${ck}Free insured shipping across India</li><li>${ck}${p.eye?'Free frame fitting &amp; adjustment in store':'Free battery check &amp; strap sizing in store'}</li><li>${ck}Pick up from our Bhilwara store, same day</li></ul>
- <div class="mbtns">${p.soldout?`<button class="btn btn-ink" data-act="add" data-id="${p.id}">Notify me when back</button>`:`<button class="btn btn-ink" data-act="add" data-id="${p.id}">Add to bag</button>`}<button class="btn btn-wa" data-demo="Sends “Hi, I'm interested in ${p.brand} ${p.name}” to the store's WhatsApp in the live build.">Ask on WhatsApp</button></div></div>`;
- openPanel('quick');
+  const ck='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="m5 12.5 4.2 4.2L19 7"/></svg>';
+
+  $('#quickBox').innerHTML=`
+    <button class="x" data-close aria-label="Close">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4">
+        <path d="m6 6 12 12M18 6 6 18"/>
+      </svg>
+    </button>
+
+    <div class="mmedia">${art[p.id]()}</div>
+
+    <div class="minfo">
+      <div class="eyebrow">${escapeHTML(p.brand)}</div>
+      <h3>${escapeHTML(p.name)}</h3>
+      <div class="p">${inr(p.price)}</div>
+      <div class="emi">or ${emi(p.price)}/month with no-cost EMI · inclusive of taxes</div>
+
+      <ul>
+        <li>${ck}Original box, authenticity card &amp; brand warranty</li>
+        <li>${ck}Free insured shipping across India</li>
+        <li>${ck}${p.eye?'Free frame fitting &amp; adjustment in store':'Free battery check &amp; strap sizing in store'}</li>
+        <li>${ck}Pick up from our Bhilwara store, same day</li>
+      </ul>
+
+      <div class="mbtns">
+        ${p.soldout
+          ?`<button class="btn btn-ink" data-act="add" data-id="${p.id}">Notify me when back</button>`
+          :`<button class="btn btn-ink" data-act="add" data-id="${p.id}">Add to bag</button>`
+        }
+        <button class="btn btn-wa" data-demo="Sends “Hi, I'm interested in ${escapeHTML(p.brand)} ${escapeHTML(p.name)}” to the store's WhatsApp in the live build.">Ask on WhatsApp</button>
+      </div>
+    </div>
+  `;
+
+  openPanel('quick');
 }
 
 /* search */
-function openSearch(q=''){openPanel('search');const i=$('#sInput');i.value=q;doSearch();setTimeout(()=>i.focus(),300)}
-function doSearch(){const q=$('#sInput').value.trim().toLowerCase();
- const r=q?P.filter(p=>(p.brand+' '+p.name+' '+(p.eye?'sunglasses eyewear glasses':'watch')).toLowerCase().includes(q)):[];
- $('#sRes').innerHTML=r.map(p=>`<button data-act="quick" data-id="${p.id}"><div class="th">${art[p.id]()}</div><div><small>${p.brand}</small><b>${p.name}</b><small style="letter-spacing:0;text-transform:none;margin-top:4px">${inr(p.price)}</small></div></button>`).join('');
- $('#sHint').textContent=q&&!r.length?'No matches in this sample catalogue. Try “Titan” or “aviator”.':q?'':'Popular: Casio · Titan · Seiko · Ray-Ban · Armani Exchange';}
+function openSearch(q=''){
+  openPanel('search');
+  const i=$('#sInput');
+  i.value=q;
+  doSearch();
+  setTimeout(()=>i.focus(),300);
+}
+
+function doSearch(){
+  const q=$('#sInput').value.trim().toLowerCase();
+
+  const r=q
+    ?P.filter(p=>(p.brand+' '+p.name+' '+(p.eye?'sunglasses eyewear glasses':'watch')).toLowerCase().includes(q))
+    :[];
+
+  $('#sRes').innerHTML=r.map(p=>`
+    <button data-act="quick" data-id="${p.id}">
+      <div class="th">${art[p.id]()}</div>
+      <div>
+        <small>${escapeHTML(p.brand)}</small>
+        <b>${escapeHTML(p.name)}</b>
+        <small style="letter-spacing:0;text-transform:none;margin-top:4px">${inr(p.price)}</small>
+      </div>
+    </button>
+  `).join('');
+
+  $('#sHint').textContent=
+    q&&!r.length
+      ?'No matches in this sample catalogue. Try “Titan” or “aviator”.'
+      :q
+        ?''
+        :'Popular: Casio · Titan · Seiko · Ray-Ban · Armani Exchange';
+}
+
 $('#sInput').addEventListener('input',doSearch);
 
 /* panels */
 let openId=null;
-function openPanel(id){close(true);openId=id;$('#'+id).classList.add('on');$('#scrim').classList.add('on');document.body.style.overflow='hidden'}
-function close(keep){if(openId){$('#'+openId).classList.remove('on');openId=null}if(!keep){$('#scrim').classList.remove('on');document.body.style.overflow=''}}
-$$('[data-open]').forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.open;if(id==='search')openSearch();else{if(id==='cart')drawCart();openPanel(id)}}));
-document.addEventListener('click',e=>{if(e.target.closest('[data-close]')||e.target===$('#scrim')||e.target===$('#quick'))close()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+
+function openPanel(id){
+  close(true);
+  openId=id;
+  $('#'+id).classList.add('on');
+  $('#scrim').classList.add('on');
+  document.body.style.overflow='hidden';
+}
+
+function close(keep){
+  if(openId){
+    $('#'+openId).classList.remove('on');
+    openId=null;
+  }
+
+  if(!keep){
+    $('#scrim').classList.remove('on');
+    document.body.style.overflow='';
+  }
+}
+
+$$('[data-open]').forEach(b=>b.addEventListener('click',()=>{
+  const id=b.dataset.open;
+
+  if(id==='search'){
+    openSearch();
+  }else{
+    if(id==='cart')drawCart();
+    openPanel(id);
+  }
+}));
+
+document.addEventListener('click',e=>{
+  if(
+    e.target.closest('[data-close]') ||
+    e.target===$('#scrim') ||
+    e.target===$('#quick')
+  ){
+    close();
+  }
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')close();
+});
+
 $$('#mnav a').forEach(a=>a.addEventListener('click',()=>close()));
-$('#wishBtn').addEventListener('click',()=>{if(!state.wish.size){toast('Tap the heart on any piece to save it here.');return}state.finder=null;state.tab='all';syncTabs();const ids=[...state.wish];$('#grid').innerHTML=P.filter(p=>ids.includes(p.id)).map(card).join('');$('#finderNote').classList.add('on');$('#finderTxt').textContent=`Your wishlist · ${ids.length} saved`;observe();$('#collection').scrollIntoView()});
+
+$('#wishBtn').addEventListener('click',()=>{
+  if(!state.wish.size){
+    toast('Tap the heart on any piece to save it here.');
+    return;
+  }
+
+  state.finder=null;
+  state.tab='all';
+  syncTabs();
+
+  const ids=[...state.wish];
+
+  $('#grid').innerHTML=P
+    .filter(p=>ids.includes(p.id))
+    .map(card)
+    .join('');
+
+  $('#finderNote').classList.add('on');
+  $('#finderTxt').textContent=`Your wishlist · ${ids.length} saved`;
+
+  observe();
+  $('#collection').scrollIntoView();
+});
 
 /* demo actions & forms */
-let tt;function toast(m){$('#toastTxt').textContent=m;$('#toast').classList.add('on');clearTimeout(tt);tt=setTimeout(()=>$('#toast').classList.remove('on'),3200)}
-document.addEventListener('click',e=>{const d=e.target.closest('[data-demo]');if(d)toast('Concept demo · '+d.dataset.demo)});
-function badge(sel,n){const b=$(sel);b.textContent=n;b.classList.toggle('on',n>0)}
-$('#bookForm').addEventListener('submit',e=>{e.preventDefault();toast(`Concept demo · ${$('#bService').value} request would go to the store's WhatsApp & dashboard.`);e.target.reset()});
-$('#clubForm').addEventListener('submit',e=>{e.preventDefault();toast('Concept demo · number would be added to the WhatsApp broadcast list.');e.target.reset()});
-const dt=$('#bDate');dt.min=new Date().toISOString().slice(0,10);
+let tt;
+
+function toast(m){
+  $('#toastTxt').textContent=m;
+  $('#toast').classList.add('on');
+
+  clearTimeout(tt);
+
+  tt=setTimeout(()=>{
+    $('#toast').classList.remove('on');
+  },3200);
+}
+
+document.addEventListener('click',e=>{
+  const d=e.target.closest('[data-demo]');
+  if(d)toast('Concept demo · '+d.dataset.demo);
+});
+
+function badge(sel,n){
+  const b=$(sel);
+  b.textContent=n;
+  b.classList.toggle('on',n>0);
+}
+
+$('#bookForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  toast(`Concept demo · ${$('#bService').value} request would go to the store's WhatsApp & dashboard.`);
+  e.target.reset();
+});
+
+$('#clubForm').addEventListener('submit',e=>{
+  e.preventDefault();
+  toast('Concept demo · number would be added to the WhatsApp broadcast list.');
+  e.target.reset();
+});
+
+const dt=$('#bDate');
+dt.min=new Date().toISOString().slice(0,10);
 
 /* reveal */
-const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12}):null;
-function observe(){$$('.rv:not(.in)').forEach(el=>io?io.observe(el):el.classList.add('in'))}
-render();drawCart();observe();
+const io='IntersectionObserver' in window
+  ?new IntersectionObserver(es=>es.forEach(x=>{
+      if(x.isIntersecting){
+        x.target.classList.add('in');
+        io.unobserve(x.target);
+      }
+    }),{threshold:.12})
+  :null;
+
+function observe(){
+  $$('.rv:not(.in)').forEach(el=>
+    io?io.observe(el):el.classList.add('in')
+  );
+}
+
+/* initial page render */
+render();
+drawCart();
+observe();
+
+/* fetch MongoDB catalog products */
+loadCatalogProducts();
+
 </script>
 </body>
 </html>
+

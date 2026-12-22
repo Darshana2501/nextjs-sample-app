@@ -25,6 +25,7 @@ export default function Catalog() {
     price: "",
     stock: "",
     image: "",
+    collection: "both",
   });
 
   // SHOPPING CARD STATE
@@ -177,6 +178,7 @@ export default function Catalog() {
         image,
         price: Number(form.price),
         stock: Number(form.stock || 0),
+        collection: form.collection || "both",
         cardType: "catalog",
       };
 
@@ -226,6 +228,7 @@ export default function Catalog() {
       price: product.price ?? "",
       stock: product.stock ?? "",
       image: product.image || "",
+      collection: product.collection || "both",
     });
 
     setImageFile(null);
@@ -254,6 +257,7 @@ export default function Catalog() {
       price: "",
       stock: "",
       image: "",
+      collection: "both",
     });
   };
 
@@ -527,6 +531,19 @@ export default function Catalog() {
             onChange={handleChange}
             placeholder="Enter category"
           />
+
+          <label>Collection</label>
+
+          <select
+            name="collection"
+            value={form.collection}
+            onChange={handleChange}
+            required
+          >
+            <option value="forHer">For Her</option>
+            <option value="forHim">For Him</option>
+            <option value="both">Both</option>
+          </select>
 
           <label>Description</label>
 
@@ -835,7 +852,7 @@ export default function Catalog() {
         }
 
         b {
-        display:block;
+          display: block;
           text-align: center;
           margin-bottom: 30px;
         }
@@ -858,13 +875,18 @@ export default function Catalog() {
         }
 
         input:not([type="checkbox"]),
-        textarea {
+        textarea,
+        select {
           width: 100%;
           padding: 11px;
           border: 1px solid #ccc;
           border-radius: 5px;
           box-sizing: border-box;
           font-size: 15px;
+        }
+
+        select {
+          background: white;
         }
 
         textarea {
@@ -1319,6 +1341,7 @@ export default function Catalog() {
     </div>
   );
 }
+
 
 
 

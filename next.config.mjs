@@ -3,10 +3,15 @@
 const nextConfig = {
   reactStrictMode: true,
 
-  outputFileTracingIncludes: {
-    "/api/watches": ["./views/watches.html"],
+  experimental: {
+    outputFileTracingIncludes: {
+      "/api/watches-html": ["./views/watches.html"],
+    },
   },
 };
 
 export default nextConfig;
+
+
+
 
